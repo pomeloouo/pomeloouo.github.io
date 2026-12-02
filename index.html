@@ -279,6 +279,18 @@ section.sec{padding:112px 0 0}
 div.case:hover .foot i{transform:none}
 @media(max-width:760px){.case.full{display:flex}.case.full .thumb{margin:-24px -24px 18px;aspect-ratio:16/9;min-height:0;border-right:none;border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}}
 .case:hover .foot i{color:var(--acc);transform:translateX(4px)}
+.wall{margin-top:56px;columns:3;column-gap:14px}
+.wall button{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg3);cursor:zoom-in;break-inside:avoid;transition:border-color .2s}
+.wall button:hover{border-color:var(--acc-line)}
+.wall img{display:block;width:100%;height:auto}
+@media(max-width:900px){.wall{columns:2}}
+@media(max-width:480px){.wall{columns:1}}
+.wall-box{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.93);align-items:center;justify-content:center;cursor:zoom-out}
+.wall-box.on{display:flex}
+.wall-box img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px}
+.wall-box b{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:72px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:400;color:#fff;background:rgba(255,255,255,.12);border-radius:10px;cursor:pointer;user-select:none}
+.wall-box b:hover{background:rgba(255,255,255,.25)}
+.wall-box .p{left:14px}.wall-box .n{right:14px}
 .others{margin-top:56px}
 .others-h{font-size:20px;margin-bottom:18px}
 .more{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
@@ -691,6 +703,8 @@ footer a:hover{color:var(--acc)}
       </div>
     </div>
 
+    <!-- wall:start --><!-- wall:end -->
+
     <div class="more">
       <div class="rv"><h4>專案文件產出</h4><p>需求訪談與評估報告、設備規格說明書、報價暨專案內容確認書、效益評估表（ROI 試算）、驗收標準書與驗收報告、開案會議問題追蹤紀錄、NDA 保密協議。</p></div>
       <div class="rv"><h4>產業涵蓋</h4><p>食品包裝、食品自動化、連接器組裝、塑膠射出、滑軌、醫療器材、水泥製管、環安製程（噪音與人因）。</p></div>
@@ -881,6 +895,26 @@ footer a:hover{color:var(--acc)}
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
   function loop(){requestAnimationFrame(loop);if(!visible||document.hidden)return;var now=performance.now();update(now);draw();}
   requestAnimationFrame(loop);
+})();
+</script>
+<div class="wall-box" id="wallBox" data-nosnippet><b class="p" aria-label="上一張">‹</b><img alt=""><b class="n" aria-label="下一張">›</b></div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('.wall img')),box=document.getElementById('wallBox');
+  if(!imgs.length||!box)return;
+  var big=box.querySelector('img'),i=0;
+  function show(n){i=(n+imgs.length)%imgs.length;big.src=imgs[i].src;box.classList.add('on');}
+  function hide(){box.classList.remove('on');big.removeAttribute('src');}
+  imgs.forEach(function(im,n){im.parentNode.addEventListener('click',function(){show(n);});});
+  box.addEventListener('click',function(e){
+    if(e.target.classList.contains('p'))show(i-1);
+    else if(e.target.classList.contains('n'))show(i+1);
+    else hide();
+  });
+  addEventListener('keydown',function(e){
+    if(!box.classList.contains('on'))return;
+    if(e.key==='Escape')hide();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);
+  });
 })();
 </script>
 </body>
