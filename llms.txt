@@ -28,7 +28,6 @@
 - [埋入射出機手臂上下料](https://pomeloouo.github.io/project/yili.html)：評估報價 315 萬，回收期 13.1 至 21.9 個月
 - [鋼珠自動壓入機](https://pomeloouo.github.io/project/steelballs.html)：報價 60 萬
 - [影像辨識零件安裝驗收](https://pomeloouo.github.io/project/pedal.html)：報價 40 萬
-- [自動調酒機](https://pomeloouo.github.io/project/wine.html)：需求對接與驗收協調
 - [9pin 半自動插入機與汽車零件廠 NDA](https://pomeloouo.github.io/project/mix.html)
 
 ## 技術專案（自動化系統商，軟體工程師）
