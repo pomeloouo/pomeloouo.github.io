@@ -283,8 +283,8 @@ div.case:hover .foot i{transform:none}
 .wall button{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg3);cursor:zoom-in;break-inside:avoid;transition:border-color .2s}
 .wall button:hover{border-color:var(--acc-line)}
 .wall img{display:block;width:100%;height:auto}
-@media(max-width:900px){.wall{columns:2}}
-@media(max-width:480px){.wall{columns:1}}
+.wall.n1{columns:1}.wall.n2{columns:2}@media(max-width:900px){.wall{columns:2}}
+@media(max-width:480px){.wall,.wall.n2{columns:1}}
 .wall-box{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.93);align-items:center;justify-content:center;cursor:zoom-out}
 .wall-box.on{display:flex}
 .wall-box img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px}
@@ -703,7 +703,11 @@ footer a:hover{color:var(--acc)}
       </div>
     </div>
 
-    <!-- wall:start --><!-- wall:end -->
+    <!-- wall:start -->
+    <div class="wall n1 rv" data-nosnippet>
+      <button type="button"><img src="img/wall/01.webp" alt="" width="1600" height="850" loading="lazy" decoding="async"></button>
+    </div>
+    <!-- wall:end -->
 
     <div class="more">
       <div class="rv"><h4>專案文件產出</h4><p>需求訪談與評估報告、設備規格說明書、報價暨專案內容確認書、效益評估表（ROI 試算）、驗收標準書與驗收報告、開案會議問題追蹤紀錄、NDA 保密協議。</p></div>

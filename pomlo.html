@@ -36,7 +36,7 @@
       "datePublished": "2026-11-19",
       "dateModified": "2026-11-26",
       "description": "網頁化機械手臂控制平台：C# Gateway 連接手臂、工業相機與夾爪，Node.js 伺服器執行程式並即時推播狀態，Vue 前端提供積木式程式編輯、點位教導、PLTZ 棧板堆疊、陣列取放與 Eyso 視覺夾取。",
-      "featureList": ["積木式程式編輯", "點位教導與座標換算", "PLTZ 棧板堆疊規劃", "陣列取放", "Eyso 樣板比對與視覺夾取", "全域速度即時調整", "心跳斷線偵測", "一鍵啟動攜帶版"],
+      "featureList": ["積木式程式編輯", "點位教導與座標換算", "PLTZ 棧板堆疊規劃", "陣列取放", "遊戲手把操控手臂", "Eyso 樣板比對與視覺夾取", "全域速度即時調整", "心跳斷線偵測", "一鍵啟動攜帶版"],
       "author": { "@type": "Person", "@id": "https://pomeloouo.github.io/#person", "name": "林泓佑", "url": "https://pomeloouo.github.io/" }
     },
     {
@@ -129,7 +129,8 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.3;letter-spacing:1px}
 .shots figure a{display:block;cursor:zoom-in}.shots figure img{display:block;width:100%;height:auto}
 .shots figure{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
 .shots figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-@media(max-width:760px){.shots{grid-template-columns:1fr}}
+.shots.gpad{grid-template-columns:minmax(0,2.37fr) minmax(0,1fr)}.shots figure video{display:block;width:100%;height:auto;background:#000}
+@media(max-width:760px){.shots{grid-template-columns:1fr}.shots.gpad{grid-template-columns:1fr}}
 
 /* 除錯故事 */
 .story{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
@@ -228,9 +229,18 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
       <div class="mod"><h3>PLTZ 棧板堆疊<span>外掛</span></h3><p>教四角定位棧板，自動排箱並檢查間距與支撐；2D 排箱圖與 3D 疊層檢視；外圈箱子標籤自動朝外；放料時第 6 軸自動判斷正反轉，轉不到的位置會標示出來。</p></div>
       <div class="mod"><h3>陣列取放<span>外掛</span></h3><p>料盤陣列取放，「整片做完」積木一次跑完；進度視窗即時顯示，切頁回來已完成的格子不會遺失。</p></div>
       <div class="mod"><h3>Eyso 視覺<span>外掛</span></h3><p>工業相機取像、樣板比對（旋轉框、遮罩、多外觀）、手眼相機校正與視覺夾取；到不了的角度會自動改成反向夾取。</p></div>
+      <div class="mod"><h3>手把操控<span>外掛</span></h3><p>接上無線遊戲手把，按住安全鍵推搖桿，手臂就往那個方向走，放開就停；按鍵可設成升降固定高度、夾爪開關，或一鍵做完「下降、夾取、上升、移到出口放開」。送出移動前先算過到不到得了，到不了就不動並說明原因。</p></div>
       <div class="mod"><h3>積木式程式編輯</h3><p>移到點位、從點位偏移、夾放、IO、變數等積木，可設速度與加速度；每支程式有自己的資料，互不干擾。</p></div>
       <div class="mod"><h3>操作與教點</h3><p>寸動教點，世界座標與關節角互相換算；法蘭轉接板與工具 TCP 設定；IO 表可自訂名稱與實際腳位。</p></div>
       <div class="mod"><h3>安全與穩定</h3><p>停止與暫停立即生效、全域速度執行中即時調整、上下使能開關、手臂工作區範圍、警報列、同一台電腦只能開一個 Pomlo，避免兩個畫面互相覆蓋設定。</p></div>
+    </div>
+  </section>
+
+  <section id="gpad">
+    <div class="head"><h2>手把操控</h2><p class="intro">不用碰電腦，拿著手把就能把手臂帶到位、夾取、放到出口。</p></div>
+    <div class="shots gpad">
+      <figure><video src="img/pomlo/gpad.mp4" poster="img/pomlo/gpad-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption>實機：搖桿移動手臂，按鍵夾取</figcaption></figure>
+      <figure><a href="img/pomlo/gpad.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸照片"><img src="img/pomlo/gpad.webp" alt="Pomlo 手把頁與無線遊戲手把：搖桿狀態、按鍵動作與搖桿設定" width="1108" height="1477" loading="lazy"></a><figcaption>手把頁：搖桿狀態與按鍵設定</figcaption></figure>
     </div>
   </section>
 
