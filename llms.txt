@@ -39,3 +39,4 @@
 ## Vibe Coding（AI 協作開發）
 - 羽球排場系統：掃 QR 報到，伺服器依上場次數、等候時間與等級自動排場與預排，場上兩人按下場即自動遞補。Firebase（Hosting、Firestore、Cloud Functions）。
 - PITH 手機遙控 App：Android App 搭配電腦端 Python 服務，遙控電腦螢幕、程式、簡報與游標、傳照片；九軸示教讓機械手臂即時跟隨手機移動（見 Pomlo 介紹頁）。
+- [商品價目表＋估價單](https://pomeloouo.github.io/price-list/)：九百多項商品每天自動更新，可搜尋、分類，開估價單並列印或存成 PDF。
