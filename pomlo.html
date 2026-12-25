@@ -129,8 +129,13 @@ h2{font-size:clamp(26px,3.6vw,36px);line-height:1.3;letter-spacing:1px}
 .shots figure a{display:block;cursor:zoom-in}.shots figure img{display:block;width:100%;height:auto}
 .shots figure{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
 .shots figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.shots.gpad{grid-template-columns:minmax(0,2.37fr) minmax(0,1fr);max-width:810px}.shots figure video{display:block;width:100%;height:auto;background:#000}
-@media(max-width:760px){.shots{grid-template-columns:1fr}.shots.gpad{grid-template-columns:1fr}}
+.live{display:grid;grid-template-columns:minmax(0,380fr) minmax(0,276fr) minmax(0,368fr);grid-template-areas:"a c d" "b c d";gap:14px}
+.live .a{grid-area:a}.live .b{grid-area:b}.live .c{grid-area:c}.live .d{grid-area:d}
+.live figure{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.live video{display:block;width:100%;height:auto;background:#000}.live figure a{display:block;cursor:zoom-in}.live img{display:block;width:100%;height:auto}
+.live figcaption{padding:8px 12px;font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}.live figcaption b{display:block;font-size:14px;color:var(--text)}
+@media(min-width:761px){.live .c video,.live .d a{flex:1 1 0;min-height:0}.live .c video,.live .d img{height:100%;object-fit:cover}}
+@media(max-width:760px){.shots{grid-template-columns:1fr}.live{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "c d";align-items:start}}
 
 /* 除錯故事 */
 .story{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
@@ -241,25 +246,13 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
     </div>
   </section>
 
-  <section id="gpad">
-    <div class="head"><h2>機械手臂夾娃娃機</h2><p class="intro">左搖桿只控制 XY 軸，右搖桿控制夾爪方向；按一下 A，手臂就下爪、夾取，再移到出貨口放開。</p></div>
-    <div class="shots gpad">
-      <figure><video src="img/pomlo/gpad.mp4?v=2" poster="img/pomlo/gpad-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption>實機：搖桿移動手臂，按鍵夾取</figcaption></figure>
-      <figure><a href="img/pomlo/gpad.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸照片"><img src="img/pomlo/gpad.webp" alt="Pomlo 手把頁與無線遊戲手把：搖桿狀態、按鍵動作與搖桿設定" width="1108" height="1477" loading="lazy"></a><figcaption>手把頁：搖桿狀態與按鍵設定</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="imu">
-    <div class="head"><h2>手機九軸示教</h2><p class="intro">手機拿在手上就是示教器：手移動、轉動，手臂即時跟著做一樣的動作。</p></div>
-    <div class="shots" style="grid-template-columns:minmax(0,560px)">
-      <figure><video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video><figcaption>實機：手機移動與轉動，手臂即時跟隨</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="belt">
-    <div class="head"><h2>輸送帶追蹤夾取</h2><p class="intro">皮帶不停，手臂等物件過來，直接夾起。</p></div>
-    <div class="shots" style="grid-template-columns:minmax(0,300px)">
-      <figure><video src="img/pomlo/belt.mp4" poster="img/pomlo/belt-poster.webp" width="720" height="1280" controls muted playsinline preload="metadata" aria-label="實機影片：輸送帶持續移動，協作手臂夾起皮帶上的物件"></video><figcaption>實機：皮帶移動中夾取</figcaption></figure>
+  <section id="live">
+    <div class="head"><h2>實機操作</h2></div>
+    <div class="live">
+      <figure id="gpad" class="a"><video src="img/pomlo/gpad.mp4?v=2" poster="img/pomlo/gpad-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption><b>機械手臂夾娃娃機</b>左搖桿控制 XY 軸，右搖桿控制夾爪方向；按 A 下爪、夾取，移到出貨口放開</figcaption></figure>
+      <figure id="imu" class="b"><video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video><figcaption><b>手機九軸示教</b>手機移動、轉動，手臂即時跟著做</figcaption></figure>
+      <figure id="belt" class="c"><video src="img/pomlo/belt.mp4" poster="img/pomlo/belt-poster.webp" width="720" height="1280" controls muted playsinline preload="metadata" aria-label="實機影片：輸送帶持續移動，協作手臂夾起皮帶上的物件"></video><figcaption><b>輸送帶追蹤夾取</b>皮帶不停，直接夾起</figcaption></figure>
+      <figure id="gpad-page" class="d"><a href="img/pomlo/gpad.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸照片"><img src="img/pomlo/gpad.webp" alt="Pomlo 手把頁與無線遊戲手把：搖桿狀態、按鍵動作與搖桿設定" width="1108" height="1477" loading="lazy"></a><figcaption><b>手把頁</b>搖桿狀態與按鍵設定</figcaption></figure>
     </div>
   </section>
 
