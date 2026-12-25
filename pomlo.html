@@ -32,11 +32,11 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "工業機械手臂控制軟體",
       "operatingSystem": "Windows",
-      "softwareVersion": "1.3.4",
+      "softwareVersion": "1.3.9",
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-26",
       "description": "網頁化機械手臂控制平台：C# Gateway 連接手臂、工業相機與夾爪，Node.js 伺服器執行程式並即時推播狀態，Vue 前端提供積木式程式編輯、點位教導、PLTZ 棧板堆疊、陣列取放與 Eyso 視覺夾取。",
-      "featureList": ["積木式程式編輯", "點位教導與座標換算", "PLTZ 棧板堆疊規劃", "陣列取放", "遊戲手把操控手臂", "Eyso 樣板比對與視覺夾取", "全域速度即時調整", "心跳斷線偵測", "一鍵啟動攜帶版"],
+      "featureList": ["積木式程式編輯", "點位教導與座標換算", "PLTZ 棧板堆疊規劃", "陣列取放", "遊戲手把操控手臂", "手機九軸示教", "Eyso 樣板比對與視覺夾取", "Pulso 生產戰情", "操作員與工程師模式", "程式匯入匯出", "全域速度即時調整", "心跳斷線偵測", "一鍵啟動攜帶版"],
       "author": { "@type": "Person", "@id": "https://pomeloouo.github.io/#person", "name": "林泓佑", "url": "https://pomeloouo.github.io/" }
     },
     {
@@ -185,7 +185,7 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
       <h1>Pomlo</h1>
       <p class="sub">打開瀏覽器，就能操作機械手臂、相機與夾爪。</p>
       <p>Pomlo 是我（林泓佑）獨立開發的網頁化機械手臂控制平台。它把手臂控制、教點、堆棧規劃與視覺定位整合在同一個網頁裡，讓現場人員不用在多套原廠軟體之間切換。</p>
-      <div class="meta">共 10 個正式版本，目前 v1.3.4</div>
+      <div class="meta">共 15 個正式版本，目前 v1.3.9</div>
     </div>
   </div>
 
@@ -228,10 +228,14 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
     <div class="mods">
       <div class="mod"><h3>PLTZ 棧板堆疊<span>外掛</span></h3><p>教四角定位棧板，自動排箱並檢查間距與支撐；2D 排箱圖與 3D 疊層檢視；外圈箱子標籤自動朝外；放料時第 6 軸自動判斷正反轉，轉不到的位置會標示出來。</p></div>
       <div class="mod"><h3>陣列取放<span>外掛</span></h3><p>料盤陣列取放，「整片做完」積木一次跑完；進度視窗即時顯示，切頁回來已完成的格子不會遺失。</p></div>
-      <div class="mod"><h3>Eyso 視覺<span>外掛</span></h3><p>工業相機取像、樣板比對（旋轉框、遮罩、多外觀）、手眼相機校正與視覺夾取；到不了的角度會自動改成反向夾取。</p></div>
+      <div class="mod"><h3>Eyso 視覺<span>外掛</span></h3><p>工業相機取像、樣板比對（旋轉框、遮罩、多外觀）、手眼相機校正與視覺夾取；「視覺取放」一塊積木做完拍照、夾取、放置、再拍，放滿會等換盤；到不了的角度會自動改成反向夾取。</p></div>
       <div class="mod"><h3>手把操控<span>外掛</span></h3><p>接上無線遊戲手把，按住安全鍵推搖桿，手臂就往那個方向走，放開就停；按鍵可設成升降固定高度、夾爪開關，或一鍵做完「下降、夾取、上升、移到出口放開」。送出移動前先算過到不到得了，到不了就不動並說明原因。</p></div>
+      <div class="mod"><h3>手機九軸示教<span>外掛</span></h3><p>把手機當成示教器：按住移動，手機往哪裡移、怎麼轉，手臂就即時跟著走，放開就停。速度與移動比例可調，手機定位中斷時手臂會自動停下。</p></div>
       <div class="mod"><h3>積木式程式編輯</h3><p>移到點位、從點位偏移、夾放、IO、變數等積木，可設速度與加速度；每支程式有自己的資料，互不干擾。</p></div>
       <div class="mod"><h3>操作與教點</h3><p>寸動教點，世界座標與關節角互相換算；法蘭轉接板與工具 TCP 設定；IO 表可自訂名稱與實際腳位。</p></div>
+      <div class="mod"><h3>Pulso 生產戰情</h3><p>總覽頁自動記錄稼動率、人員活動率、完成率與產量，日、週、月、季、年切換看趨勢並匯出報表；吸盤等耗材按使用次數提醒更換。資料只存在本機。</p></div>
+      <div class="mod"><h3>操作員／工程師模式</h3><p>操作員能執行、停止、清警報與寸動；改設定、改程式要先輸入工程師密碼，避免現場誤改參數。</p></div>
+      <div class="mod"><h3>程式匯入／匯出</h3><p>一個檔案帶走整支程式，點位、樣板影像、校正與堆棧設定都在裡面，換一台電腦匯入就能接著用。</p></div>
       <div class="mod"><h3>安全與穩定</h3><p>停止與暫停立即生效、全域速度執行中即時調整、上下使能開關、手臂工作區範圍、警報列、同一台電腦只能開一個 Pomlo，避免兩個畫面互相覆蓋設定。</p></div>
     </div>
   </section>
@@ -241,6 +245,13 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
     <div class="shots gpad">
       <figure><video src="img/pomlo/gpad.mp4?v=2" poster="img/pomlo/gpad-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption>實機：搖桿移動手臂，按鍵夾取</figcaption></figure>
       <figure><a href="img/pomlo/gpad.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸照片"><img src="img/pomlo/gpad.webp" alt="Pomlo 手把頁與無線遊戲手把：搖桿狀態、按鍵動作與搖桿設定" width="1108" height="1477" loading="lazy"></a><figcaption>手把頁：搖桿狀態與按鍵設定</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="imu">
+    <div class="head"><h2>手機九軸示教</h2><p class="intro">手機拿在手上就是示教器：手移動、轉動，手臂即時跟著做一樣的動作。</p></div>
+    <div class="shots" style="grid-template-columns:minmax(0,1fr)">
+      <figure><video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video><figcaption>實機：手機移動與轉動，手臂即時跟隨</figcaption></figure>
     </div>
   </section>
 
@@ -282,6 +293,11 @@ window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.que
       <div class="ver"><b>v1.3.0</b><time datetime="2026-11-25">2026/11/25</time><p>手臂工作區範圍、各種螢幕尺寸下停止鍵不再被擠出畫面。</p></div>
       <div class="ver"><b>v1.3.2</b><time datetime="2026-11-26">2026/11/26</time><p>照片庫、相機參數視窗、樣板比對加速，更新時保留使用者資料。</p></div>
       <div class="ver"><b>v1.3.4</b><time datetime="2026-11-26">2026/11/26</time><p>樣板比對支援旋轉框、遮罩、多外觀；到不了就反向夾取。</p></div>
+      <div class="ver"><b>v1.3.5</b><time datetime="2026-11-27">2026/11/27</time><p>手臂、夾爪與相機驅動全部改成自己寫的版本。</p></div>
+      <div class="ver"><b>v1.3.6</b><time datetime="2026-12-01">2026/12/01</time><p>程式匯入匯出、一塊積木完成視覺取放、系統匣啟動，並增加可接的手臂品牌。</p></div>
+      <div class="ver"><b>v1.3.7</b><time datetime="2026-12-08">2026/12/08</time><p>Pulso 生產戰情、操作員／工程師模式、按住連續寸動，停止與斷線處理全面檢查。</p></div>
+      <div class="ver"><b>v1.3.8</b><time datetime="2026-12-09">2026/12/09</time><p>夾爪動作失敗自動重送、手拖手感可調，修正換電腦匯入後選不到點位。</p></div>
+      <div class="ver"><b>v1.3.9</b><time datetime="2026-12-22">2026/12/22</time><p>新增一款協作手臂驅動；點位會認手臂，不會拿別台的點位來動。</p></div>
     </div>
   </section>
 
