@@ -86,7 +86,7 @@
   function load() {
     if (stage) { stage.setActive(true); root.classList.add('ready'); route(); return; }
     if (loading) return; loading = true;
-    import('./pomlo-stage.js?v=1').then(function (m) {
+    import('./pomlo-stage.js?v=2').then(function (m) {
       return m.createStage(canvas, {
         assets: 'assets/pomlo/', labels: links, reduced: reduced, seen: function (k) { return !!seen[slices[k].id]; }, theme: function () { return root.getAttribute('data-theme'); }, onpick: go, onlost: fail,
         spinning: function () { var a = document.activeElement; return !(a && a !== document.body && a.closest('.rim,.pick,.hero') && a.matches(':focus-visible')); },

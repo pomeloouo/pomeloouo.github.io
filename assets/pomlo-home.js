@@ -34,7 +34,7 @@
         </ul>
         <div class="links"><a class="btn sm" href="pomlo.html">Pomlo 完整介紹</a></div>
       </div>`,
-`<a class="case rv" href="pomlo.html#imu">
+`<a class="case lg rv" href="pomlo.html#imu">
         <div class="thumb"><img src="img/work/pith.webp?v=2" alt="PITH 手機遙控 App：手機帶動協作手臂，以及遙控電腦與九軸示教畫面" width="1200" height="675" loading="lazy" decoding="async"></div>
         <span class="ind">Android App、Python</span>
         <h3>PITH 手機遙控 App</h3>

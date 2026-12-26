@@ -2,7 +2,7 @@
    整段動作是時間 t 的純函式 pose(t)：往前播＝夾過來，倒著播＝放回去，任何時候都能中斷反轉。
    畫面沒有變化時不重畫（render on demand）。 */
 import {
-  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, CapsuleGeometry, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry,
+  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry,
   DirectionalLight, Fog, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PCFShadowMap,
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, RepeatWrapping, Scene, SphereGeometry, SpotLight, SRGBColorSpace,
   TextureLoader, TubeGeometry, Vector2, Vector3, WebGLRenderer
@@ -13,6 +13,7 @@ const N = 8, W = Math.PI * 2 / N, R = 1.6, H = .74, STAND = .78, TOP = STAND + H
 const PICK = -.16;                      // 夾取站角度（世界座標，繞 y）
 const GRIP_R = 1.12;                    // 夾在離中心多遠
 const BASE = new Vector3(3.0, 0, -2.15), PLATE = new Vector3(4.15, 0, 1.35), PLATE_Y = .13;
+const FORK = [-.82, 1.51, .95];     // 叉子相對盤心的位置與角度：沿盤緣斜放，點開後也看得到
 const A1 = 1.2, A2 = 2.2, A3 = 2.05, TOOL = 1.18, OFF = .4;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -21,8 +22,8 @@ const polar = (r, a, y) => new Vector3(r * Math.cos(a), y, -r * Math.sin(a));
 const bez = (a, b, c, d, t, o) => { const u = 1 - t; return o.set(0, 0, 0).addScaledVector(a, u * u * u).addScaledVector(b, 3 * u * u * t).addScaledVector(c, 3 * u * t * t).addScaledVector(d, t * t * t); };
 
 const THEME = {
-  dark: { bg: '#0c0f0b', floor: '#0d130c', key: 62, rim: 60, fill: .75, env: .3, glow: .95, exp: 1.02 },
-  light: { bg: '#d3dac5', floor: '#bcc6a9', key: 100, rim: 30, fill: 1.0, env: .62, glow: .5, exp: 1.0 }
+  dark: { bg: '#0c0f0b', floor: '#0d130c', key: 62, rim: 60, fill: .75, env: .3, glow: .95, exp: 1.02, table: .55 },
+  light: { bg: '#d3dac5', floor: '#bcc6a9', key: 100, rim: 30, fill: 1.0, env: .62, glow: .5, exp: 1.0, table: .8 }
 };
 
 /* ---------- 幾何 ---------- */
@@ -123,16 +124,64 @@ export async function createStage(canvas, opt) {
   /* ---------- 蛋糕架、盤子、桌面 ---------- */
   const stone = new MeshPhysicalMaterial({ color: '#20251d', roughness: .34, clearcoat: .5, clearcoatRoughness: .25 });
   const stand = new Mesh(lathe([[0, 0], [.98, 0], [1.02, .02], [1.0, .06], [.5, .1], [.27, .18], [.2, .34], [.22, .5], [.42, .6], [1.2, .645], [1.86, .67], [1.92, .7], [1.92, .74], [1.89, .765], [1.84, .772], [0, .772]], 96), stone);
-  const china = new MeshPhysicalMaterial({ color: '#efeee6', roughness: .22, clearcoat: 1, clearcoatRoughness: .08 });
-  const plate = new Mesh(lathe([[0, .03], [.72, .03], [.74, 0], [.8, 0], [.83, .04], [1.2, .1], [1.45, .188], [1.485, .2], [1.502, .216], [1.504, .232], [1.494, .245], [1.474, .248], [1.45, .24], [1.18, .15], [.95, .1], [.86, .085], [0, .085]], 96), china);
+  /* 餐具專用的反光環境：亮帶和暗帶交錯，金屬與釉面才有層次 */
+  const tableEnv = () => {
+    const e = new Scene(), box = (x, y, z, w, h, c, i) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(i) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+    e.background = new Color('#23271f');
+    box(-6, 6, -5, 6, 3.2, '#fff4de', 7); box(-2.2, 8, 1.5, 1.1, 7, '#fffaf0', 5); box(3.5, 7, -3, 1.4, 6, '#f3f8ff', 5); box(8, 3, 1, 1.6, 4, '#eaf3ff', 4); box(0, 3.4, -9, 12, 1.3, '#f6f3e4', 2.6); box(-8, 2.2, 4, 1, 3, '#fff', 2.6); box(0, -4, 0, 14, 14, '#0b0d0a', 1);
+    const g = new PMREMGenerator(renderer), t = g.fromScene(e, .012).texture; g.dispose(); return t;
+  };
+  /* 手作陶盤：釉色、鐵斑、鐵邊與釉面起伏都用畫布畫，不多下載檔案 */
+  const PR = 1.5, glaze = (() => {
+    const n = small ? 768 : 1536, mk = () => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }, col = mk(), bmp = mk(), a = col.getContext('2d'), b = bmp.getContext('2d'), h = n / 2, px = r => r / PR * h * .985;
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, blob = (c, x, y, r, k, o) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${k},${o})`); g.addColorStop(1, `rgba(${k},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+    a.fillStyle = '#dcd9cc'; a.fillRect(0, 0, n, n); b.fillStyle = '#808080'; b.fillRect(0, 0, n, n);
+    for (let i = 0; i < 150; i++) blob(a, rnd() * n, rnd() * n, (.05 + rnd() * .13) * n, i % 3 ? '238,236,226' : '186,186,166', .1);
+    for (let i = 0; i < 420; i++) blob(b, rnd() * n, rnd() * n, (.02 + rnd() * .06) * n, i % 2 ? '255,255,255' : '0,0,0', .07);
+    b.lineWidth = n * .006; for (let r = .1; r < 1.45; r += .052 + rnd() * .02) { b.strokeStyle = `rgba(${rnd() > .5 ? '255,255,255' : '0,0,0'},.05)`; b.beginPath(); b.arc(h, h, px(r), 0, 7); b.stroke(); }   // 拉坯留下的淺淺圈紋
+    { const g = a.createRadialGradient(h, h, px(.8), h, h, px(1.16)); g.addColorStop(0, 'rgba(150,150,124,0)'); g.addColorStop(.55, 'rgba(150,150,124,.26)'); g.addColorStop(1, 'rgba(150,150,124,0)'); a.fillStyle = g; a.fillRect(0, 0, n, n); }   // 釉料積在轉折處，顏色深一點
+    for (let i = 0; i < 620; i++) { const r = (rnd() ** 3 * 1.5 + .45) * n / 1536, x = rnd() * n, y = rnd() * n; a.fillStyle = `rgba(${rnd() > .4 ? '92,66,42' : '58,52,40'},${.2 + rnd() * .5})`; a.beginPath(); a.arc(x, y, r, 0, 7); a.fill(); }
+    const g = 900; for (let i = 0; i < g; i++) { const t = i / g * Math.PI * 2, w = .046 + .009 * Math.sin(t * 5 + 1) + .006 * Math.sin(t * 13) + .004 * Math.sin(t * 31 + 2); for (const [o, k, al] of [[w * 1.8, '156,112,70', .22], [w, '116,74,42', .75], [w * .5, '70,42,24', .85]]) { a.strokeStyle = `rgba(${k},${al})`; a.lineWidth = px(o); a.beginPath(); a.arc(h, h, px(PR - o / 2 + .012), t, t + Math.PI * 2 / g * 3); a.stroke(); } }
+    const t = [new CanvasTexture(col), new CanvasTexture(bmp)]; t[0].colorSpace = SRGBColorSpace; t.forEach(x => { x.anisotropy = 8; }); return t;
+  })();
+  const china = new MeshPhysicalMaterial({ map: glaze[0], bumpMap: glaze[1], bumpScale: 1.1, roughness: .42, clearcoat: .85, clearcoatRoughness: .13, envMap: tableEnv() });
+  const plate = (() => {      // 盤心平、肩部微微揚起、寬盤緣、圓潤的厚邊，底下有圈足
+    const top = r => .085 + .07 * ss(.94, 1.2, r) + .078 * ss(1.0, 1.72, r) * 1.6, p = [], E = PR - .03, y = top(E) - .03;
+    p.push([0, .03]); for (const q of [[.7, .03], [.73, .004], [.8, 0], [.84, .006], [.87, .04], [1.0, .05]]) p.push(q);
+    for (let i = 1; i < 14; i++) { const r = lerp(1.0, E, i / 14); p.push([r, lerp(.05, y - .03, ss(0, 1, i / 14) * .5 + i / 28)]); }
+    for (let i = 0; i <= 14; i++) { const a = -Math.PI / 2 + i / 14 * Math.PI; p.push([E + Math.cos(a) * .03, y + Math.sin(a) * .03]); }
+    for (let i = 1; i <= 40; i++) { const r = lerp(E, 0, i / 40); p.push([r, top(r)]); }
+    const g = lathe(p, small ? 96 : 160), P = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), k = Math.min(1, (PR - .014) / (Math.hypot(x, z) || 1)) / PR * .4925; U.setXY(i, .5 + x * k, .5 - z * k); }
+    return new Mesh(g, china);
+  })();
   plate.position.copy(PLATE);
   for (const o of [stand, plate]) { o.castShadow = o.receiveShadow = true; scene.add(o); }
   // 甜點叉：靜物的一點生活感
-  const steel = new MeshStandardMaterial({ color: '#cfd3cc', metalness: 1, roughness: .24 }), fork = new Group();
-  { const c = new CatmullRomCurve3([[0, .05, 1.1], [0, .06, .5], [0, .05, 0], [0, .09, -.35], [0, .06, -.56]].map(p => new Vector3(...p))); const h = new Mesh(new TubeGeometry(c, 40, .032, 10), steel); h.scale.x = 1.5; fork.add(h);
-    const n = new Mesh(new RoundedBoxGeometry(.2, .03, .2, 3, .014), steel); n.position.set(0, .06, -.62); fork.add(n);
-    for (const x of [-.078, 0, .078]) { const t = new Mesh(new CapsuleGeometry(.016, .34, 4, 8), steel); t.rotation.x = Math.PI / 2 - .12; t.position.set(x, .076, -.86); fork.add(t); }
-    fork.traverse(o => { o.castShadow = true; }); fork.position.set(PLATE.x - 1.86, 0, PLATE.z + .75); fork.rotation.y = .2; scene.add(fork); }
+  const steel = new MeshStandardMaterial({ color: '#cfd3cc', metalness: 1, roughness: .24 });
+  /* 四齒餐叉：握柄、頸、叉頭、叉齒都照真的比例，沿長度掃出圓潤的斷面 */
+  const hair = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#8a8a8a'; x.fillRect(0, 0, 256, 512); for (let i = 0; i < 900; i++) { const v = i * 7919 % 256; x.fillStyle = `rgba(${v},${v},${v},.16)`; x.fillRect(i * 131 % 256, i * 317 % 512, .8, 60 + i * 53 % 260); } const t = new CanvasTexture(c); t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(3, 1); t.anisotropy = 8; return t; })();
+  const cutlery = new MeshPhysicalMaterial({ color: '#dcdcd6', metalness: 1, roughness: .34, roughnessMap: hair, clearcoat: .35, clearcoatRoughness: .06, envMap: china.envMap }), fork = new Group();
+  {
+    const curve = pts => { const c = new CatmullRomCurve3(pts.map(p => new Vector3(p[0], p[1], 0)), false, 'centripetal').getPoints(240); return z => { let a = 0, b = 240; while (b - a > 1) { const m = (a + b) >> 1; if (c[m].x > z) b = m; else a = m; } return lerp(c[a].y, c[b].y, clamp((z - c[a].x) / (c[b].x - c[a].x || 1))); }; };
+    const mid = curve([[-1.1, .135], [-.92, .075], [-.72, .04], [-.55, .05], [-.38, .115], [-.2, .15], [.2, .135], [.65, .085], [1.1, .036]]);     // 側面弧線
+    const wide = curve([[-.692, .152], [-.62, .16], [-.53, .156], [-.43, .115], [-.32, .062], [-.2, .044], [.0, .044], [.35, .062], [.75, .096], [.98, .112], [1.1, .1]]);
+    const thick = curve([[-1.1, .012], [-.8, .017], [-.45, .022], [-.25, .036], [0, .034], [.6, .024], [1.1, .018]]);
+    const cup = (x, z) => ss(-.3, -.6, z) * x * x * 1.7;                                                                                        // 叉頭微微內凹
+    const box = z => lerp(.8, .16, ss(-.4, -.58, z) * ss(-.84, -.68, z));      // 齒根一帶斷面變方，叉頭和叉齒才接得平
+    const sweep = (z0, z1, cx, half, nz, tip0, tip1) => gridGeo(28, nz, (u, v) => {
+      const z = lerp(z0, z1, nz === 70 ? v : 1 - (1 - v) ** 1.7), a = -Math.PI / 2 + u * Math.PI * 2, d0 = tip0 ? (z - z0) / tip0 : 1, d1 = tip1 ? (z1 - z) / tip1 : 1, e = Math.sqrt(1 - (1 - clamp(d0)) ** 2) * Math.sqrt(1 - (1 - clamp(d1)) ** 2), sink = nz === 70 ? .002 * ss(-.71, -.685, z) : 0, n = 2 / box(z), X = Math.cos(a), Y = Math.sign(Math.sin(a)) * Math.max(0, 1 - Math.abs(X) ** n) ** (1 / n);
+      const x = cx(z) + half(z) * e * X, y = mid(z) + cup(x, z) + (thick(z) - sink) * Math.max(.12, Math.sqrt(e)) * Y;
+      return [x, y, z, u, v * 2];
+    });
+    const add = g => { const m = new Mesh(g, cutlery); { const N = g.attributes.normal, w = 29, n = new Vector3(); for (let r = 0; r * w < N.count; r++) { const p = r * w, z = p + 28; n.set(N.getX(p) + N.getX(z), N.getY(p) + N.getY(z), N.getZ(p) + N.getZ(z)).normalize(); N.setXYZ(p, n.x, n.y, n.z); N.setXYZ(z, n.x, n.y, n.z); } } m.castShadow = true; fork.add(m); };
+    add(sweep(-.69, 1.1, () => 0, wide, 150, 0, .1));
+    for (const k of [-1.5, -.5, .5, 1.5]) add(sweep(-1.1, -.55, z => k * lerp(.074, .079, ss(-.62, -1.05, z)), z => lerp(lerp(.0125, .0235, clamp((z + 1.1) / .3)), .04, ss(-.78, -.69, z)), 70, .045, 0));   // 齒根變寬相接，齒縫底部自然成圓弧
+    fork.position.set(PLATE.x + FORK[0], 0, PLATE.z + FORK[1]); fork.rotation.y = FORK[2]; scene.add(fork);
+  }
+  /* 貼地的柔和接觸陰影，東西才坐得住 */
+  const contact = (w, h, draw) => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); draw(x); const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.y = .004; m.renderOrder = 1; return m; };
+  { const p = contact(3.7, 3.7, x => { const g = x.createRadialGradient(128, 128, 40, 128, 128, 124); g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(.45, 'rgba(0,0,0,.6)'); g.addColorStop(.75, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); p.position.x = PLATE.x; p.position.z = PLATE.z; scene.add(p);
+    const f = contact(.7, 2.6, x => { x.filter = 'blur(9px)'; x.fillStyle = 'rgba(0,0,0,.55)'; x.beginPath(); x.ellipse(128, 66, 52, 34, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(128, 208, 32, 36, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(114, 66, 28, 140); }); const g = new Group(); g.add(f); g.position.copy(fork.position); g.rotation.y = fork.rotation.y; scene.add(g); }
   const floorMat = new MeshStandardMaterial({ roughness: .62, metalness: 0, dithering: true }), floor = new Mesh(new CircleGeometry(40, 48), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   // 升降台：把選到的那瓣頂起來，夾爪才夾得到兩側
   const lifter = new Group(); { const p = new Mesh(new CylinderGeometry(.27, .27, .03, 40), steel), r = new Mesh(new CylinderGeometry(.05, .05, .8, 20), steel); r.position.y = -.4; lifter.add(p, r); p.castShadow = r.castShadow = true; }
@@ -173,7 +222,7 @@ export async function createStage(canvas, opt) {
   const rim = new SpotLight('#dff0ff', 40, 0, .6, 1, 1.6); rim.position.set(8.5, 5, -4); rim.target.position.set(3, .6, .5);
   const fill = new DirectionalLight('#eef4e2', .4); fill.position.set(2, 4, 8); scene.add(key, key.target, rim, rim.target, fill);
 
-  function setTheme(n) { const t = THEME[n] || THEME.dark; scene.background = new Color(t.bg); scene.fog = new Fog(t.bg, 13, 27); floorMat.color.set(t.floor); key.intensity = t.key; rim.intensity = t.rim; fill.intensity = t.fill; scene.environmentIntensity = t.env; uni.uGlow.value = t.glow; renderer.toneMappingExposure = t.exp; kick(); }
+  function setTheme(n) { const t = THEME[n] || THEME.dark; scene.background = new Color(t.bg); scene.fog = new Fog(t.bg, 13, 27); floorMat.color.set(t.floor); key.intensity = t.key; rim.intensity = t.rim; fill.intensity = t.fill; scene.environmentIntensity = t.env; china.envMapIntensity = t.table * .55; cutlery.envMapIntensity = t.table * 1.5; uni.uGlow.value = t.glow; renderer.toneMappingExposure = t.exp; kick(); }
 
   /* ---------- 時間軸 ---------- */
   const T = { lift0: .15, hover: .85, grab: 1.2, up: 1.5, place: 2.75, open: 3.0, end: 3.85 };
@@ -222,7 +271,7 @@ export async function createStage(canvas, opt) {
     vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight; const ar = vw / vh; mobile = (vw < 900 && ar < 1.15) || ar < .85;
     cam.fov = mobile ? 30 : 26; cam.aspect = ar;
     if (mobile) { const f = clamp(.52 / ar, .97, 1.35); shotA = { ...sph(v(.46, 1.2, -.1), 19.8 * f, .2, .6), sx: .015, sy: -.075 }; shotB = { ...sph(v(4.1, .32, 1.35), 11.2 * f, .3, .5), sx: 0, sy: .315 }; }
-    else { const low = vh < 520, f = clamp(1.62 / ar, .92, 1.5) * (low ? 1.1 : 1); shotA = { ...sph(v(1.05, 1.35, -.2), 13.9 * f, .2, .56), sx: .175, sy: low ? -.09 : -.055 }; shotB = { ...sph(v(4.1, .42, 1.3), 7.9 * f, .25, .46), sx: -.235, sy: -.02 }; }
+    else { const low = vh < 520, f = clamp(1.62 / ar, 1, 1.5) * (low ? 1.1 : 1); shotA = { ...sph(v(1.05, 1.35, -.2), 14.2 * f, .2, .56), sx: .175, sy: low ? -.09 : -.02 }; shotB = { ...sph(v(4.1, .4, 1.36), 8.7 * f, .25, .46), sx: -.226, sy: -.02 }; }
     needSize = true; measure(); kick();
   }
   const cc = new Vector3(); let parX = 0, parY = 0, tx = 0, ty = 0;
@@ -289,6 +338,11 @@ export async function createStage(canvas, opt) {
     if (e.pointerType === 'mouse') { tx = e.clientX / vw * 2 - 1; ty = e.clientY / vh * 2 - 1; if (opt.reduced) tx = ty = 0; kick(); if (cur < 0) setHover(hit(e)); }
   });
   const up = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (performance.now() - d.at > 90) vel = 0; vel = clamp(vel, -5, 5); if (d.m <= 6 && e.type === 'pointerup') { const k = hit(e); if (want < 0 && k >= 0) opt.onpick(k); } kick(); };
+  /* 從標籤上開始拖也能轉；沒拖動就照常當連結點 */
+  opt.labels.forEach(el => { let p = null; el.draggable = false; el.style.touchAction = getComputedStyle(canvas).touchAction;
+    el.addEventListener('pointerdown', e => { p = e.button || drag ? null : { id: e.pointerId, x: e.clientX }; vel = 0; });
+    el.addEventListener('pointermove', e => { if (!p || drag || e.pointerId !== p.id || !e.buttons || Math.abs(e.clientX - p.x) <= 6) return; drag = { id: e.pointerId, x: p.x, y: e.clientY, l: p.x, m: 7, at: performance.now() }; p = null; canvas.setPointerCapture(e.pointerId); kick(); });
+    for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { p = null; }); });
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => { if (!drag) setHover(-1); });
   canvas.addEventListener('wheel', e => { if (cur < 0 && want < 0) { vel = clamp(vel + (e.deltaY + e.deltaX) * .0022, -3, 3); kick(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
@@ -296,7 +350,7 @@ export async function createStage(canvas, opt) {
   let lost = 0;
   const setActive = on => { active = on; if (on) layout(); else { cancelAnimationFrame(raf); raf = 0; } };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setActive(false); lost = setTimeout(() => opt.onlost && opt.onlost(), 3000); });
-  canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lost); scene.environment = buildEnv(); setActive(true); });
+  canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lost); scene.environment = buildEnv(); china.envMap = cutlery.envMap = tableEnv(); setActive(true); });
 
   layout(); setTheme(opt.theme()); pose(0, -1, 0); camera(0);
   await renderer.compileAsync(scene, cam); kick();
