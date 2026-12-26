@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /img/wall/
+Disallow: /assets/pomlo-home.js
+Disallow: /img/pomlo/
 
 # AI 助理可以讀取本站，但 Pomlo 的頁面與圖片除外
 User-agent: GPTBot
