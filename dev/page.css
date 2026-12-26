@@ -15,7 +15,13 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance;word-break:ke
 .btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .nav .btn,.nav .theme-tg,.nav .mode{min-height:38px;border-radius:99px;font-size:13.5px;padding:0 16px}
-.nav .mode{display:inline-flex;align-items:center;margin-left:auto;color:var(--muted);font-weight:700;white-space:nowrap}.nav .mode:hover{color:var(--text)}.nav .theme-tg{margin-left:0;border-color:transparent;padding:0 10px}
+.nav .mode{position:relative;display:inline-flex;align-items:center;margin-left:auto;padding:0 20px;font-size:15px;color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc);font-weight:700;white-space:nowrap;transition:background .2s,color .2s}.nav .mode:hover,.nav .mode:focus-visible{background:var(--acc);color:var(--acc-ink)}
+.tip{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:10px;background:var(--text);color:var(--bg);font-size:14px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.tip::before{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.mode:hover .tip,.mode:focus-visible .tip{opacity:1;animation:none!important}
+@media(min-width:900px){.stage.ready:not(.open) .tip{animation:tip 7s 1.2s both}}
+@keyframes tip{0%,100%{opacity:0}6%,92%{opacity:1}}
+.nav .theme-tg{margin-left:0;border-color:transparent;padding:0 10px}
 
 /* ---- 內容元件（兩種模式共用） ---- */
 .slice p,.slice span,.slice s,.slice b,.slice li,figcaption{text-wrap:pretty}
@@ -54,7 +60,7 @@ html:not(.stage) .only3d,.stage .onlytext{display:none}.qa{margin-top:40px}
 .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
 .legal{font-size:12.5px;line-height:1.7;color:var(--dim)}
 
-/* ---- 閱讀模式：沒有 WebGL 或關掉 JS 時的退路；「文字版」按鈕連到原本的頁面 pomlo-text.html ---- */
+/* ---- 閱讀模式：沒有 WebGL 或關掉 JS 時的退路；「技術面」按鈕連到原本的頁面 pomlo-text.html ---- */
 #stage3d,.bar,.pick{display:none}
 html:not(.stage) .rim{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:36px}html:not(.stage) .rim a{position:static;padding:8px 0;font-size:16px;opacity:1!important;transform:none!important;visibility:visible!important}
 html:not(.stage) .nav{background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -95,7 +101,7 @@ html:not(.stage) .slice .legal{display:none}
 
 @media(max-width:640px){html:not(.stage) main{padding-top:104px}}
 @media((max-width:899px) and (max-aspect-ratio:115/100)) or (max-aspect-ratio:85/100){
-  .nav .wrap{height:60px;gap:4px;padding:0 16px}.nav .home span{display:none}.nav .home{margin-right:auto}.nav .mode{margin-left:0;padding:0 10px}
+  .nav .wrap{height:60px;gap:4px;padding:0 16px}.nav .home span{display:none}.nav .home{margin-right:auto}.nav .mode{margin-left:0;padding:0 14px;font-size:14px}
   .stage .hero{left:20px;right:20px;top:72px;width:auto;transform:none;text-align:center}
   .stage .hero h1{font-size:clamp(64px,20vw,104px);margin:0}
   .stage .hero .sub{font-size:18px;margin:10px auto 0;max-width:15em}.stage .hero p:not(.sub),.stage .hero .act .btn{display:none}.stage .hero .act{margin-top:6px}
@@ -124,3 +130,11 @@ html:not(.stage) .slice .legal{display:none}
 @media(max-width:560px){.duo,.turn{grid-template-columns:1fr;gap:34px}.arms{grid-template-columns:1fr 1fr}}
 /* 平板與直擺螢幕：上圖下文，文字置中不拉滿 */
 @media(min-width:700px) and (max-aspect-ratio:85/100){.stage .rim a{font-size:18px}.stage .hero .sub{font-size:22px}.stage .slice{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.stage .bar{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.belt,.eye{grid-template-columns:minmax(0,280px) 1fr}}
+
+/* 同頁放大圖片，和技術面同一套 */
+#lb{border:0;padding:0;margin:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain}#lb::backdrop{background:rgba(5,6,5,.94)}
+#lb figure{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 20px 24px}
+#lb img{width:min(1400px,94vw);height:auto;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:10px}
+#lb figcaption{color:#c9cfc6;font-size:15px;text-align:center}
+#lb button{position:fixed;z-index:1;top:14px;right:16px;min-height:44px;padding:0 18px;font-size:15px;font-weight:700;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:#171a18;color:#e9ece6}
+@media(max-width:700px){#lb img{max-width:none;max-height:none;width:180vw}#lb figure{align-items:flex-start;width:max-content;min-width:100%}#lb figcaption{position:sticky;left:20px;max-width:88vw;text-align:left}}

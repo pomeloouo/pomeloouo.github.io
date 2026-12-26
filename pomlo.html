@@ -6,7 +6,7 @@
 <title>Pomlo｜不用寫程式，也能指揮機械手臂</title>
 <meta name="description" content="不用寫程式，也能指揮機械手臂。搬貨、疊棧板、輸送帶夾取，都在一個網頁裡完成。">
 <link rel="canonical" href="https://pomeloouo.github.io/pomlo.html">
-<meta name="robots" content="index, follow, nosnippet, noarchive">
+<meta name="robots" content="index, follow, nosnippet, noarchive"><meta name="bingbot" content="noindex, nofollow">
 <meta name="theme-color" content="#0c0f0b" data-dark="#0c0f0b" data-light="#d3dac5">
 <meta name="color-scheme" content="dark">
 <script src="assets/theme.js?v=3"></script>
@@ -46,7 +46,13 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance;word-break:ke
 .btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .nav .btn,.nav .theme-tg,.nav .mode{min-height:38px;border-radius:99px;font-size:13.5px;padding:0 16px}
-.nav .mode{display:inline-flex;align-items:center;margin-left:auto;color:var(--muted);font-weight:700;white-space:nowrap}.nav .mode:hover{color:var(--text)}.nav .theme-tg{margin-left:0;border-color:transparent;padding:0 10px}
+.nav .mode{position:relative;display:inline-flex;align-items:center;margin-left:auto;padding:0 20px;font-size:15px;color:var(--acc);background:var(--acc-soft);border:1px solid var(--acc);font-weight:700;white-space:nowrap;transition:background .2s,color .2s}.nav .mode:hover,.nav .mode:focus-visible{background:var(--acc);color:var(--acc-ink)}
+.tip{position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:10px;background:var(--text);color:var(--bg);font-size:14px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.tip::before{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.mode:hover .tip,.mode:focus-visible .tip{opacity:1;animation:none!important}
+@media(min-width:900px){.stage.ready:not(.open) .tip{animation:tip 7s 1.2s both}}
+@keyframes tip{0%,100%{opacity:0}6%,92%{opacity:1}}
+.nav .theme-tg{margin-left:0;border-color:transparent;padding:0 10px}
 
 /* ---- 內容元件（兩種模式共用） ---- */
 .slice p,.slice span,.slice s,.slice b,.slice li,figcaption{text-wrap:pretty}
@@ -85,7 +91,7 @@ html:not(.stage) .only3d,.stage .onlytext{display:none}.qa{margin-top:40px}
 .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
 .legal{font-size:12.5px;line-height:1.7;color:var(--dim)}
 
-/* ---- 閱讀模式：沒有 WebGL 或關掉 JS 時的退路；「文字版」按鈕連到原本的頁面 pomlo-text.html ---- */
+/* ---- 閱讀模式：沒有 WebGL 或關掉 JS 時的退路；「技術面」按鈕連到原本的頁面 pomlo-text.html ---- */
 #stage3d,.bar,.pick{display:none}
 html:not(.stage) .rim{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:36px}html:not(.stage) .rim a{position:static;padding:8px 0;font-size:16px;opacity:1!important;transform:none!important;visibility:visible!important}
 html:not(.stage) .nav{background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -126,7 +132,7 @@ html:not(.stage) .slice .legal{display:none}
 
 @media(max-width:640px){html:not(.stage) main{padding-top:104px}}
 @media((max-width:899px) and (max-aspect-ratio:115/100)) or (max-aspect-ratio:85/100){
-  .nav .wrap{height:60px;gap:4px;padding:0 16px}.nav .home span{display:none}.nav .home{margin-right:auto}.nav .mode{margin-left:0;padding:0 10px}
+  .nav .wrap{height:60px;gap:4px;padding:0 16px}.nav .home span{display:none}.nav .home{margin-right:auto}.nav .mode{margin-left:0;padding:0 14px;font-size:14px}
   .stage .hero{left:20px;right:20px;top:72px;width:auto;transform:none;text-align:center}
   .stage .hero h1{font-size:clamp(64px,20vw,104px);margin:0}
   .stage .hero .sub{font-size:18px;margin:10px auto 0;max-width:15em}.stage .hero p:not(.sub),.stage .hero .act .btn{display:none}.stage .hero .act{margin-top:6px}
@@ -155,6 +161,14 @@ html:not(.stage) .slice .legal{display:none}
 @media(max-width:560px){.duo,.turn{grid-template-columns:1fr;gap:34px}.arms{grid-template-columns:1fr 1fr}}
 /* 平板與直擺螢幕：上圖下文，文字置中不拉滿 */
 @media(min-width:700px) and (max-aspect-ratio:85/100){.stage .rim a{font-size:18px}.stage .hero .sub{font-size:22px}.stage .slice{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.stage .bar{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.belt,.eye{grid-template-columns:minmax(0,280px) 1fr}}
+
+/* 同頁放大圖片，和技術面同一套 */
+#lb{border:0;padding:0;margin:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain}#lb::backdrop{background:rgba(5,6,5,.94)}
+#lb figure{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 20px 24px}
+#lb img{width:min(1400px,94vw);height:auto;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:10px}
+#lb figcaption{color:#c9cfc6;font-size:15px;text-align:center}
+#lb button{position:fixed;z-index:1;top:14px;right:16px;min-height:44px;padding:0 18px;font-size:15px;font-weight:700;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:#171a18;color:#e9ece6}
+@media(max-width:700px){#lb img{max-width:none;max-height:none;width:180vw}#lb figure{align-items:flex-start;width:max-content;min-width:100%}#lb figcaption{position:sticky;left:20px;max-width:88vw;text-align:left}}
 </style>
 <script src="assets/analytics.js" defer></script>
 </head>
@@ -162,7 +176,7 @@ html:not(.stage) .slice .legal{display:none}
 <header class="nav">
   <div class="wrap">
     <a class="home" href="./" aria-label="回到林泓佑作品集"><img src="img/pomlo.svg" alt="" width="26" height="26"><span>林泓佑作品集</span></a>
-    <a class="mode" href="pomlo-text.html">文字版</a>
+    <a class="mode" href="pomlo-text.html" aria-describedby="modeTip">技術面<span class="tip" id="modeTip" role="tooltip">這裡比較詳細</span></a>
     <a class="btn" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a>
   </div>
 </header>
@@ -184,30 +198,30 @@ html:not(.stage) .slice .legal{display:none}
     <h2>手臂買得到，會用的人難找</h2>
     <p class="lead">我當業務工程師時，在客戶現場一再看到同樣的事：設備沒問題，卡住的是操作。</p>
     <ul class="turn">
-      <li><figure><a href="img/pomlo/u-one.webp" target="_blank" rel="noopener" aria-label="放大看：同一個畫面裡有相機照片、手臂、夾取進度與停止鈕"><img src="img/pomlo/u-one.webp" alt="同一個畫面裡有相機照片、手臂、夾取進度與停止鈕" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>手臂、相機、夾爪，三套軟體切來切去</span><b><i>現在</i>一個畫面全部搞定</b></li>
-      <li><figure><a href="img/pomlo/u-corner.webp" target="_blank" rel="noopener" aria-label="放大看：棧板四個角都已教好的畫面"><img src="img/pomlo/u-corner.webp" alt="棧板四個角都已教好的畫面" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>箱子一格一格教位置</span><b><i>現在</i>教四個角，其他自動算</b></li>
-      <li><figure><a href="img/pomlo/u-blocks.webp" target="_blank" rel="noopener" aria-label="放大看：用積木拼成的手臂流程"><img src="img/pomlo/u-blocks.webp" alt="用積木拼成的手臂流程" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>想改流程，要等原廠工程師</span><b><i>現在</i>現場自己就能調整</b></li>
-      <li><figure><a href="img/pomlo/u-stuck.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄用中文寫出夾不到的原因與處理方式"><img src="img/pomlo/u-stuck.webp" alt="執行紀錄用中文寫出夾不到的原因與處理方式" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>機器停了，不知道發生什麼事</span><b><i>現在</i>畫面直接告訴你</b></li>
+      <li><figure><a href="img/pomlo/u-one.webp" aria-label="放大看：同一個畫面裡有相機照片、手臂狀態和夾取進度"><img src="img/pomlo/u-one.webp" alt="同一個畫面裡有相機照片、手臂狀態和夾取進度" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>手臂、相機、夾爪，三套軟體切來切去</span><b><i>現在</i>一個畫面全部搞定</b></li>
+      <li><figure><a href="img/pomlo/u-corner.webp" aria-label="放大看：棧板四個角都已教好的畫面"><img src="img/pomlo/u-corner.webp" alt="棧板四個角都已教好的畫面" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>箱子一格一格教位置</span><b><i>現在</i>教四個角，其他自動算</b></li>
+      <li><figure><a href="img/pomlo/u-blocks.webp" aria-label="放大看：用積木拼成的手臂流程"><img src="img/pomlo/u-blocks.webp" alt="用積木拼成的手臂流程" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>想改流程，要等原廠工程師</span><b><i>現在</i>現場自己就能調整</b></li>
+      <li><figure><a href="img/pomlo/u-stuck.webp" aria-label="放大看：執行紀錄用中文寫出夾不到的原因與處理方式"><img src="img/pomlo/u-stuck.webp" alt="執行紀錄用中文寫出夾不到的原因與處理方式" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>機器停了，不知道發生什麼事</span><b><i>現在</i>畫面直接告訴你</b></li>
     </ul>
   </section>
 
   <section class="slice" id="program" data-name="不用寫程式" aria-label="不用寫程式">
     <h2>流程用拼的，不用寫程式</h2>
     <p class="lead">把「移過去、夾起來、放下」一塊一塊拼好，手臂就照著做。</p>
-    <figure><a href="img/pomlo/editor.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/editor-m.webp" width="640" height="480"><img src="img/pomlo/editor.webp" alt="Pomlo 積木式程式編輯器" width="1600" height="900" loading="lazy"></picture></a><figcaption>每一塊積木就是一個動作，由上往下照順序做</figcaption></figure>
+    <figure><a href="img/pomlo/editor.webp" aria-label="放大截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/editor-m.webp" width="640" height="480"><img src="img/pomlo/editor.webp" alt="Pomlo 積木式程式編輯器" width="1600" height="900" loading="lazy"></picture></a><figcaption>每一塊積木就是一個動作，由上往下照順序做</figcaption></figure>
     <div class="duo">
-      <div><figure><a href="img/pomlo/u-log.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄逐行列出手臂正在做的事"><img src="img/pomlo/u-log.webp" alt="執行紀錄逐行列出手臂正在做的事" width="960" height="600" loading="lazy"></a></figure><h3>換人接手也看得懂</h3><p>每一步在做什麼，畫面用中文寫給你看。</p></div>
-      <div><figure><a href="img/pomlo/u-export.webp" target="_blank" rel="noopener" aria-label="放大看：程式卡片的選單，裡面有匯出"><img src="img/pomlo/u-export.webp" alt="程式卡片的選單，裡面有匯出" width="960" height="600" loading="lazy"></a></figure><h3>一台設定好，帶到下一台</h3><p>流程匯出成檔案，換一台電腦匯入，就能接著用。</p></div>
+      <div><figure><a href="img/pomlo/u-log.webp" aria-label="放大看：執行紀錄逐行列出手臂正在做的事"><img src="img/pomlo/u-log.webp" alt="執行紀錄逐行列出手臂正在做的事" width="960" height="600" loading="lazy"></a></figure><h3>換人接手也看得懂</h3><p>每一步在做什麼，畫面用中文寫給你看。</p></div>
+      <div><figure><a href="img/pomlo/u-export.webp" aria-label="放大看：程式卡片的選單，裡面有匯出"><img src="img/pomlo/u-export.webp" alt="程式卡片的選單，裡面有匯出" width="960" height="600" loading="lazy"></a></figure><h3>一台設定好，帶到下一台</h3><p>流程匯出成檔案，換一台電腦匯入，就能接著用。</p></div>
     </div>
   </section>
 
   <section class="slice" id="stack" data-name="貨自動疊好" aria-label="貨自動疊好">
     <span id="shots"></span><h2>教四個角，整板貨自己疊</h2>
     <p class="lead">疊幾層、怎麼排、有沒有懸空，開工前先在畫面上看過一遍。</p>
-    <figure><a href="img/pomlo/pltz.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pltz-m.webp" width="640" height="480"><img src="img/pomlo/pltz.webp" alt="Pomlo 堆棧頁：排箱圖與 3D 疊層檢視" width="1600" height="900" loading="lazy"></picture></a><figcaption>左邊的 3D 圖，就是等一下會疊出來的樣子</figcaption></figure>
+    <figure><a href="img/pomlo/pltz.webp" aria-label="放大截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pltz-m.webp" width="640" height="480"><img src="img/pomlo/pltz.webp" alt="Pomlo 堆棧頁：排箱圖與 3D 疊層檢視" width="1600" height="900" loading="lazy"></picture></a><figcaption>左邊的 3D 圖，就是等一下會疊出來的樣子</figcaption></figure>
     <div class="duo">
-      <div><figure><a href="img/pomlo/u-label.webp" target="_blank" rel="noopener" aria-label="放大看：一層八箱的排法，深色邊是標籤，全部在外圈"><img src="img/pomlo/u-label.webp" alt="一層八箱的排法，深色邊是標籤，全部在外圈" width="960" height="600" loading="lazy"></a></figure><h3>標籤一律朝外</h3><p>深色邊就是標籤。按一下，外圈箱子自動轉好，要看、要掃都方便。</p></div>
-      <div><figure><a href="img/pomlo/u-tray.webp" target="_blank" rel="noopener" aria-label="放大看：料盤 12 格與取放順序"><img src="img/pomlo/u-tray.webp" alt="料盤 12 格與取放順序" width="960" height="600" loading="lazy"></a></figure><h3>料盤也能整片做完</h3><p>格子有幾排幾列，填好就會照順序一格一格做。</p></div>
+      <div><figure><a href="img/pomlo/u-label.webp" aria-label="放大看：一層八箱的排法，深色邊是標籤，全部在外圈"><img src="img/pomlo/u-label.webp" alt="一層八箱的排法，深色邊是標籤，全部在外圈" width="960" height="600" loading="lazy"></a></figure><h3>標籤一律朝外</h3><p>深色邊就是標籤。按一下，外圈箱子自動轉好，要看、要掃都方便。</p></div>
+      <div><figure><a href="img/pomlo/u-tray.webp" aria-label="放大看：料盤 12 格與取放順序"><img src="img/pomlo/u-tray.webp" alt="料盤 12 格與取放順序" width="960" height="600" loading="lazy"></a></figure><h3>料盤也能整片做完</h3><p>格子有幾排幾列，填好就會照順序一格一格做。</p></div>
     </div>
   </section>
 
@@ -219,8 +233,8 @@ html:not(.stage) .slice .legal{display:none}
       <div><h3>看到、趕到、夾起來</h3><p>相機先看到東西，算出它等一下會走到哪裡，手臂就到那裡接它。</p><p class="note">實機拍攝，影片裡輸送帶全程沒有停。</p></div>
     </div>
     <div class="duo">
-      <div><figure><a href="img/pomlo/u-find.webp" target="_blank" rel="noopener" aria-label="放大看：相機照片上，找到的零件都框了起來"><img src="img/pomlo/u-find.webp" alt="相機照片上，找到的零件都框了起來" width="960" height="600" loading="lazy"></a></figure><h3>要夾什麼，拍一張教它認</h3><p>先給它看一次長什麼樣子，之後它自己找。</p></div>
-      <div><figure><a href="img/pomlo/u-pass.webp" target="_blank" rel="noopener" aria-label="放大看：物件正隨著輸送帶往前移動"><img src="img/pomlo/u-pass.webp" alt="物件正隨著輸送帶往前移動" width="960" height="600" loading="lazy"></a></figure><h3>來不及的不硬夾</h3><p>超過能夾的範圍就放掉，換下一個。</p></div>
+      <div><figure><a href="img/pomlo/u-find.webp" aria-label="放大看：相機照片上，找到的零件都框了起來"><img src="img/pomlo/u-find.webp" alt="相機照片上，找到的零件都框了起來" width="960" height="600" loading="lazy"></a></figure><h3>要夾什麼，拍一張教它認</h3><p>先給它看一次長什麼樣子，之後它自己找。</p></div>
+      <div><figure><a href="img/pomlo/u-pass.webp" aria-label="放大看：物件正隨著輸送帶往前移動"><img src="img/pomlo/u-pass.webp" alt="物件正隨著輸送帶往前移動" width="960" height="600" loading="lazy"></a></figure><h3>來不及的不硬夾</h3><p>超過能夾的範圍就放掉，換下一個。</p></div>
     </div>
   </section>
 
@@ -239,10 +253,10 @@ html:not(.stage) .slice .legal{display:none}
   <section class="slice" id="pulso" data-name="產量看得見" aria-label="產量看得見">
     <h2>今天做了多少，打開就知道</h2>
     <p class="lead">機台跑了多久、完成幾板、產量多少，系統自動記錄，不用人抄。</p>
-    <figure><a href="img/pomlo/pulso.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pulso-m.webp" width="640" height="480"><img src="img/pomlo/pulso.webp" alt="Pomlo 生產戰情：稼動率、完成率、產量與每小時時間軸" width="1388" height="781" loading="lazy"></picture></a><figcaption>一整天的狀況，一個畫面看完（示範資料）</figcaption></figure>
+    <figure><a href="img/pomlo/pulso.webp" aria-label="放大截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pulso-m.webp" width="640" height="480"><img src="img/pomlo/pulso.webp" alt="Pomlo 生產戰情：稼動率、完成率、產量與每小時時間軸" width="1388" height="781" loading="lazy"></picture></a><figcaption>一整天的狀況，一個畫面看完（示範資料）</figcaption></figure>
     <div class="duo">
-      <div><figure><a href="img/pomlo/u-week.webp" target="_blank" rel="noopener" aria-label="放大看：切換到週檢視的產量與稼動率"><img src="img/pomlo/u-week.webp" alt="切換到週檢視的產量與稼動率" width="960" height="600" loading="lazy"></a></figure><h3>從一天看到一年</h3><p>日、週、月、季、年切換看趨勢，也能匯出報表。</p></div>
-      <div><figure><a href="img/pomlo/u-items.webp" target="_blank" rel="noopener" aria-label="放大看：吸盤已用 92%，標示快到了"><img src="img/pomlo/u-items.webp" alt="吸盤已用 92%，標示快到了" width="960" height="600" loading="lazy"></a></figure><h3>耗材該換了會提醒</h3><p>吸盤用了幾次，系統幫你數。</p></div>
+      <div><figure><a href="img/pomlo/u-week.webp" aria-label="放大看：切換到週檢視的產量與稼動率"><img src="img/pomlo/u-week.webp" alt="切換到週檢視的產量與稼動率" width="960" height="600" loading="lazy"></a></figure><h3>從一天看到一年</h3><p>日、週、月、季、年切換看趨勢，也能匯出報表。</p></div>
+      <div><figure><a href="img/pomlo/u-items.webp" aria-label="放大看：吸盤已用 92%，標示快到了"><img src="img/pomlo/u-items.webp" alt="吸盤已用 92%，標示快到了" width="960" height="600" loading="lazy"></a></figure><h3>耗材該換了會提醒</h3><p>吸盤用了幾次，系統幫你數。</p></div>
     </div>
     <p class="note">圖為示範資料。紀錄只存在你自己的電腦，不會傳出去。</p>
   </section>
@@ -251,12 +265,12 @@ html:not(.stage) .slice .legal{display:none}
     <h2>停得下來，也說得清楚</h2>
     <p class="lead">按停止就停。斷線會發現，有警報會顯示在畫面上。</p>
     <div class="duo">
-      <div><figure><a href="img/pomlo/u-mode.webp" target="_blank" rel="noopener" aria-label="放大看：操作員模式，跳出輸入工程師密碼的視窗"><img src="img/pomlo/u-mode.webp" alt="操作員模式，跳出輸入工程師密碼的視窗" width="960" height="600" loading="lazy"></a></figure><h3>不怕按錯</h3><p>操作員只能執行、停止和基本移動。要改設定，得先輸入工程師密碼。</p></div>
-      <div><figure><a href="img/pomlo/u-zones.webp" target="_blank" rel="noopener" aria-label="放大看：設定手臂可以活動的範圍與禁止區"><img src="img/pomlo/u-zones.webp" alt="設定手臂可以活動的範圍與禁止區" width="960" height="600" loading="lazy"></a></figure><h3>只在劃好的範圍裡動</h3><p>能去哪裡、不能碰哪裡，先設定好。超出去就不動。</p></div>
+      <div><figure><a href="img/pomlo/u-mode.webp" aria-label="放大看：操作員模式，跳出輸入工程師密碼的視窗"><img src="img/pomlo/u-mode.webp" alt="操作員模式，跳出輸入工程師密碼的視窗" width="960" height="600" loading="lazy"></a></figure><h3>不怕按錯</h3><p>操作員只能執行、停止和基本移動。要改設定，得先輸入工程師密碼。</p></div>
+      <div><figure><a href="img/pomlo/u-zones.webp" aria-label="放大看：設定手臂可以活動的範圍與禁止區"><img src="img/pomlo/u-zones.webp" alt="設定手臂可以活動的範圍與禁止區" width="960" height="600" loading="lazy"></a></figure><h3>只在劃好的範圍裡動</h3><p>能去哪裡、不能碰哪裡，先設定好。超出去就不動。</p></div>
     </div>
     <h3>我真的拔過網路線</h3>
     <p>測試時把網路線拔掉，系統整個卡住，重開也沒用。我一路追到原因，改成斷線自動判定、停掉那台手臂的程式，重新連線前先確認狀態。這種事，我希望先在我這裡遇到，不是在你的產線上。</p>
-    <figure><a href="img/pomlo/u-cut.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知"><img src="img/pomlo/u-cut.webp" alt="執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知" width="960" height="704" loading="lazy"></a><figcaption>現在拔掉網路線，畫面會直接說手臂斷線了（模擬斷線示範）</figcaption></figure>
+    <figure><a href="img/pomlo/u-cut.webp" aria-label="放大看：執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知"><img src="img/pomlo/u-cut.webp" alt="執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知" width="960" height="704" loading="lazy"></a><figcaption>現在拔掉網路線，畫面會直接說手臂斷線了（模擬斷線示範）</figcaption></figure>
   </section>
 
   <section class="slice" id="brands" data-name="各廠牌都能接" aria-label="各廠牌都能接">
@@ -274,7 +288,7 @@ html:not(.stage) .slice .legal{display:none}
     <div class="eye"><img src="img/pomlo/text/photo-parts.webp" alt="海康工業相機拍到的零件原圖" width="690" height="460" loading="lazy"><div><h3>相機也接得進來</h3><p>海康工業相機接上就能拍，手臂看得到，才夾得到。</p></div></div>
     <h3>想看它實際動起來？</h3>
     <p>可以線上展示，或直接到現場跑給你看。</p>
-    <div class="cta"><a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a><a class="btn" href="pomlo-text.html">看完整功能</a></div>
+    <div class="cta"><a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a><a class="btn" href="pomlo-text.html">看技術面</a></div>
     <div class="qa">
     <h3>常見問題</h3>
     <details><summary>Pomlo 是誰開發的？</summary><p>由林泓佑獨立開發。從需求定義、系統架構、C# 設備驅動、Node.js 伺服器、Vue 介面到實機測試與版本發佈，全部一人完成。</p></details>
@@ -287,6 +301,7 @@ html:not(.stage) .slice .legal{display:none}
 
 <div class="bar"><button class="btn primary" type="button" id="back">放回去</button><button type="button" id="prev" aria-label="前一瓣"></button><span class="sep"></span><button type="button" id="next" aria-label="下一瓣"></button></div>
 <footer class="legal">© 2026 林泓佑 Will Lin。本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。 <a href="pomlo-credits.html">圖片來源</a></footer>
-<script src="assets/pomlo-page.js?v=1" defer></script>
+<dialog id="lb" aria-label="放大圖片"><button type="button">關閉</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<script src="assets/pomlo-page.js?v=2" defer></script>
 </body>
 </html>

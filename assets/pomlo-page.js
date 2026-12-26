@@ -64,8 +64,17 @@
   prev.addEventListener('click', function () { go((cur + N - 1) % N); }); next.addEventListener('click', function () { go((cur + 1) % N); });
   document.querySelectorAll('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { go(stage ? stage.front() : 0); }); });
   document.querySelectorAll('[data-turn]').forEach(function (b) { b.addEventListener('click', function () { if (stage) stage.nudge(+b.dataset.turn); }); });
+  /* 點圖在同一頁放大；另開分頁（Ctrl／中鍵）仍照瀏覽器原本的做法 */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+  document.querySelectorAll('.slice figure > a').forEach(function (a) { a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !lb.showModal) return; e.preventDefault();
+    var im = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
+    lbImg.src = a.href; lbImg.alt = im.alt; lbCap.textContent = cap ? cap.textContent : im.alt; lb.showModal(); lb.scrollTo(0, 0);
+  }); });
+  lb.addEventListener('click', function (e) { if (e.target !== lbImg) lb.close(); });
+
   addEventListener('keydown', function (e) {
-    if (e.repeat || !root.classList.contains('stage') || e.metaKey || e.ctrlKey || e.altKey || document.fullscreenElement) return;
+    if (lb.open || e.repeat || !root.classList.contains('stage') || e.metaKey || e.ctrlKey || e.altKey || document.fullscreenElement) return;
     if (e.key === 'Escape' && cur >= 0) return go(-1);
     if (/VIDEO|INPUT/.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var d = e.key === 'ArrowRight' ? 1 : -1; if (cur >= 0) go((cur + d + N) % N); else if (stage) stage.nudge(d); }

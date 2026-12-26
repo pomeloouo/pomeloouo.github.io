@@ -206,7 +206,7 @@
 </script>
 
 <style>
-/* 主色取自 Pomlo logo 的柚子綠（#8fb021），在深色底上提亮一階 */
+/* 主色取自標誌的柚子綠（#8fb021），在深色底上提亮一階 */
 :root{
   --bg:#09090b; --bg2:#0f1013; --bg3:#16171b; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
   --text:#ececec; --muted:#a0a2a8; --dim:#74767d;
@@ -292,7 +292,7 @@ section.sec{padding:112px 0 0}
 .plain small{color:var(--dim);font-size:13px}
 @media(max-width:920px){.about{grid-template-columns:1fr;gap:36px}.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}}
 
-/* Pomlo：品牌區塊 + 便當格 */
+/* 品牌區塊 + 便當格 */
 .pomlo-table{position:relative;overflow:hidden;border-radius:var(--r);background:#0c0f0b;isolation:isolate}
 .pomlo-table picture,.pomlo-table img{display:block;width:100%}
 .pomlo-table .on-light,html[data-theme="light"] .pomlo-table .on-dark{display:none}html[data-theme="light"] .pomlo-table .on-light{display:block}
@@ -440,7 +440,7 @@ footer a:hover{color:var(--acc)}
     <a class="logo" href="#top"><img src="img/pomlo.svg" alt="" width="30" height="30">林泓佑</a>
     <nav class="nav-links" aria-label="主選單">
       <a href="#about">關於</a>
-      <a href="#pomlo">Pomlo</a>
+      <template data-p="0"></template>
       <a href="#experience">經歷</a>
       <a href="#cases">案件</a>
       <a href="#web">網站作品</a>
@@ -460,7 +460,7 @@ footer a:hover{color:var(--acc)}
       <h1>林泓佑</h1>
       <p class="lead"><span id="typed">把客戶語言翻譯成技術規格，再把技術方案翻譯回客戶聽得懂的價值。</span><span class="cursor" aria-hidden="true"></span></p>
       <div class="ctas">
-        <a class="btn primary" href="#pomlo">看 Pomlo</a>
+        <template data-p="1"></template>
         <a class="btn" href="#experience">工作經歷</a>
       </div>
     </div>
@@ -477,7 +477,7 @@ footer a:hover{color:var(--acc)}
     <div class="stat"><b>3<i>+</i></b><span>年業務與工程跨業經驗</span></div>
     <div class="stat"><b>10<i>+</i></b><span>件自動化提案與導入</span></div>
     <div class="stat"><b>8</b><span>個產業，從食品到水泥製管</span></div>
-    <div class="stat"><b>15</b><span>個 Pomlo 正式版本</span></div>
+    <template data-p="2"></template>
   </div>
 </div>
 
@@ -488,7 +488,7 @@ footer a:hover{color:var(--acc)}
     <div class="about">
       <div class="story rv">
         <p>我是<strong>林泓佑</strong>，台中的業務工程師，朝陽科技大學資訊工程系。從不動產經紀、三星通訊門市管理，轉入自動化產業擔任設備工程師、點雲視覺軟體工程師，再到業務工程師，熟悉「客戶開發、現場勘查、需求釐清、方案提案、報價簽約、設計協作、試機驗收」完整專案流程。</p>
-        <p>在自動化公司 <strong>4 個月內參與 10 件以上</strong>自動化提案，產業橫跨食品、汽車零件、醫療器材、塑膠射出與水泥製管。之後我<strong>獨立開發 Pomlo</strong>，一套用瀏覽器就能操作機械手臂、相機與夾爪的控制平台，已在實機上完成堆棧與取放測試。</p>
+        <p>在自動化公司 <strong>4 個月內參與 10 件以上</strong>自動化提案，產業橫跨食品、汽車零件、醫療器材、塑膠射出與水泥製管。<template data-p="3"></template></p>
         <div class="label">核心職能</div>
         <div class="chips">
           <span class="chip hl">現場需求訪談與痛點分析</span>
@@ -545,23 +545,7 @@ footer a:hover{color:var(--acc)}
   </div>
 </section>
 
-<!-- Pomlo：入口圖由 dev/poster.mjs 從 3D 場景拍攝 -->
-<section class="sec" id="pomlo" data-nosnippet>
-  <div class="wrap">
-    <div class="pomlo-table rv">
-      <picture class="on-dark"><source media="(max-width:760px)" srcset="img/pomlo/home-m.webp" width="840" height="1040"><img src="img/pomlo/home-dark.webp" alt="柚子切面放在蛋糕架上，白色機械手臂正要夾起其中一瓣" width="2320" height="1200" loading="lazy" decoding="async"></picture>
-      <picture class="on-light"><source media="(max-width:760px)" srcset="img/pomlo/home-m-light.webp" width="840" height="1040"><img src="img/pomlo/home-light.webp" alt="" width="2320" height="1200" loading="lazy" decoding="async"></picture>
-      <div class="txt">
-        <h2>Pomlo</h2>
-        <p class="tagline">我一手做出來的<br>機械手臂控制平台</p>
-        <p>不用寫程式，也能指揮機械手臂。介紹切成八瓣，想看哪一瓣，手臂就夾給你。</p>
-        <a class="btn primary" href="pomlo.html">切開來看</a>
-      </div>
-    </div>
-    <nav class="pomlo-cuts rv" aria-label="Pomlo 介紹主題"><a href="pomlo.html#why">為什麼需要</a><a href="pomlo.html#program">不用寫程式</a><a href="pomlo.html#stack">貨自動疊好</a><a href="pomlo.html#conveyor">輸送帶夾取</a><a href="pomlo.html#teach">手把手教</a><a href="pomlo.html#pulso">產量看得見</a><a href="pomlo.html#stable">出事不慌</a><a href="pomlo.html#brands">各廠牌都能接</a></nav>
-    <p class="pomlo-role rv"><b>我的角色：</b>獨立開發者。需求定義、系統架構、C# 設備驅動、Node.js 伺服器、Vue 介面、實機測試與除錯、版本發佈與攜帶版打包，全部一手完成，並在實機上跑通堆棧、取放與視覺夾取。</p>
-  </div>
-</section>
+<template data-p="4"></template>
 
 <!-- 經歷 -->
 <section class="sec" id="experience">
@@ -571,19 +555,8 @@ footer a:hover{color:var(--acc)}
       <p class="intro">不動產、通訊門市、設備、軟體到業務工程，每一段都在練同一件事：聽懂需求，交出結果。</p>
     </div>
     <div class="tl">
-      <div class="when now rv">現在</div>
-      <div class="what rv">
-        <h3>自動化軟體開發者（Pomlo 作者）</h3>
-        <div class="co">個人專案｜機械手臂網頁控制平台</div>
-        <ul>
-          <li><b>獨立開發 Pomlo：</b>以 C# Gateway、Node.js 與 Vue 打造網頁化機械手臂控制平台，整合協作手臂、工業相機、夾爪與吸盤。</li>
-          <li><b>堆棧與取放：</b>完成棧板四角定位、自動排箱、標籤朝外、第 6 軸轉向判斷、陣列取放與輸送帶追蹤夾取，並在實機上逐項驗證。</li>
-          <li><b>現場可靠性：</b>追查拔網路線、暫停中斷線導致系統卡死的根本原因，加入心跳斷線偵測、讀取逾時保護與 Gateway 自動管理，單一設備出狀況不再拖垮整個系統。</li>
-          <li><b>生產管理：</b>內建 Pulso 生產戰情，自動記錄稼動率、完成率與產量並匯出報表；操作員與工程師分開權限，避免現場誤改參數。</li>
-          <li><b>交付與維護：</b>建立版本管理（v1.0 到 v1.3.9，共 15 版）、修改紀錄與一鍵啟動攜帶版，另一台電腦解壓即可使用。</li>
-        </ul>
-        <div class="links"><a class="btn sm" href="pomlo.html">Pomlo 完整介紹</a></div>
-      </div>
+      <template data-p="5"></template>
+      <template data-p="6"></template>
 
       <div class="when rv">2026/06 - 2026/10</div>
       <div class="what rv">
@@ -812,14 +785,7 @@ footer a:hover{color:var(--acc)}
         <ul class="abil"><li>把現場規則寫成自動排程</li><li>多支手機與看板即時同步</li><li>登入、權限與管理後台</li></ul>
         <div class="foot"><span>開啟網站</span><i>→</i></div>
       </a>
-      <a class="case rv" href="pomlo.html#imu">
-        <div class="thumb"><img src="img/work/pith.webp?v=2" alt="PITH 手機遙控 App：手機帶動協作手臂，以及遙控電腦與九軸示教畫面" width="1200" height="675" loading="lazy" decoding="async"></div>
-        <span class="ind">Android App、Python</span>
-        <h3>PITH 手機遙控 App</h3>
-        <p>一支手機遙控電腦，也能帶著機械手臂走。</p>
-        <ul class="abil"><li>手機 App 開發</li><li>手機與電腦、設備即時連線</li><li>用手機感測器控制機械手臂</li></ul>
-        <div class="foot"><span>看九軸示教影片</span><i>→</i></div>
-      </a>
+      <template data-p="7"></template>
       <a class="case rv" href="https://pomeloouo.github.io/price-list/" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/work/price-list.webp" alt="商品價目表與估價單：組電腦必備清單、數量與合計，可列印存成 PDF" width="1100" height="619" loading="lazy" decoding="async"></div>
         <span class="ind">網頁工具、自動化排程</span>
@@ -840,7 +806,7 @@ footer a:hover{color:var(--acc)}
       <p>我對工程的熱情和對跨領域整合的興趣，是驅使我走上業務工程師這條路最大的動力。我就讀朝陽科技大學資訊工程系，具備 C#、C++ 等程式語言基礎，並擁有丙級軟體應用、硬體裝修技術士證照與勞安小綠卡。</p>
       <p>過去的工作經歷讓我累積了跨領域的客戶對接經驗。不動產業務教會我「在資訊不對等的場域用同理心建立信任」，電信通路門市鍛鍊我「在十分鐘內判讀需求並提出方案」。這些看似與工程無關的歷練，正是業務工程師的底層能力：把客戶語言翻譯成技術規格，再把技術方案翻譯回客戶聽得懂的價值。</p>
       <p>2024 年正式跨入自動控制設備領域，先從機械手臂與自動化設備的設計、組立與維護開始，再進入點雲視覺軟體撰寫，2026 年成為自動化公司的業務工程師。4 個月內參與 10 餘個案件，獨立完成多份需求訪談報告、規格說明書、效益評估表與專案內容確認書。把客戶現場混亂的痛點拆解成清楚的規格與報價，再看著工程師據此做出實機，是一種跨界翻譯成功的滿足感。</p>
-      <p>談過那麼多案子之後，我想證明自己不只會說，也能做。於是我獨立開發了 Pomlo：從設備驅動、伺服器到操作介面，一行一行寫出一套讓現場人員用瀏覽器就能操作機械手臂的平台，並在實機上把堆棧、取放、視覺夾取一項項跑通。這讓我面對客戶時，更能精準判斷什麼做得到、要花多少時間、風險在哪裡。</p>
+      <template data-p="8"></template>
     </div>
   </div>
 </section>
@@ -850,7 +816,6 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="head rv"><h2>常見問題</h2></div>
     <div class="faq rv">
-      <details data-nosnippet><summary>Pomlo 是什麼？跟原廠手臂軟體有什麼不同？</summary><p>Pomlo 是我獨立開發的網頁化機械手臂控制平台。它把手臂、相機、夾爪整合在同一個瀏覽器介面，用積木編寫流程，內建棧板堆疊（PLTZ）、陣列取放與視覺（Eyso）外掛，並針對現場斷網、暫停、警報等狀況做了即時偵測與保護。<a href="pomlo.html">看完整介紹</a>。</p></details>
       <details><summary>可以為團隊帶來什麼？</summary><p>從陌生開發、現場勘查、規格與報價、效益評估（ROI）、開案會議到驗收標準的完整能力；也能自己做網站、內部工具與自動化軟體，減少跨部門往返。</p></details>
     </div>
   </div>
@@ -862,10 +827,11 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <span>© 2026 林泓佑 Will Lin</span>
     <small style="display:block;width:100%;margin-top:10px;color:var(--dim);font-size:12px">本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。</small>
-    <span><a href="pomlo.html">Pomlo</a>｜<a href="#cases">代表案件</a>｜<a href="https://github.com/pomeloouo" target="_blank" rel="noopener">GitHub</a></span>
+    <span><template data-p="9"></template><a href="#cases">代表案件</a>｜<a href="https://github.com/pomeloouo" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
+<script src="assets/pomlo-home.js?v=1"></script>
 <script>
 /* 進場動畫：元素進入畫面才淡入（IntersectionObserver，不監聽 scroll） */
 (function(){
@@ -882,7 +848,7 @@ footer a:hover{color:var(--acc)}
   (function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,i<2?500:55);}})();
 })();
 
-/* 堆棧示意動畫：兩軸手臂加垂直夾爪，從輸送帶取箱疊到棧板，對應 Pomlo 的 PLTZ 外掛 */
+/* 堆棧示意動畫：兩軸手臂加垂直夾爪，從輸送帶取箱疊到棧板 */
 (function(){
   var cv=document.getElementById('arm'),ctx=cv.getContext('2d'),hud=document.getElementById('hud');
   var W,H,S,base,L1,L2,box,ground,pickX,stackX,g;
