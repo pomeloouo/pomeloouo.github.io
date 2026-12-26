@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomlo 完整功能｜林泓佑</title>
+<meta name="description" content="Pomlo 完整功能介紹：操作與教點、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
+<link rel="canonical" href="https://pomeloouo.github.io/pomlo-text.html">
+<meta name="robots" content="index, follow, nosnippet, noarchive">
+<meta name="theme-color" content="#111312" data-dark="#111312" data-light="#f5f6f2">
+<meta name="color-scheme" content="dark">
+<script src="assets/theme.js?v=3"></script>
+<link rel="icon" href="img/pomlo.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Pomlo 完整功能">
+<meta property="og:description" content="Pomlo 完整功能介紹：操作與教點、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
+<meta property="og:url" content="https://pomeloouo.github.io/pomlo-text.html">
+<meta property="og:image" content="https://pomeloouo.github.io/img/pomlo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/theme.css?v=1">
+<style>
+:root{--bg:#111312;--bg2:#171a18;--card:#1c201d;--line:#2a2f2b;--line2:#454c45;--fg:#e9ece6;--dim:#a9b1a7;--mute:#8a9287;--lime:#b7cf3c;--lime2:#d6ea6a;--ink:#111312;--plan:#3a3f2a;--case:linear-gradient(180deg,#191c15,#141613);--sh:0 30px 80px rgba(0,0,0,.45);--navbg:rgba(17,19,18,.88);--acc:var(--lime);--muted:var(--dim)}
+html[data-theme="light"]{--bg:#f5f6f2;--bg2:#fff;--card:#fff;--line:#d9ddd1;--line2:#aeb4a4;--fg:#16181a;--dim:#4b5049;--mute:#646a61;--lime:#55710b;--lime2:#55710b;--ink:#fff;--plan:#e4ead2;--case:#eaeee0;--sh:0 18px 50px rgba(60,75,30,.16);--navbg:rgba(245,246,242,.9);--acc:var(--lime);--muted:var(--dim)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--navbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.5px}.logo img{width:28px;height:28px}
+.nav .links{display:flex;gap:20px;margin-left:auto;font-size:15px;color:var(--dim);white-space:nowrap}.nav .links a:hover,.nav .v3:hover{color:var(--lime2)}
+.nav .v3{font-size:15px;color:var(--fg);font-weight:700;white-space:nowrap}
+@media(max-width:1000px){.nav .links{display:none}.nav .v3{margin-left:auto}}
+.nav .theme-tg{margin-left:0}
+.btn{display:inline-flex;align-items:center;font-size:15px;font-weight:700;padding:11px 22px;border-radius:12px;border:1px solid var(--line2);white-space:nowrap;transition:transform .2s,border-color .2s}.btn:hover{border-color:var(--lime)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+
+/* hero */
+.hero{padding:88px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(183,207,60,.16),transparent 62%);pointer-events:none}
+.eyebrow{color:var(--lime);font-weight:700;letter-spacing:3px;font-size:14px}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.18;font-weight:800;margin:14px 0 20px;letter-spacing:.5px}
+h1 span{display:inline-block}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:20px;color:var(--dim);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stat b{display:block;font-size:34px;line-height:1.2;color:var(--lime2);font-weight:800}
+.stat span{color:var(--dim);font-size:14.5px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.shot{display:block;width:100%;padding:0;font:inherit;color:inherit;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c0d0c;box-shadow:var(--sh);cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.tile .shot img,.gal .shot img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+section{scroll-margin-top:20px}.grid2>*,.grid3>*,.feat>*{min-width:0}.tw{overflow-x:auto}
+.cap{color:var(--mute);font-size:14px;margin-top:10px}
+
+/* sections */
+section{padding:84px 0 20px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:10px}
+.num{font-size:15px;color:var(--lime);font-weight:700;letter-spacing:2px}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.3}
+.sub{color:var(--dim);max-width:820px;margin-bottom:34px;font-size:18px}
+h3{font-size:21px;font-weight:700;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:center;margin:34px 0 46px}
+.feat.rev{grid-template-columns:1fr 1.55fr}
+.feat.rev .shot{order:2}
+@media(max-width:900px){.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .shot{order:0}}
+ul.chk{list-style:none;margin-top:12px}
+ul.chk li{padding-left:26px;position:relative;margin:7px 0;color:var(--dim)}
+ul.chk li:before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:7px;border-left:2.5px solid var(--lime);border-bottom:2.5px solid var(--lime);transform:rotate(-45deg)}
+ul.chk b{color:var(--fg);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px}
+.card p{color:var(--dim);font-size:15.5px}
+.card .k{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--ink);background:var(--lime);border-radius:6px;padding:1px 8px;margin-bottom:10px}
+.card .k.plan{background:var(--plan);color:var(--lime2)}
+.tile .shot{margin-bottom:12px}
+.tile h3{font-size:18px}
+.tile p{color:var(--dim);font-size:15px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:4px 6px 0 0;font-size:14px;color:var(--dim);background:var(--bg2)}
+.tag.on{border-color:rgba(183,207,60,.5);color:var(--lime2)}
+
+/* 可串接品牌 */
+.brands{margin:6px 0 40px}
+.brands h3{margin:0 0 16px}
+.marks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.marks li{grid-column:span 4;background:#cdd2d9;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.marks img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.marks p{margin:0;height:76px;padding-bottom:14px;display:grid;place-items:center}
+.marks img.logo{aspect-ratio:auto;object-fit:contain;height:auto;max-height:44px}
+.brands .more{margin:18px 0 8px;color:var(--dim)}
+@media(max-width:700px){.marks{grid-template-columns:1fr 1fr;gap:10px}.marks li{grid-column:auto}
+.marks p{height:56px;padding-bottom:10px}.marks img.logo{max-height:32px}}
+
+/* sweet potato */
+.case{background:var(--case);border:1px solid var(--line);border-radius:22px;padding:46px 42px;margin-top:20px}
+@media(max-width:700px){.case{padding:28px 20px}}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:30px 0 10px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;position:relative}
+.flow div b{display:block;color:var(--lime2);font-size:13px;letter-spacing:1px}
+.flow div span{font-size:15.5px;font-weight:600}
+.flow div small{display:block;color:var(--mute);font-size:13px;line-height:1.5;margin-top:4px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:8px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13.5px;letter-spacing:1px}
+td:first-child{color:var(--lime2);font-weight:600;white-space:nowrap}
+td{color:var(--dim)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+
+/* cta */
+.cta{text-align:center;padding:90px 0 110px}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--dim)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;padding:24px 0 40px;text-align:center}
+
+/* 放大圖 */
+#lb{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}
+#lb::backdrop{background:rgba(5,6,5,.94)}
+#lb figure{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 20px 24px}
+#lb img{max-width:100%;max-height:calc(100dvh - 130px);width:auto;height:auto;border-radius:10px}
+#lb figcaption{color:#c9cfc6;font-size:15px;text-align:center}
+#lb button{position:fixed;top:14px;right:16px;font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#171a18;color:#e9ece6;cursor:pointer}
+@media(max-width:700px){section{padding:60px 0 12px}.wrap{padding:0 18px}.hero{padding:52px 0 20px}.lead{font-size:18px}td:first-child{white-space:normal;min-width:7em}#lb img{max-width:none;width:180vw}#lb figure{align-items:flex-start;width:max-content;min-width:100%}#lb figcaption{position:sticky;left:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script src="assets/analytics.js" defer></script>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><img src="img/pomlo.svg" alt="" width="28" height="28">Pomlo</a>
+  <div class="links"><a href="#overview">平台</a><a href="#program">程式</a><a href="#pltz">堆棧</a><a href="#eyso">視覺</a><a href="#pulso">戰情</a><a href="#yam">地瓜案</a></div>
+  <a class="v3" href="pomlo.html">3D 版</a>
+</div></nav>
+
+<main>
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">ROBOT ARM × MACHINE VISION PLATFORM</div>
+  <h1><span>一個畫面，</span><em><span>管好手臂、</span><span>相機與產線</span></em></h1>
+  <p class="lead">Pomlo 是我獨立開發的機械手臂整合平台：教點、積木編程、堆棧、視覺辨識、生產戰情都在同一套軟體裡。現場人員不用寫程式就能換線，要客製也有外掛可擴充。</p>
+  <button type="button" class="shot" style="margin-top:44px" data-cap="總覽：開工狀態與 Pulso 戰情" aria-label="放大：總覽：開工狀態與 Pulso 戰情"><img src="img/pomlo/text/home.webp" alt="Pomlo 總覽" width="1600" height="900" fetchpriority="high"></button>
+  <p class="cap">總覽頁：一眼看出能不能開工，下面就是當天的稼動率、完成率、產量與每小時時間軸。</p>
+</div></header>
+
+<!-- 1 -->
+<section id="overview"><div class="wrap">
+  <div class="sec-head"><span class="num">01</span><h2>平台與操作</h2></div>
+  <p class="sub">上方凍結列永遠看得到：選手臂、IO、變數、全域速度、示範模式、操作員／工程師、使能與停止鍵。不管切到哪一頁，<b>停止鍵與 Esc 隨時有效</b>。</p>
+
+  <div class="feat">
+    <button type="button" class="shot" data-cap="操作與教點：寸動、記錄點位" aria-label="放大：操作與教點：寸動、記錄點位"><img src="img/pomlo/text/teach.webp" alt="操作與教點" width="1600" height="900" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>操作與教點</h3>
+      <ul class="chk">
+        <li><b>寸動</b>：世界座標／關節，0.05 mm～50 mm 段距，也能按住連續移動</li>
+        <li><b>教點</b>：一鍵記錄目前位置，點位清單可移過去、可微調</li>
+        <li><b>手把操控</b>：接上遊戲手把就能寸動、教點，現場不用一直回電腦</li>
+        <li><b>工具與法蘭</b>：轉接板＋多工具 TCP，切換時自動換算舊點位</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="tile"><button type="button" class="shot" data-cap="點位清單：世界座標、關節角一起看" aria-label="放大：點位清單：世界座標、關節角一起看"><img src="img/pomlo/text/points.webp" alt="點位" width="1600" height="900" loading="lazy" decoding="async"></button><h3>點位管理</h3><p>世界座標與關節角並列，改數值可用正逆解重新計算。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="IO 表：輸出／輸入即時狀態" aria-label="放大：IO 表：輸出／輸入即時狀態"><img src="img/pomlo/text/io.webp" alt="IO 表" width="1600" height="900" loading="lazy" decoding="async"></button><h3>IO 表</h3><p>DO／DI 即時燈號，可直接點擊切換輸出，方便試車。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="手把：搖桿寸動與按鍵自訂" aria-label="放大：手把：搖桿寸動與按鍵自訂"><img src="img/pomlo/text/gpad.webp" alt="手把" width="1600" height="900" loading="lazy" decoding="async"></button><h3>手把操控</h3><p>搖桿寸動、按鍵自訂動作，示教更快。</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:30px">
+    <div class="card"><span class="k">現場</span><h3>操作員／工程師兩種模式</h3><p>操作員只看得到執行、停止、清警報、寸動等日常功能；改設定、改程式要輸入工程師密碼。避免現場誤改參數。</p></div>
+    <div class="card"><span class="k">穩定</span><h3>斷線馬上知道</h3><p>手臂斷線會跳出通知，正在用它的程式會停下來。重新連線後夾爪保持原狀，夾著的東西不會掉。警報列直接顯示原因與「清除警報」。</p></div>
+  </div>
+</div></section>
+
+<!-- 2 -->
+<section id="program"><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>積木式編程</h2></div>
+  <p class="sub">用拖拉積木組流程，不用寫程式碼。移動、夾爪、IO、等待、迴圈、變數、堆棧、視覺都有對應積木，換產品時現場自己就能改。</p>
+  <div class="feat rev">
+    <button type="button" class="shot" data-cap="程式編輯器：視覺抓取＋堆棧流程" aria-label="放大：程式編輯器：視覺抓取＋堆棧流程"><img src="img/pomlo/text/editor-stack.webp" alt="程式編輯器" width="1600" height="900" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>拍照 → 找料 → 夾取 → 放置</h3>
+      <ul class="chk">
+        <li><b>手臂移動</b>：MovL／關節插補、速度與加速度、點位偏移</li>
+        <li><b>視覺積木</b>：拍照找物、取第幾個結果、自動換算手臂座標</li>
+        <li><b>堆棧／陣列積木</b>：自動算出下一箱位置，記錄進度</li>
+        <li><b>執行進度視窗</b>：一按就看到堆到第幾層、第幾箱</li>
+        <li><b>程式匯入／匯出</b>：在不同機台之間複製流程</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="tile"><button type="button" class="shot" data-cap="影像辨識程式" aria-label="放大：影像辨識程式"><img src="img/pomlo/text/programs.webp" alt="影像辨識程式" width="1600" height="900" loading="lazy" decoding="async"></button><h3>從範例改起</h3><p>內建範例程式，新案子不用從零開始。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="變數視窗：執行中即時監看" aria-label="放大：變數視窗：執行中即時監看"><img src="img/pomlo/text/vars.webp" alt="變數" width="1600" height="900" loading="lazy" decoding="async"></button><h3>變數與流程監看</h3><p>執行中即時看到每個變數的值與流程結果，除錯不用猜。</p></div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section id="pltz"><div class="wrap">
+  <div class="sec-head"><span class="num">03</span><h2>PLTZ 堆棧與陣列</h2></div>
+  <p class="sub">輸入棧板與箱子尺寸，教四個角，系統自動排箱、算每一箱的放置點與靠近路徑。2D／3D 預覽，放之前就知道會怎麼疊。</p>
+  <div class="feat">
+    <button type="button" class="shot" data-cap="PLTZ 堆棧：疊層、箱子、四角定位" aria-label="放大：PLTZ 堆棧：疊層、箱子、四角定位"><img src="img/pomlo/text/pallets-3d.webp" alt="堆棧" width="1600" height="900" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>堆棧（碼垛／拆垛）</h3>
+      <ul class="chk">
+        <li><b>自動排列</b>：每層不同排法、不同箱高都可以</li>
+        <li><b>標籤朝外</b>：自動把外圈箱子標籤轉向外面，朝不了外的會標出來</li>
+        <li><b>手腕判斷</b>：自動選正轉／反轉，避開第 6 軸極限</li>
+        <li><b>四角定位</b>：教四角就能套用到傾斜、不規則的棧板</li>
+        <li><b>防呆</b>：四角間距跟設定尺寸不符時主動提醒</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feat rev">
+    <button type="button" class="shot" data-cap="陣列取放：格子編號與教點" aria-label="放大：陣列取放：格子編號與教點"><img src="img/pomlo/text/matrix.webp" alt="陣列" width="1600" height="900" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>陣列取放</h3>
+      <p style="color:var(--dim)">料盤、治具的 N × M 格子，教三個角就自動算出每一格。可設定走法順序（逐行／蛇行），搭配「整片做完」積木與進度視窗使用。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<section id="eyso"><div class="wrap">
+  <div class="sec-head"><span class="num">04</span><h2>Eyso 視覺</h2></div>
+  <p class="sub">相機直接接進平台，從拍照、找物、檢測到手眼校正都在同一個地方完成，結果直接送給手臂。</p>
+  <div class="feat">
+    <button type="button" class="shot" data-cap="樣板比對：一次找出所有端子台的位置與角度" aria-label="放大：樣板比對：一次找出所有端子台的位置與角度"><img src="img/pomlo/text/templates-test.webp" alt="樣板比對" width="1600" height="900" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>樣板比對：散亂工件也找得到</h3>
+      <p style="color:var(--dim)">圖中是實際拍攝的端子台，隨意擺放、角度不一。系統一次找出每一個的位置、角度與分數，手臂依序夾取。</p>
+      <ul class="chk">
+        <li>可設定旋轉範圍、最低分數、最多幾個</li>
+        <li>多組樣板，正反面分開辨識</li>
+        <li>「拍照測試」立刻看結果，不用跑程式</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="tile"><button type="button" class="shot" data-cap="即時影像與拍照存檔" aria-label="放大：即時影像與拍照存檔"><img src="img/pomlo/text/vision-live.webp" alt="視覺" width="1600" height="900" loading="lazy" decoding="async"></button><h3>即時影像</h3><p>工業相機即時畫面，曝光、增益可調，拍照直接存進照片庫。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="影像檢測：步驟式處理流程" aria-label="放大：影像檢測：步驟式處理流程"><img src="img/pomlo/text/inspect-run.webp" alt="影像檢測" width="1600" height="900" loading="lazy" decoding="async"></button><h3>影像檢測</h3><p>二值化、Blob、邊緣、QR 碼等步驟由上往下組合，檢測結果可直接給夾取位置。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="相機校正：像素與手臂座標配對" aria-label="放大：相機校正：像素與手臂座標配對"><img src="img/pomlo/text/calib-shot.webp" alt="相機校正" width="1600" height="700" loading="lazy" decoding="async"></button><h3>手眼校正</h3><p>手臂點標記、相機點影像，配對後自動算誤差，告訴你準不準。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="視覺取放：拍照點、夾取、放置一次設定" aria-label="放大：視覺取放：拍照點、夾取、放置一次設定"><img src="img/pomlo/text/vjobs.webp" alt="視覺取放" width="1600" height="900" loading="lazy" decoding="async"></button><h3>視覺取放</h3><p>拍照位置、夾取高度、放置方式一頁設定好，程式只要一個積木。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="照片庫" aria-label="放大：照片庫"><img src="img/pomlo/text/photos.webp" alt="照片庫" width="1600" height="900" loading="lazy" decoding="async"></button><h3>照片庫</h3><p>所有拍過的照片集中管理，做樣板、調參數、追問題都從這裡挑。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="實拍原圖：海康工業相機" aria-label="放大：實拍原圖：海康工業相機"><img src="img/pomlo/text/photo-parts.webp" alt="實拍" width="690" height="460" loading="lazy" decoding="async"></button><h3>實際相機原圖</h3><p>海康工業相機 3072 × 2048 原始畫面，上面的辨識都是用這種照片做的。</p></div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<section id="pulso"><div class="wrap">
+  <div class="sec-head"><span class="num">05</span><h2>Pulso 生產戰情</h2></div>
+  <p class="sub">內建在總覽頁，不用另外買系統。手臂跑了多久、停了多久、為什麼停，全部自動記錄。資料存在本機，不需要連網。</p>
+  <div class="grid2">
+    <div class="tile"><button type="button" class="shot" data-cap="Pulso 日報" aria-label="放大：Pulso 日報"><img src="img/pomlo/text/home.webp" alt="Pulso 日" width="1600" height="900" loading="lazy" decoding="async"></button><h3>日報</h3><p>稼動率、人員活動率、完成率、單棧時間、產量，下面是每小時的時間軸。</p></div>
+    <div class="tile"><button type="button" class="shot" data-cap="Pulso 週報" aria-label="放大：Pulso 週報"><img src="img/pomlo/text/pulso-week.webp" alt="Pulso 週" width="1600" height="900" loading="lazy" decoding="async"></button><h3>日／週／月／季／年</h3><p>切換期間看趨勢，一鍵匯出報表給主管。</p></div>
+  </div>
+  <div class="grid3" style="margin-top:24px">
+    <div class="card"><span class="k">指標</span><h3>機台稼動率</h3><p>執行時間 ÷ 生產時間。從當天第一次執行才開始算，前置設定不會拉低數字。</p></div>
+    <div class="card"><span class="k">指標</span><h3>人員活動率</h3><p>暫停、警報、等換盤、人工操作的時間比例，看出哪裡最需要人。</p></div>
+    <div class="card"><span class="k">保養</span><h3>耗材提醒</h3><p>吸盤、夾爪按次數計算壽命，快到時提醒更換，並留下更換紀錄。</p></div>
+  </div>
+</div></section>
+
+<!-- 6 -->
+<section id="devices"><div class="wrap">
+  <div class="sec-head"><span class="num">06</span><h2>設備與擴充</h2></div>
+  <p class="sub">手臂、相機用驅動接進來，同一套操作方式。新功能用外掛加上去，不動到主程式。</p>
+  <div class="brands">
+    <h3>可串接的手臂與相機</h3>
+    <ul class="marks">
+      <li><img src="img/pomlo/brand/jaka.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:40%" src="img/pomlo/brand/logo-jaka.webp" alt="JAKA" width="480" height="120" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/fairino.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:62%" src="img/pomlo/brand/logo-fairino.svg" alt="FAIRINO 法奧" width="622" height="69" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/abb.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:30%" src="img/pomlo/brand/logo-abb.svg" alt="ABB" width="78" height="30" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/yaskawa.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:54%" src="img/pomlo/brand/logo-yaskawa.svg" alt="YASKAWA 安川" width="284" height="43" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/fanuc.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:50%" src="img/pomlo/brand/logo-fanuc.svg" alt="FANUC" width="381" height="67" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/mycobot.webp" alt="" width="800" height="800" loading="lazy" decoding="async"><p><img class="logo" style="width:52%" src="img/pomlo/brand/logo-mycobot.webp" alt="大象機器人 myCobot" width="480" height="126" loading="lazy"></p></li>
+    </ul>
+    <p class="more">海康工業相機、夾爪與吸盤也能一起控制。其他品牌可評估串接。</p>
+  </div>
+  <div class="feat rev">
+    <button type="button" class="shot" data-cap="設備：手臂與相機連線狀態" aria-label="放大：設備：手臂與相機連線狀態"><img src="img/pomlo/text/devices.webp" alt="設備" width="960" height="540" loading="lazy" decoding="async"></button>
+    <div>
+      <h3>外掛</h3>
+      <div><span class="tag on">Eyso 視覺</span><span class="tag on">PLTZ 堆棧／陣列</span><span class="tag on">Gpad 手把</span><span class="tag on">地瓜量測</span></div>
+      <ul class="chk"><li><b>更新不蓋資料</b>：升版時點位、程式、設定都保留</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 sweet potato -->
+<section id="yam"><div class="wrap">
+  <div class="sec-head"><span class="num">07</span><h2>延伸案例：地瓜量測與分級</h2></div>
+  <p class="sub">輸送帶上的地瓜大小、形狀都不一樣，要依重量分級並由手臂撿取裝箱。我直接用 Pomlo 現有的相機、校正、外掛架構，幾天內做出量測工具。</p>
+
+  <div class="case">
+    <div class="grid2" style="align-items:center">
+      <button type="button" class="shot" data-cap="地瓜量測：自動切出輪廓、計算尺寸與估重" aria-label="放大：地瓜量測：自動切出輪廓、計算尺寸與估重"><img src="img/pomlo/text/yam-shot.webp" alt="地瓜量測" width="1600" height="900" loading="lazy" decoding="async"></button>
+      <div>
+        <h3>用 2D 相機估出重量</h3>
+        <p style="color:var(--dim)">拍一張照片，自動切出地瓜輪廓，換算成實際長寬、面積與體積，再對照實測資料估出重量、分到對應等級。</p>
+        <ul class="chk">
+          <li><b>自動切割</b>：去雜點、補洞，碰到畫面邊緣的自動排除</li>
+          <li><b>主軸量測</b>：不管怎麼擺都沿長軸量，彎曲的地瓜用切片計算體積</li>
+          <li><b>樣本與擬合</b>：輸入實重建立資料庫，四種估法比較、交叉驗證誤差</li>
+          <li><b>分級表</b>：落在哪個重量區間就分到哪一級</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div><b>STEP 1</b><span>拍照</span><small>Eyso 相機／照片庫／上傳</small></div>
+      <div><b>STEP 2</b><span>校正尺寸</span><small>點兩點換算 mm／像素</small></div>
+      <div><b>STEP 3</b><span>切出輪廓</span><small>自動門檻、去雜點、補洞</small></div>
+      <div><b>STEP 4</b><span>算體積</span><small>主軸切片／橢圓體／面積</small></div>
+      <div><b>STEP 5</b><span>估重分級</span><small>對照樣本資料庫分級</small></div>
+    </div>
+
+    <h3 style="margin-top:36px">這個案子用到 Pomlo 的哪些東西</h3>
+    <div class="tw"><table>
+      <tr><th>Pomlo 功能</th><th>在地瓜案的用途</th></tr>
+      <tr><td>Eyso 相機與照片庫</td><td>直接拍照、存照片、挑舊照片重算，不用另外寫相機程式</td></tr>
+      <tr><td>外掛架構</td><td>量測工具做成獨立外掛，裝上就出現在選單，不影響其他功能</td></tr>
+      <tr><td>相機校正</td><td>像素換成實際 mm；之後撿取時把地瓜位置換成手臂座標</td></tr>
+      <tr><td>影像縮放與量測畫面</td><td>最多放大 40 倍、十字線校正點，邊緣量得更準</td></tr>
+      <tr><td>法奧手臂驅動</td><td>撿取裝箱；下一階段搭配輸送帶追蹤做邊走邊撿</td></tr>
+      <tr><td>Pulso 戰情</td><td>記錄處理量、稼動率，分級結果可匯出報表</td></tr>
+    </table></div>
+
+    <div class="grid3" style="margin-top:30px">
+      <div class="card"><span class="k">已完成</span><h3>靜態量測工具</h3><p>拍照、切割、量測、樣本、擬合、分級表都能用。合成影像驗證：橢圓形誤差 &lt; 0.5%，彎曲形用切片法 +1.3%。</p></div>
+      <div class="card"><span class="k plan">下一步</span><h3>實測建立資料庫</h3><p>先量 30～50 顆確認厚度係數，再擴充到 200 顆以上的尺寸與重量資料。</p></div>
+      <div class="card"><span class="k plan">規劃中</span><h3>輸送帶邊走邊撿</h3><p>先做「走走停停」撿取，再加編碼器與手臂輸送帶追蹤；不夠準時加線雷射量高度。</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:30px">
+      <div class="tile"><button type="button" class="shot" data-cap="實拍：工業相機拍到的地瓜原圖" aria-label="放大：實拍：工業相機拍到的地瓜原圖"><img src="img/pomlo/text/photo-yam.webp" alt="地瓜原圖" width="480" height="320" loading="lazy" decoding="async"></button><p>相機原始畫面</p></div>
+      <div class="tile"><button type="button" class="shot" data-cap="地瓜量測：設定與樣本表" aria-label="放大：地瓜量測：設定與樣本表"><img src="img/pomlo/text/yam.webp" alt="量測設定" width="1600" height="900" loading="lazy" decoding="async"></button><p>量測設定與樣本資料</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+  <h2>想看實機示範？</h2>
+  <p>歡迎帶著您的工件來，我用 Pomlo 現場評估可行性：手臂選型、夾治具、視覺、節拍一次討論。</p>
+  <p class="act"><a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a><a class="btn" href="pomlo.html">看 3D 版</a></p>
+</div></div>
+</main>
+
+<footer><div class="wrap">畫面為實際軟體截圖，部分數字為示範資料，內部網路位址已遮蔽。<br>© 2026 林泓佑｜<a href="./"><u>作品集首頁</u></a><br><small>本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。</small> <a href="pomlo-credits.html">圖片來源</a></div></footer>
+
+<dialog id="lb" aria-label="放大圖片"><button type="button">關閉</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<script>
+(function(){var d=document.getElementById('lb'),i=d.querySelector('img'),c=d.querySelector('figcaption');
+document.querySelectorAll('.shot').forEach(function(s){s.addEventListener('click',function(){var p=s.querySelector('img');i.src=p.currentSrc||p.src;i.alt=p.alt;c.textContent=s.dataset.cap;d.showModal();d.scrollTo(0,0)})});
+d.addEventListener('click',function(e){if(e.target!==i)d.close()});})();
+</script>
+</body>
+</html>

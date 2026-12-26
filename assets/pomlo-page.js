@@ -1,0 +1,89 @@
+/* Pomlo 介紹頁：主題切換、網址、鍵盤。3D 本體在 pomlo-stage.js，跑不動時退回一般可閱讀的頁面。 */
+(function () {
+  var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
+  var slices = [].slice.call(document.querySelectorAll('.slice')), names = slices.map(function (s) { return s.dataset.name; }), N = slices.length;
+  var rim = $('.rim'), canvas = $('#stage3d'), back = $('#back'), prev = $('#prev'), next = $('#next'), frontName = $('#frontName');
+  var opener = null, stage = null, cur = -1, loading = false, base = document.title, frontK = -1;
+  var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var links = slices.map(function (s, k) {
+    var a = rim.children[k];
+    a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || !root.classList.contains('stage')) return; e.preventDefault(); go(k); });
+    a.addEventListener('mouseenter', function () { if (stage && cur < 0) stage.hover(k); }); a.addEventListener('focus', function () { if (stage && cur < 0 && a.matches(':focus-visible')) stage.hover(k); });
+    a.addEventListener('mouseleave', function () { if (stage && cur < 0) stage.hover(-1); }); a.addEventListener('blur', function () { if (stage && cur < 0) stage.hover(-1); });
+    [].forEach.call(s.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 5)); });
+    s.querySelector('h2').tabIndex = -1; return a;
+  });
+
+  /* 看過的主題：標籤打勾、果肉轉成紅柚。只留在記憶體，重新整理就是一顆全新的柚子 */
+  var seen = {};
+  function paint() {
+    slices.forEach(function (s, k) { var y = !!seen[s.id]; links[k].classList.toggle('seen', y); if (y) links[k].setAttribute('aria-label', names[k] + '，看過了'); });
+    var n = Object.keys(seen).length; $('#count').textContent = n ? '看過 ' + n + '／' + N + ' 瓣' : '';
+    frontK = -1;
+  }
+  function mark(k) { if (seen[slices[k].id]) return; seen[slices[k].id] = 1; paint(); if (stage) stage.refresh(); }
+  paint();
+
+  function find(id) {
+    var el = id && document.getElementById(id), s = el && el.closest('.slice');
+    return s ? { k: slices.indexOf(s), el: el === s ? null : el } : { k: -1 };
+  }
+  function open(k, el) {
+    var was = cur; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
+    slices.forEach(function (s, i) {
+      if (i !== k) { s.classList.remove('on', 'show'); s.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
+    });
+    document.title = k >= 0 ? names[k] + '｜Pomlo' : base;
+    if (stage) stage.select(k);
+    if (k < 0) { if (was < 0) return;
+      /* 焦點還給打開它的地方；標籤此時還是隱藏的，要先顯示才接得到焦點 */
+      var to = opener && opener !== document.body && document.contains(opener) ? opener : links[was]; opener = null;
+      setTimeout(function () { if (cur >= 0) return; to.style.visibility = 'visible'; to.focus({ preventScroll: true }); if (document.activeElement !== to) { links[was].style.visibility = 'visible'; links[was].focus({ preventScroll: true }); } }, 60);
+      return; }
+    var s = slices[k]; prev.textContent = '← ' + names[(k + N - 1) % N]; next.textContent = names[(k + 1) % N] + ' →';
+    s.classList.add('on'); s.scrollTop = 0;
+    /* 不等手臂做完：動作進行到一半，文字就先出現 */
+    setTimeout(function () {
+      if (cur !== k) return; s.classList.add('show'); setTimeout(function () { if (cur === k) mark(k); }, 1500); s.querySelector('h2').focus({ preventScroll: true });
+      if (el) reveal(s, el);
+    }, reduced || !stage ? 0 : was >= 0 ? 700 : 1150);
+    if (window.trackEvent) window.trackEvent('slice_open', { slice: s.id, name: names[k] });
+  }
+  /* 用 offsetTop 算，不受進場位移動畫影響；圖片載入前後各對一次 */
+  function reveal(s, el) {
+    var at = function () { var y = 0, n = el; while (n && n !== s) { y += n.offsetTop; n = n.offsetParent; } s.scrollTop = y - (innerWidth < 900 && innerHeight > innerWidth ? 30 : 116); };
+    at(); if (document.readyState !== 'complete') addEventListener('load', function () { setTimeout(at, 60); }, { once: true });
+  }
+  function route() { var f = find(location.hash.slice(1)); if (f.k !== cur) open(f.k, f.el); else if (f.el) reveal(slices[f.k], f.el); }
+  function go(k) { var u = k >= 0 ? '#' + slices[k].id : location.pathname + location.search;
+    history[cur >= 0 && k >= 0 ? 'replaceState' : 'pushState'](null, '', u); route();   /* 瓣與瓣之間不堆紀錄，上一頁直接回到整顆柚子 */
+  }
+
+  addEventListener('popstate', function () { if (root.classList.contains('stage')) route(); });
+  back.addEventListener('click', function () { go(-1); });
+  prev.addEventListener('click', function () { go((cur + N - 1) % N); }); next.addEventListener('click', function () { go((cur + 1) % N); });
+  document.querySelectorAll('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { go(stage ? stage.front() : 0); }); });
+  document.querySelectorAll('[data-turn]').forEach(function (b) { b.addEventListener('click', function () { if (stage) stage.nudge(+b.dataset.turn); }); });
+  addEventListener('keydown', function (e) {
+    if (e.repeat || !root.classList.contains('stage') || e.metaKey || e.ctrlKey || e.altKey || document.fullscreenElement) return;
+    if (e.key === 'Escape' && cur >= 0) return go(-1);
+    if (/VIDEO|INPUT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var d = e.key === 'ArrowRight' ? 1 : -1; if (cur >= 0) go((cur + d + N) % N); else if (stage) stage.nudge(d); }
+  });
+  addEventListener('themechange', function (e) { if (stage) stage.setTheme(e.detail); });
+
+  function flat() { root.classList.remove('stage', 'open', 'ready'); slices.forEach(function (s) { s.classList.remove('on', 'show'); }); document.title = base; cur = -1; if (stage) { stage.select(-1); stage.setActive(false); } }
+  function fail() { var f = find(location.hash.slice(1)), k = cur >= 0 ? cur : f.k; root.classList.remove('can3d'); flat(); stage = null; if (k >= 0) (f.k === k && f.el || slices[k]).scrollIntoView(); }
+  function load() {
+    if (stage) { stage.setActive(true); root.classList.add('ready'); route(); return; }
+    if (loading) return; loading = true;
+    import('./pomlo-stage.js?v=1').then(function (m) {
+      return m.createStage(canvas, {
+        assets: 'assets/pomlo/', labels: links, reduced: reduced, seen: function (k) { return !!seen[slices[k].id]; }, theme: function () { return root.getAttribute('data-theme'); }, onpick: go, onlost: fail,
+        spinning: function () { var a = document.activeElement; return !(a && a !== document.body && a.closest('.rim,.pick,.hero') && a.matches(':focus-visible')); },
+        onframe: function (p, f) { if (f !== frontK) { frontK = f; frontName.textContent = names[f] + (seen[slices[f].id] ? ' ✓' : ''); } }
+      });
+    }).then(function (s) { stage = s; window.__stage = s; if (root.classList.contains('stage')) { root.classList.add('ready'); route(); if (cur >= 0) s.select(cur); } else s.setActive(false); }).catch(function (e) { console.error(e); fail(); });
+  }
+  if (root.classList.contains('stage')) { route(); load(); }
+})();

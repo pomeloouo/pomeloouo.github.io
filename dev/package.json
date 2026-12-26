@@ -1,0 +1,1 @@
+{"name":"pomlo-stage","private":true,"type":"module","scripts":{"build":"esbuild stage.js --bundle --minify --format=esm --target=es2020 --outfile=../assets/pomlo-stage.js"},"dependencies":{"esbuild":"^0.28.2","puppeteer-core":"^26.3.0","three":"^0.188.0"}}

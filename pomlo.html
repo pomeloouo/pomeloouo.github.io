@@ -3,325 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pomlo｜網頁化機械手臂控制平台（堆棧、陣列取放、視覺夾取）｜林泓佑</title>
-<meta name="description" content="Pomlo 是林泓佑獨立開發的網頁化機械手臂控制平台：用瀏覽器連線協作手臂、工業相機與夾爪，積木式編寫程式，內建 PLTZ 棧板堆疊、陣列取放與 Eyso 視覺外掛。C# Gateway、Node.js 與 Vue 架構，已在實機驗證。">
+<title>Pomlo｜不用寫程式，也能指揮機械手臂</title>
+<meta name="description" content="不用寫程式，也能指揮機械手臂。搬貨、疊棧板、輸送帶夾取，都在一個網頁裡完成。">
 <link rel="canonical" href="https://pomeloouo.github.io/pomlo.html">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#09090b">
+<meta name="robots" content="index, follow, nosnippet, noarchive">
+<meta name="theme-color" content="#0c0f0b" data-dark="#0c0f0b" data-light="#d3dac5">
 <meta name="color-scheme" content="dark">
-<script src="assets/theme.js?v=2"></script>
+<script src="assets/theme.js?v=3"></script>
 <link rel="icon" href="img/pomlo.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="林泓佑 作品集">
-<meta property="og:title" content="Pomlo｜林泓佑獨立開發的網頁化機械手臂控制平台">
-<meta property="og:description" content="打開瀏覽器，就能操作機械手臂、相機與夾爪。堆棧、陣列取放、視覺夾取，實機驗證。">
+<meta property="og:title" content="Pomlo｜不用寫程式，也能指揮機械手臂">
+<meta property="og:description" content="不用寫程式，也能指揮機械手臂。搬貨、疊棧板、輸送帶夾取，都在一個網頁裡完成。">
 <meta property="og:url" content="https://pomeloouo.github.io/pomlo.html">
-<meta property="og:image" content="https://pomeloouo.github.io/og-cover.png">
+<meta property="og:image" content="https://pomeloouo.github.io/img/pomlo/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://pomeloouo.github.io/pomlo.html#software",
-      "name": "Pomlo",
-      "url": "https://pomeloouo.github.io/pomlo.html",
-      "image": "https://pomeloouo.github.io/img/pomlo.svg",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "工業機械手臂控制軟體",
-      "operatingSystem": "Windows",
-      "softwareVersion": "1.3.9",
-      "datePublished": "2026-11-19",
-      "dateModified": "2026-12-26",
-      "description": "網頁化機械手臂控制平台：C# Gateway 連接手臂、工業相機與夾爪，Node.js 伺服器執行程式並即時推播狀態，Vue 前端提供積木式程式編輯、點位教導、PLTZ 棧板堆疊、陣列取放與 Eyso 視覺夾取。",
-      "featureList": ["積木式程式編輯", "點位教導與座標換算", "PLTZ 棧板堆疊規劃", "陣列取放", "遊戲手把操控手臂", "手機九軸示教", "輸送帶追蹤夾取", "Eyso 樣板比對與視覺夾取", "Pulso 生產戰情", "操作員與工程師模式", "程式匯入匯出", "全域速度即時調整", "心跳斷線偵測", "一鍵啟動攜帶版"],
-      "author": { "@type": "Person", "@id": "https://pomeloouo.github.io/#person", "name": "林泓佑", "url": "https://pomeloouo.github.io/" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "林泓佑 作品集", "item": "https://pomeloouo.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Pomlo", "item": "https://pomeloouo.github.io/pomlo.html" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Pomlo 是誰開發的？", "acceptedAnswer": { "@type": "Answer", "text": "Pomlo 由林泓佑獨立開發，從需求定義、系統架構、C# 設備驅動、Node.js 伺服器、Vue 介面到實機測試與版本發佈，全部由他一人完成。" } },
-        { "@type": "Question", "name": "Pomlo 能做什麼？", "acceptedAnswer": { "@type": "Answer", "text": "用瀏覽器連線機械手臂、工業相機與夾爪；以積木編寫手臂流程；教導點位；規劃棧板堆疊與陣列取放；用樣板比對做視覺定位與夾取。" } },
-        { "@type": "Question", "name": "Pomlo 用什麼技術？", "acceptedAnswer": { "@type": "Answer", "text": "C# Gateway 負責設備驅動，Node.js（Fastify）伺服器負責程式執行與 WebSocket 推播，前端使用 Vue 3、Pinia 與 Blockly。" } }
-      ]
-    }
-  ]
-}
-</script>
-<style>
-:root{--bg:#09090b;--bg2:#0f1013;--bg3:#16171b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--text:#ececec;--muted:#a0a2a8;--dim:#74767d;--acc:#b5d63f;--acc-ink:#0c0d0a;--acc-soft:rgba(181,214,63,.1);--acc-line:rgba(181,214,63,.35);--warm:#f0a948;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;--r:14px;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 85% -8%,rgba(181,214,63,.09),transparent 62%)}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-.nav{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:16px;height:64px;font-size:14px}
-.nav a{text-decoration:none;color:var(--muted)}
-.nav a:hover{color:var(--text)}
-.nav .here{color:var(--text);font-weight:700}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px;font-weight:700;padding:12px 22px;border-radius:12px;border:1px solid var(--line2);white-space:nowrap;transition:transform .3s var(--ease),border-color .2s,color .2s}
-.btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
-.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.btn.primary:hover{color:var(--acc-ink)}
-.nav .btn{margin-left:auto;padding:8px 15px;font-size:13.5px;color:var(--acc-ink)}
-
-.hero{padding:136px 0 72px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
-.hero img{width:132px;height:132px}
-.hero h1{font-size:clamp(44px,7vw,76px);line-height:1.05;letter-spacing:1px}
-.hero .sub{font-size:clamp(17px,2vw,21px);color:var(--acc);font-weight:700;margin:12px 0 10px}
-.hero p{color:var(--soft);max-width:40em}
-.hero .meta{margin-top:18px;font-size:13.5px;color:var(--dim)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:110px}.hero img{width:88px;height:88px}}
-
-section{padding:72px 0 0}
-h2{font-size:clamp(26px,3.6vw,36px);line-height:1.3;letter-spacing:1px}
-.intro{color:var(--muted);margin-top:10px;max-width:44em}
-.head{margin-bottom:32px}
-
-/* 痛點對照 */
-.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.compare>div{padding:28px}
-.compare .before{background:var(--bg2)}
-.compare .after{background:linear-gradient(160deg,var(--acc-soft),transparent 60%),var(--bg2);border-left:1px solid var(--line)}
-.compare h3{font-size:17px;margin-bottom:12px}
-.compare .after h3{color:var(--acc)}
-.compare ul{list-style:none;display:grid;gap:9px}
-.compare li{font-size:14.5px;color:var(--soft);padding-left:18px;position:relative}
-.compare .before li::before{content:"×";position:absolute;left:0;color:var(--dim)}
-.compare .after li::before{content:"✓";position:absolute;left:0;color:var(--acc)}
-@media(max-width:760px){.compare{grid-template-columns:1fr}.compare .after{border-left:0;border-top:1px solid var(--line)}}
-
-/* 架構 */
-.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
-.layer{border:1px solid var(--line2);border-radius:var(--r);padding:20px;background:var(--bg2);position:relative}
-.layer:first-child{border-color:var(--acc-line)}
-.layer small{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.layer h3{font-size:17px;margin:4px 0 8px}
-.layer p{font-size:13.5px;color:var(--muted)}
-.layer+.layer::before{content:"⇄";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);color:var(--acc);font-size:15px}
-@media(max-width:860px){.arch{grid-template-columns:1fr 1fr}.layer+.layer::before{display:none}}
-@media(max-width:520px){.arch{grid-template-columns:1fr}}
-
-/* 模組 */
-.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
-.mod{padding:26px 28px 26px 0;border-bottom:1px solid var(--line)}
-.mod:nth-child(even){padding:26px 0 26px 28px;border-left:1px solid var(--line)}
-.mod h3{font-size:18px;margin-bottom:8px}
-.mod h3 span{font-size:12.5px;color:var(--acc);font-weight:400;margin-left:8px}
-.mod p{font-size:14.5px;color:var(--muted)}
-@media(max-width:760px){.mods{grid-template-columns:1fr}.mod,.mod:nth-child(even){padding:22px 0;border-left:0}}
-
-/* 截圖位置：檔案不存在時整格自動隱藏 */
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.shots figure a{display:block;cursor:zoom-in}.shots figure img{display:block;width:100%;height:auto}
-.shots figure{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.shots figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.live{display:grid;grid-template-columns:minmax(0,380fr) minmax(0,276fr) minmax(0,368fr);grid-template-areas:"a c d" "b c d";gap:14px}
-.live .a{grid-area:a}.live .b{grid-area:b}.live .c{grid-area:c}.live .d{grid-area:d}
-.live figure{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.live video{display:block;width:100%;height:auto;background:#000}.live figure a{display:block;cursor:zoom-in}.live img{display:block;width:100%;height:auto}
-.live figcaption{padding:8px 12px;font-size:12.5px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}.live figcaption b{display:block;font-size:14px;color:var(--text)}
-@media(min-width:761px){.live .c video,.live .d a{flex:1 1 0;min-height:0}.live .c video,.live .d img{height:100%;object-fit:cover}}
-@media(max-width:760px){.shots{grid-template-columns:1fr}.live{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a a" "b b" "c d";align-items:start}}
-
-/* 除錯故事 */
-.story{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.story h3{font-size:19px;margin-bottom:10px}
-.story p{color:var(--soft);font-size:14.5px}
-.story p+p{margin-top:10px}
-.story ol{list-style:none;counter-reset:s;display:grid;gap:12px}
-.story li{counter-increment:s;padding-left:34px;position:relative;font-size:14.5px;color:var(--soft)}
-.story li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;border:1px solid var(--acc-line);color:var(--acc);font-size:12px;display:grid;place-items:center;font-family:var(--mono)}
-.story li b{color:var(--text)}
-@media(max-width:760px){.story{grid-template-columns:1fr;padding:24px}}
-
-/* 版本 */
-.versions{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
-.ver{flex:0 0 230px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r);padding:18px;background:var(--bg2)}
-.ver b{font-family:var(--mono);color:var(--acc);font-size:15px}
-.ver time{display:block;font-size:12.5px;color:var(--dim);margin:2px 0 8px}
-.ver p{font-size:13.5px;color:var(--muted);line-height:1.7}
-
-.faq details{border-bottom:1px solid var(--line);padding:16px 0;max-width:820px}
-.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--acc);font-family:var(--mono);font-size:20px}
-.faq details[open] summary::after{content:"-"}
-.faq p{color:var(--muted);margin-top:8px;font-size:15px}
-.end{margin:80px 0 0;padding:56px 24px;text-align:center;border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(500px 240px at 50% 0%,rgba(181,214,63,.1),transparent 70%),var(--bg2)}
-.end p{color:var(--muted);margin:10px 0 26px}
-.end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-footer{padding:48px 0 40px;color:var(--dim);font-size:13.5px}
-footer a{color:var(--muted);text-decoration:none}
-@media print{body::before,.nav,.end,footer{display:none}*{color:#111!important;background:#fff!important}}
-</style>
 <script>
-/* 截圖都還沒放時，整個「實際畫面」區塊隱藏 */
-window.checkShots=function(){var s=document.getElementById('shots');if(s&&!s.querySelector('figure'))s.remove();};
+/* 能跑 WebGL2 才進 3D 舞台；搜尋引擎、舊裝置與省流量模式看到的是一般可閱讀的頁面 */
+/* 重新整理＝全新的柚子：清掉網址後面的 #，不直接打開上次那一瓣 */
+(function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'&&location.hash){history.replaceState(null,'',location.pathname+location.search);if('scrollRestoration' in history)history.scrollRestoration='manual'}}catch(e){}})();
+(function(){try{var c=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!c)return;var l=c.getExtension('WEBGL_lose_context');l&&l.loseContext();var r=document.documentElement;r.classList.add('can3d');if(!(navigator.connection&&navigator.connection.saveData)){r.classList.add('stage');var m=document.createElement('link');m.rel='modulepreload';m.href='assets/pomlo-stage.js?v=1';document.head.appendChild(m)}}catch(e){}})();
 </script>
-<script src="assets/analytics.js" defer></script>
+<link rel="preload" href="assets/pomlo/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/theme.css?v=1">
+<style>
+@font-face{font-family:"Pomlo Display";src:url(assets/pomlo/display.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#0c0f0b;--bg2:#141811;--bg3:#1b2017;--line:rgba(236,242,222,.1);--line2:rgba(236,242,222,.2);--text:#f1f3ea;--soft:#d0d4c6;--muted:#a3a998;--dim:#868c7b;--acc:#b5d63f;--acc-ink:#11150a;--acc-soft:rgba(181,214,63,.12);--acc-line:rgba(181,214,63,.4);--navbg:rgba(12,15,11,.86);--seen:#ff9a86;--r:16px;--ease:cubic-bezier(.16,1,.3,1);--disp:"Pomlo Display","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html[data-theme="light"]{--bg:#d3dac5;--bg2:#e2e7d7;--bg3:#c3ccb3;--line:rgba(20,26,12,.12);--line2:rgba(20,26,12,.24);--text:#171b12;--soft:#30362a;--muted:#454c3c;--dim:#555c4b;--acc:#405806;--acc-ink:#fff;--navbg:rgba(211,218,197,.9);--seen:#9c2c22}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:84px;background:var(--bg)}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased;text-autospace:normal}
+a{color:inherit}img,video{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.nav{position:fixed;inset:0 0 auto;z-index:20}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:72px;padding:0 clamp(20px,3.4vw,52px);font-size:14.5px}
+.nav a{text-decoration:none}.nav .home{color:var(--muted)}.nav .home:hover{color:var(--text)}
+.nav .home img{width:26px;height:26px;display:inline-block;vertical-align:-7px;margin-right:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap;border:1px solid var(--line2);transition:transform .35s var(--ease),background .2s,border-color .2s}
+.btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.nav .btn,.nav .theme-tg,.nav .mode{min-height:38px;border-radius:99px;font-size:13.5px;padding:0 16px}
+.nav .mode{display:inline-flex;align-items:center;margin-left:auto;color:var(--muted);font-weight:700;white-space:nowrap}.nav .mode:hover{color:var(--text)}.nav .theme-tg{margin-left:0;border-color:transparent;padding:0 10px}
+
+/* ---- 內容元件（兩種模式共用） ---- */
+.slice p,.slice span,.slice s,.slice b,.slice li,figcaption{text-wrap:pretty}
+.still{display:none}html:not(.stage) .still{display:block;margin-top:40px}.still img{width:100%;border-radius:var(--r)}
+html:not(.stage) .only3d,.stage .onlytext{display:none}.qa{margin-top:40px}
+.slice h2{font-size:clamp(32px,3.5vw,62px);line-height:1.2;letter-spacing:.01em;margin-bottom:18px}
+.slice h2:focus{outline:none}
+.slice .lead{font-size:clamp(17px,1.12vw,21px);line-height:1.8;color:var(--soft)}
+.slice h3{font-size:20px;line-height:1.45;margin:34px 0 6px}
+.slice p{color:var(--soft)}.slice h3+p{color:var(--muted)}
+.slice figure{margin:28px 0 0}
+.slice figure img,.slice figure video{width:100%;border-radius:var(--r);background:var(--bg3);box-shadow:0 0 0 1px var(--line2)}
+.slice figure a{display:block;cursor:zoom-in}
+.slice figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.belt{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:24px;align-items:center;margin-top:32px}.belt figure,.belt h3{margin-top:0}
+.turn{list-style:none;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:34px 24px}.turn figure{margin:0 0 14px}
+.turn i{font-style:normal;font-weight:400;font-size:13px;color:var(--dim);margin-right:10px}.turn b i{color:var(--acc)}
+.turn .was{display:block;color:var(--muted);font-size:15px;line-height:1.7}.turn b{display:block;font-size:17.5px;line-height:1.65}
+.flow{list-style:none;margin-top:30px}
+.flow li{display:grid;grid-template-columns:148px 1fr;gap:4px 22px;padding:0 0 26px;position:relative}
+.flow b{font-family:var(--disp);font-size:18px;line-height:1.5}.flow i{display:block;font-style:normal;font-size:13px;color:var(--acc);line-height:1.6}.flow span{color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;margin-top:40px}.duo figure{margin:0}.duo h3{margin:16px 0 4px}
+.arms{list-style:none;margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 16px}.arms img,.eye img{width:100%;border-radius:var(--r);box-shadow:0 0 0 1px var(--line2)}.arms li{background:#cdd2d9;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line2)}.arms p{height:58px;padding-bottom:12px;display:grid;place-items:center}
+.arms img{aspect-ratio:1;object-fit:cover;border-radius:0;box-shadow:none}.arms img.logo{aspect-ratio:auto;object-fit:contain;height:auto;max-height:34px}
+.eye{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:24px;align-items:center;margin-top:36px}.eye h3{margin-top:0}
+.note{margin-top:22px;font-size:14px}.slice p.note{color:var(--muted)}
+.fix{list-style:none;counter-reset:s;margin-top:20px;display:grid;gap:14px}
+.fix li{color:var(--muted)}.fix b{color:var(--text)}
+.versions{list-style:none;margin-top:28px;display:grid;gap:20px}
+.versions li{display:grid;grid-template-columns:86px 1fr;gap:18px}
+.versions b{font-family:var(--disp);font-size:18px;color:var(--acc);line-height:1.5}.versions time{display:block;font-size:13px;color:var(--dim);line-height:1.5}.versions p{color:var(--muted);font-size:15px;line-height:1.75}
+.slice details{padding:14px 0}.slice summary{cursor:pointer;list-style:none;font-family:var(--disp);font-weight:700;font-size:18.5px;display:flex;justify-content:space-between;gap:16px}
+.slice summary::-webkit-details-marker{display:none}.slice summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1.3;transition:transform .3s var(--ease)}.slice details[open] summary::after{transform:rotate(45deg)}
+.slice details p{margin-top:6px;color:var(--muted)}
+.cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.legal{font-size:12.5px;line-height:1.7;color:var(--dim)}
+
+/* ---- 閱讀模式：沒有 WebGL 或關掉 JS 時的退路；「文字版」按鈕連到原本的頁面 pomlo-text.html ---- */
+#stage3d,.bar,.pick{display:none}
+html:not(.stage) .rim{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:36px}html:not(.stage) .rim a{position:static;padding:8px 0;font-size:16px;opacity:1!important;transform:none!important;visibility:visible!important}
+html:not(.stage) .nav{background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html:not(.stage) main{max-width:760px;margin:0 auto;padding:150px 24px 0}
+html:not(.stage) .slice{padding-top:104px}
+html:not(.stage) .hero h1{font-size:clamp(64px,11vw,120px);line-height:1}
+html:not(.stage) .hero .act{display:none}
+html:not(.stage) .legal{max-width:760px;margin:96px auto 0;padding:0 24px 40px}
+.hero .sub{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--disp);font-weight:700;font-size:clamp(20px,1.9vw,27px);line-height:1.5;margin:20px 0 12px}
+.hero p:not(.sub){color:var(--muted);max-width:22em;word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---- 3D 舞台 ---- */
+.stage.open .nav::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(var(--bg) 20%,transparent);opacity:.85;pointer-events:none}
+html.stage,html.stage body{height:100%;overflow:hidden;overscroll-behavior:none}
+.stage #stage3d{display:block;position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;touch-action:none;outline:none}
+.stage.ready #stage3d{opacity:1}
+.stage .hero{position:fixed;z-index:3;left:clamp(20px,5vw,84px);top:50%;transform:translateY(-52%);width:min(30vw,430px);pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
+.stage .hero h1{font-size:clamp(68px,8.6vw,148px);line-height:.98;letter-spacing:-.02em;margin-left:-.05em}
+.stage .hero .act{margin-top:28px;pointer-events:auto;display:inline-flex;align-items:center;gap:18px}.act small{font-size:14px;color:var(--muted)}
+.stage.open .hero{opacity:0;transform:translateY(-52%) translateX(-40px);visibility:hidden;transition:opacity .3s,transform .6s var(--ease),visibility 0s .3s}
+.stage .rim{display:block;position:fixed;inset:0;z-index:2;pointer-events:none;list-style:none;overflow:hidden}
+.stage .rim a{position:absolute;left:0;top:0;opacity:0;padding:10px 8px;pointer-events:auto;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:clamp(15px,1.25vw,19px);line-height:1.2;white-space:nowrap;will-change:transform,opacity;text-shadow:0 0 10px var(--bg),0 0 3px var(--bg)}
+.rim a.seen{color:var(--seen)}.rim a.seen::after{content:"✓";margin-left:.35em}.rim a.hot{color:var(--acc)}.rim a:focus-visible{opacity:1!important}
+.stage.open .rim a{pointer-events:none}
+.stage .slice{display:none;position:fixed;z-index:4;right:0;top:0;bottom:0;width:min(47vw,860px);padding:max(112px,14vh) clamp(24px,5vw,84px) 148px 20px;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:116px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;
+  -webkit-mask:linear-gradient(transparent 64px,#000 116px,#000 calc(100% - 150px),transparent calc(100% - 84px));mask:linear-gradient(transparent 64px,#000 116px,#000 calc(100% - 150px),transparent calc(100% - 84px))}
+.stage .slice.on{display:block}
+.stage .slice>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.stage .slice.show>*{opacity:1;transform:none}
+.stage .bar{display:flex;position:fixed;z-index:5;right:0;bottom:0;width:min(47vw,860px);height:92px;padding:0 clamp(24px,5vw,84px) 0 20px;align-items:center;gap:10px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .4s,transform .6s var(--ease),visibility 0s .4s}
+.stage.open .bar{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
+.bar button:not(.btn){min-height:48px;padding:0 6px;font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}.bar button:not(.btn):hover{color:var(--text)}
+.bar .btn{margin-right:auto}.bar .sep{width:18px}
+.stage .legal{display:none}
+.stage .slice .legal{display:block;margin-top:40px}
+html:not(.stage) .slice .legal{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
+
+@media(max-width:640px){html:not(.stage) main{padding-top:104px}}
+@media((max-width:899px) and (max-aspect-ratio:115/100)) or (max-aspect-ratio:85/100){
+  .nav .wrap{height:60px;gap:4px;padding:0 16px}.nav .home span{display:none}.nav .home{margin-right:auto}.nav .mode{margin-left:0;padding:0 10px}
+  .stage .hero{left:20px;right:20px;top:72px;width:auto;transform:none;text-align:center}
+  .stage .hero h1{font-size:clamp(64px,20vw,104px);margin:0}
+  .stage .hero .sub{font-size:18px;margin:10px auto 0;max-width:15em}.stage .hero p:not(.sub),.stage .hero .act .btn{display:none}.stage .hero .act{margin-top:6px}
+  .stage.open .hero{transform:translateY(-24px)}
+  .slice summary,.nav .btn,.nav .mode,.nav .theme-tg{min-height:44px}.nav .home{min-width:44px;min-height:44px;display:flex;align-items:center}.stage .slice{scroll-padding-top:30px}
+  .stage .rim a{font-size:13.5px;padding:12px 3px}
+  .stage .pick{display:grid;position:fixed;z-index:4;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;transition:opacity .3s,transform .5s var(--ease)}
+  .pick button:not(.btn){height:52px;border:1px solid var(--line2);border-radius:99px;font-size:20px}.pick .btn{min-height:52px;font-size:17px}
+  .stage.open .pick{opacity:0;pointer-events:none;transform:translateY(20px);visibility:hidden}
+  .stage .slice{left:0;width:auto;top:37dvh;padding:26px 20px 130px;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px);background:linear-gradient(transparent,var(--bg) 26px)}
+  .slice h2{font-size:32px;margin-bottom:12px}.slice .lead{font-size:17px}
+  .stage .bar{left:0;width:auto;height:calc(76px + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);background:var(--bg)}.stage .bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,var(--bg));pointer-events:none}.slice figure img,.slice figure video{border-radius:10px}
+  .bar .btn{padding:0 20px}
+  .eye{grid-template-columns:minmax(0,140px) 1fr;gap:16px}
+  .flow li{grid-template-columns:1fr}.belt{grid-template-columns:minmax(0,140px) 1fr;gap:16px}
+}
+/* 手機橫放：文字縮小，仍是左右分割 */
+@media(max-height:520px) and (min-aspect-ratio:115/100){
+  .nav .wrap{height:54px}.stage .hero h1{font-size:56px}.stage .hero p:not(.sub){display:none}.stage .hero .sub{font-size:16px;margin:8px 0 0}.stage .hero .act{margin-top:14px;min-height:42px}
+  .stage .slice{padding-top:72px;padding-bottom:96px;-webkit-mask:linear-gradient(transparent 44px,#000 72px,#000 calc(100% - 88px),transparent calc(100% - 58px));mask:linear-gradient(transparent 44px,#000 72px,#000 calc(100% - 88px),transparent calc(100% - 58px))}.stage .bar{height:60px}.stage.open .nav .home span{display:none}.flow li{grid-template-columns:1fr}.stage .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg) 30%,transparent)}.bar .btn{min-height:40px}.rim a{font-size:13px}
+}
+@media print{#stage3d,.nav,.bar,.rim,.pick{display:none!important}*{color:#111!important;background:#fff!important}}
+
+@media(max-width:360px){.stage .bar{padding-left:12px;padding-right:12px;gap:4px}.bar .btn{padding:0 14px}.bar .sep{width:4px}.bar button:not(.btn){font-size:14px;padding:0 3px}}
+
+@media(max-width:560px){.duo,.turn{grid-template-columns:1fr;gap:34px}.arms{grid-template-columns:1fr 1fr}}
+/* 平板與直擺螢幕：上圖下文，文字置中不拉滿 */
+@media(min-width:700px) and (max-aspect-ratio:85/100){.stage .rim a{font-size:18px}.stage .hero .sub{font-size:22px}.stage .slice{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.stage .bar{padding-left:max(32px,calc(50vw - 400px));padding-right:max(32px,calc(50vw - 400px))}.belt,.eye{grid-template-columns:minmax(0,280px) 1fr}}
+</style>
+<script src="assets/analytics.js" defer></script>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a href="./">林泓佑</a><span style="color:var(--dim)">/</span><span class="here">Pomlo</span>
-    <a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a>
+    <a class="home" href="./" aria-label="回到林泓佑作品集"><img src="img/pomlo.svg" alt="" width="26" height="26"><span>林泓佑作品集</span></a>
+    <a class="mode" href="pomlo-text.html">文字版</a>
+    <a class="btn" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a>
   </div>
 </header>
 
-<main class="wrap">
+<canvas id="stage3d" aria-hidden="true"></canvas>
+
+<main>
   <div class="hero">
-    <img src="img/pomlo.svg" alt="Pomlo logo" width="132" height="132">
-    <div>
-      <h1>Pomlo</h1>
-      <p class="sub">打開瀏覽器，就能操作機械手臂、相機與夾爪。</p>
-      <p>Pomlo 是我（林泓佑）獨立開發的網頁化機械手臂控制平台。它把手臂控制、教點、堆棧規劃與視覺定位整合在同一個網頁裡，讓現場人員不用在多套原廠軟體之間切換。</p>
-      <div class="meta">共 15 個正式版本，目前 v1.3.9</div>
-    </div>
+    <h1>Pomlo</h1>
+    <p class="sub">不用寫程式，也能指揮機械手臂。</p>
+    <p>搬貨、疊棧板、輸送帶夾取，都在一個網頁裡完成。<span class="only3d">點一瓣，手臂夾過來給你看。</span></p>
+    <picture class="still"><source media="(max-width:640px)" srcset="img/pomlo/home-m.webp" width="840" height="1040"><img src="img/pomlo/home-dark.webp" alt="柚子切面放在蛋糕架上，白色機械手臂正要夾起其中一瓣" width="2320" height="1200" loading="lazy"></picture>
+    <span class="act"><button class="btn primary" type="button" data-pick>夾一瓣來看</button><small id="count" aria-live="polite"></small></span>
   </div>
+  <nav class="rim" aria-label="Pomlo 介紹主題"><a href="#why">為什麼需要</a><a href="#program">不用寫程式</a><a href="#stack">貨自動疊好</a><a href="#conveyor">輸送帶夾取</a><a href="#teach">手把手教</a><a href="#pulso">產量看得見</a><a href="#stable">出事不慌</a><a href="#brands">各廠牌都能接</a></nav>
+  <div class="pick"><button type="button" data-turn="-1" aria-label="轉到前一瓣">←</button><button class="btn primary" type="button" data-pick><span id="frontName">夾一瓣來看</span></button><button type="button" data-turn="1" aria-label="轉到下一瓣">→</button></div>
 
-  <section>
-    <div class="head"><h2>為什麼要做 Pomlo</h2><p class="intro">當業務工程師時，我在客戶現場一再看到同樣的問題：設備本身沒問題，卡住的是「操作」。</p></div>
-    <div class="compare">
-      <div class="before">
-        <h3>原本的現場</h3>
-        <ul>
-          <li>手臂、相機、夾爪各有一套原廠軟體，切來切去</li>
-          <li>堆棧點位要一格一格手動教，換箱子尺寸就重來</li>
-          <li>程式只有原廠工程師看得懂，現場人員不敢改</li>
-          <li>斷網或暫停後狀態不明，只能整套重開</li>
-        </ul>
-      </div>
-      <div class="after">
-        <h3>用 Pomlo 之後</h3>
-        <ul>
-          <li>一個瀏覽器畫面連線所有設備，狀態即時更新</li>
-          <li>教完四角，堆棧位置自動算，2D／3D 先看過再跑</li>
-          <li>積木式程式，流程一眼看得懂，現場也能調整</li>
-          <li>心跳偵測斷線、停止暫停立即生效，問題有提示</li>
-        </ul>
-      </div>
+  <section class="slice" id="why" data-name="為什麼需要" aria-label="為什麼需要">
+    <h2>手臂買得到，會用的人難找</h2>
+    <p class="lead">我當業務工程師時，在客戶現場一再看到同樣的事：設備沒問題，卡住的是操作。</p>
+    <ul class="turn">
+      <li><figure><a href="img/pomlo/u-one.webp" target="_blank" rel="noopener" aria-label="放大看：同一個畫面裡有相機照片、手臂、夾取進度與停止鈕"><img src="img/pomlo/u-one.webp" alt="同一個畫面裡有相機照片、手臂、夾取進度與停止鈕" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>手臂、相機、夾爪，三套軟體切來切去</span><b><i>現在</i>一個畫面全部搞定</b></li>
+      <li><figure><a href="img/pomlo/u-corner.webp" target="_blank" rel="noopener" aria-label="放大看：棧板四個角都已教好的畫面"><img src="img/pomlo/u-corner.webp" alt="棧板四個角都已教好的畫面" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>箱子一格一格教位置</span><b><i>現在</i>教四個角，其他自動算</b></li>
+      <li><figure><a href="img/pomlo/u-blocks.webp" target="_blank" rel="noopener" aria-label="放大看：用積木拼成的手臂流程"><img src="img/pomlo/u-blocks.webp" alt="用積木拼成的手臂流程" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>想改流程，要等原廠工程師</span><b><i>現在</i>現場自己就能調整</b></li>
+      <li><figure><a href="img/pomlo/u-stuck.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄用中文寫出夾不到的原因與處理方式"><img src="img/pomlo/u-stuck.webp" alt="執行紀錄用中文寫出夾不到的原因與處理方式" width="960" height="600" loading="lazy"></a></figure><span class="was"><i>原本</i>機器停了，不知道發生什麼事</span><b><i>現在</i>畫面直接告訴你</b></li>
+    </ul>
+  </section>
+
+  <section class="slice" id="program" data-name="不用寫程式" aria-label="不用寫程式">
+    <h2>流程用拼的，不用寫程式</h2>
+    <p class="lead">把「移過去、夾起來、放下」一塊一塊拼好，手臂就照著做。</p>
+    <figure><a href="img/pomlo/editor.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/editor-m.webp" width="640" height="480"><img src="img/pomlo/editor.webp" alt="Pomlo 積木式程式編輯器" width="1600" height="900" loading="lazy"></picture></a><figcaption>每一塊積木就是一個動作，由上往下照順序做</figcaption></figure>
+    <div class="duo">
+      <div><figure><a href="img/pomlo/u-log.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄逐行列出手臂正在做的事"><img src="img/pomlo/u-log.webp" alt="執行紀錄逐行列出手臂正在做的事" width="960" height="600" loading="lazy"></a></figure><h3>換人接手也看得懂</h3><p>每一步在做什麼，畫面用中文寫給你看。</p></div>
+      <div><figure><a href="img/pomlo/u-export.webp" target="_blank" rel="noopener" aria-label="放大看：程式卡片的選單，裡面有匯出"><img src="img/pomlo/u-export.webp" alt="程式卡片的選單，裡面有匯出" width="960" height="600" loading="lazy"></a></figure><h3>一台設定好，帶到下一台</h3><p>流程匯出成檔案，換一台電腦匯入，就能接著用。</p></div>
     </div>
   </section>
 
-  <section>
-    <div class="head"><h2>系統架構</h2><p class="intro">四層分工，每一層都可以單獨重啟、單獨除錯。</p></div>
-    <div class="arch">
-      <div class="layer"><small>前端</small><h3>瀏覽器介面</h3><p>Vue 3、Pinia、Blockly。程式編輯、教點、堆棧、視覺都在這裡操作。</p></div>
-      <div class="layer"><small>WebSocket</small><h3>Pomlo Server</h3><p>Node.js、Fastify。執行程式、管理外掛，把設備狀態即時推給畫面。</p></div>
-      <div class="layer"><small>HTTP、心跳</small><h3>Pomlo Gateway</h3><p>C# 設備驅動橋。由伺服器自動啟動與管理，讀取逾時不會卡死。</p></div>
-      <div class="layer"><small>原廠 SDK、XML-RPC</small><h3>現場設備</h3><p>協作機械手臂、工業相機、夾爪與吸盤，以驅動外掛方式接入。</p></div>
+  <section class="slice" id="stack" data-name="貨自動疊好" aria-label="貨自動疊好">
+    <span id="shots"></span><h2>教四個角，整板貨自己疊</h2>
+    <p class="lead">疊幾層、怎麼排、有沒有懸空，開工前先在畫面上看過一遍。</p>
+    <figure><a href="img/pomlo/pltz.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pltz-m.webp" width="640" height="480"><img src="img/pomlo/pltz.webp" alt="Pomlo 堆棧頁：排箱圖與 3D 疊層檢視" width="1600" height="900" loading="lazy"></picture></a><figcaption>左邊的 3D 圖，就是等一下會疊出來的樣子</figcaption></figure>
+    <div class="duo">
+      <div><figure><a href="img/pomlo/u-label.webp" target="_blank" rel="noopener" aria-label="放大看：一層八箱的排法，深色邊是標籤，全部在外圈"><img src="img/pomlo/u-label.webp" alt="一層八箱的排法，深色邊是標籤，全部在外圈" width="960" height="600" loading="lazy"></a></figure><h3>標籤一律朝外</h3><p>深色邊就是標籤。按一下，外圈箱子自動轉好，要看、要掃都方便。</p></div>
+      <div><figure><a href="img/pomlo/u-tray.webp" target="_blank" rel="noopener" aria-label="放大看：料盤 12 格與取放順序"><img src="img/pomlo/u-tray.webp" alt="料盤 12 格與取放順序" width="960" height="600" loading="lazy"></a></figure><h3>料盤也能整片做完</h3><p>格子有幾排幾列，填好就會照順序一格一格做。</p></div>
     </div>
   </section>
 
-  <section>
-    <div class="head"><h2>功能模組</h2></div>
-    <div class="mods">
-      <div class="mod"><h3>PLTZ 棧板堆疊<span>外掛</span></h3><p>教四角定位棧板，自動排箱並檢查間距與支撐；2D 排箱圖與 3D 疊層檢視；外圈箱子標籤自動朝外；放料時第 6 軸自動判斷正反轉，轉不到的位置會標示出來。</p></div>
-      <div class="mod"><h3>陣列取放<span>外掛</span></h3><p>料盤陣列取放，「整片做完」積木一次跑完；進度視窗即時顯示，切頁回來已完成的格子不會遺失。</p></div>
-      <div class="mod"><h3>Eyso 視覺<span>外掛</span></h3><p>工業相機取像、樣板比對（旋轉框、遮罩、多外觀）、手眼相機校正與視覺夾取；「視覺取放」一塊積木做完拍照、夾取、放置、再拍，放滿會等換盤；到不了的角度會自動改成反向夾取。</p></div>
-      <div class="mod"><h3>手把操控<span>外掛</span></h3><p>接上無線遊戲手把，按住安全鍵推搖桿，手臂就往那個方向走，放開就停；按鍵可設成升降固定高度、夾爪開關，或一鍵做完「下降、夾取、上升、移到出口放開」。送出移動前先算過到不到得了，到不了就不動並說明原因。</p></div>
-      <div class="mod"><h3>手機九軸示教<span>外掛</span></h3><p>把手機當成示教器：按住移動，手機往哪裡移、怎麼轉，手臂就即時跟著走，放開就停。速度與移動比例可調，手機定位中斷時手臂會自動停下。</p></div>
-      <div class="mod"><h3>輸送帶追蹤夾取<span>外掛</span></h3><p>皮帶不用停，相機找到物件後，手臂算好位置直接夾起來放好；來不及或超出範圍就放棄，換下一個。</p></div>
-      <div class="mod"><h3>積木式程式編輯</h3><p>移到點位、從點位偏移、夾放、IO、變數等積木，可設速度與加速度；每支程式有自己的資料，互不干擾。</p></div>
-      <div class="mod"><h3>操作與教點</h3><p>寸動教點，世界座標與關節角互相換算；法蘭轉接板與工具 TCP 設定；IO 表可自訂名稱與實際腳位。</p></div>
-      <div class="mod"><h3>Pulso 生產戰情</h3><p>總覽頁自動記錄稼動率、人員活動率、完成率與產量，日、週、月、季、年切換看趨勢並匯出報表；吸盤等耗材按使用次數提醒更換。資料只存在本機。</p></div>
-      <div class="mod"><h3>操作員／工程師模式</h3><p>操作員能執行、停止、清警報與寸動；改設定、改程式要先輸入工程師密碼，避免現場誤改參數。</p></div>
-      <div class="mod"><h3>程式匯入／匯出</h3><p>一個檔案帶走整支程式，點位、樣板影像、校正與堆棧設定都在裡面，換一台電腦匯入就能接著用。</p></div>
-      <div class="mod"><h3>安全與穩定</h3><p>停止與暫停立即生效、全域速度執行中即時調整、上下使能開關、手臂工作區範圍、警報列、同一台電腦只能開一個 Pomlo，避免兩個畫面互相覆蓋設定。</p></div>
+  <section class="slice" id="conveyor" data-name="輸送帶夾取" aria-label="輸送帶夾取">
+    <span id="vision"></span><h2>輸送帶照走，手臂照夾</h2>
+    <p class="lead">不用停線，也不用做擋塊。東西一路往前，手臂自己過去把它夾起來。</p>
+    <div class="belt" id="belt">
+      <figure><video src="img/pomlo/belt.mp4" poster="img/pomlo/belt-poster.webp" width="720" height="1280" controls muted playsinline preload="none" aria-label="實機影片：輸送帶持續移動，協作手臂夾起皮帶上的物件"></video></figure>
+      <div><h3>看到、趕到、夾起來</h3><p>相機先看到東西，算出它等一下會走到哪裡，手臂就到那裡接它。</p><p class="note">實機拍攝，影片裡輸送帶全程沒有停。</p></div>
+    </div>
+    <div class="duo">
+      <div><figure><a href="img/pomlo/u-find.webp" target="_blank" rel="noopener" aria-label="放大看：相機照片上，找到的零件都框了起來"><img src="img/pomlo/u-find.webp" alt="相機照片上，找到的零件都框了起來" width="960" height="600" loading="lazy"></a></figure><h3>要夾什麼，拍一張教它認</h3><p>先給它看一次長什麼樣子，之後它自己找。</p></div>
+      <div><figure><a href="img/pomlo/u-pass.webp" target="_blank" rel="noopener" aria-label="放大看：物件正隨著輸送帶往前移動"><img src="img/pomlo/u-pass.webp" alt="物件正隨著輸送帶往前移動" width="960" height="600" loading="lazy"></a></figure><h3>來不及的不硬夾</h3><p>超過能夾的範圍就放掉，換下一個。</p></div>
     </div>
   </section>
 
-  <section id="live">
-    <div class="head"><h2>實機操作</h2></div>
-    <div class="live">
-      <figure id="gpad" class="a"><video src="img/pomlo/gpad.mp4?v=2" poster="img/pomlo/gpad-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption><b>機械手臂夾娃娃機</b>左搖桿控制 XY 軸，右搖桿控制夾爪方向；按 A 下爪、夾取，移到出貨口放開</figcaption></figure>
-      <figure id="imu" class="b"><video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video><figcaption><b>手機九軸示教</b>手機移動、轉動，手臂即時跟著做</figcaption></figure>
-      <figure id="belt" class="c"><video src="img/pomlo/belt.mp4" poster="img/pomlo/belt-poster.webp" width="720" height="1280" controls muted playsinline preload="metadata" aria-label="實機影片：輸送帶持續移動，協作手臂夾起皮帶上的物件"></video><figcaption><b>輸送帶追蹤夾取</b>皮帶不停，直接夾起</figcaption></figure>
-      <figure id="gpad-page" class="d"><a href="img/pomlo/gpad.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸照片"><img src="img/pomlo/gpad.webp" alt="Pomlo 手把頁與無線遊戲手把：搖桿狀態、按鍵動作與搖桿設定" width="1108" height="1477" loading="lazy"></a><figcaption><b>手把頁</b>搖桿狀態與按鍵設定</figcaption></figure>
-    </div>
+  <section class="slice" id="teach" data-name="手把手教" aria-label="手把手教">
+    <span id="live"></span><h2>用遊戲手把，就能教手臂</h2>
+    <p class="lead">推搖桿，手臂就走；放開，就停。</p>
+    <figure id="gpad"><video src="img/pomlo/gpad.mp4?v=2" poster="img/pomlo/gpad-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="none" aria-label="實機影片：用手把搖桿移動協作手臂，按鍵夾取物品"></video><figcaption>拿真的機械手臂來夾娃娃</figcaption></figure>
+    <h3>手機也可以帶著它走</h3>
+    <p>按住手機上的按鈕，手往哪裡移，手臂就跟到哪裡。放開就停。</p>
+    <figure id="imu"><video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video><figcaption>手機怎麼轉，手臂就怎麼轉</figcaption></figure>
+    <h3>到不了的地方，它會先說</h3>
+    <p>用手把移動時，會先算過到不到得了。到不了就不動，並告訴你原因。</p>
+    <figure id="reach"><video src="img/pomlo/reach.mp4" poster="img/pomlo/reach-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="畫面錄影：推搖桿到手臂伸不到的地方，畫面顯示這個方向走不動"></video><figcaption>黃色那行字，就是手臂在跟你說原因（模擬手臂示範）</figcaption></figure>
   </section>
 
-  <section id="shots">
-    <div class="head"><h2>實際畫面</h2></div>
-    <div class="shots">
-      <figure><a href="img/pomlo/pltz.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/pltz.webp" alt="Pomlo PLTZ 堆棧頁：2D 排箱圖與 3D 疊層檢視" width="1600" height="900" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>PLTZ 堆棧：排箱圖與 3D 疊層</figcaption></figure>
-      <figure><a href="img/pomlo/editor.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/editor.webp" alt="Pomlo 積木式程式編輯器" width="1600" height="900" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>積木式程式編輯器</figcaption></figure>
-      <figure><a href="img/pomlo/teach.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/teach.webp" alt="Pomlo 操作與教點頁" width="1600" height="900" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>操作與教點</figcaption></figure>
-      <figure><a href="img/pomlo/vision.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/vision.webp" alt="Pomlo Eyso 視覺樣板比對" width="1600" height="900" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>Eyso 視覺樣板比對</figcaption></figure>
-      <figure><a href="img/pomlo/pulso.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/pulso.webp" alt="Pomlo Pulso 生產戰情：稼動率、完成率、產量與每小時時間軸" width="1388" height="781" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>Pulso 生產戰情（示範資料）</figcaption></figure>
-      <figure><a href="img/pomlo/vjobs.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><img src="img/pomlo/vjobs.webp" alt="Pomlo 視覺取放設定頁：拍照、夾取、放置與循環" width="1388" height="781" loading="lazy" onerror="this.closest('figure').remove();window.checkShots&&checkShots()"></a><figcaption>視覺取放：拍照、夾取、放置一頁設定</figcaption></figure>
+  <section class="slice" id="pulso" data-name="產量看得見" aria-label="產量看得見">
+    <h2>今天做了多少，打開就知道</h2>
+    <p class="lead">機台跑了多久、完成幾板、產量多少，系統自動記錄，不用人抄。</p>
+    <figure><a href="img/pomlo/pulso.webp" target="_blank" rel="noopener" aria-label="開啟原尺寸截圖"><picture><source media="(max-width:640px)" srcset="img/pomlo/pulso-m.webp" width="640" height="480"><img src="img/pomlo/pulso.webp" alt="Pomlo 生產戰情：稼動率、完成率、產量與每小時時間軸" width="1388" height="781" loading="lazy"></picture></a><figcaption>一整天的狀況，一個畫面看完（示範資料）</figcaption></figure>
+    <div class="duo">
+      <div><figure><a href="img/pomlo/u-week.webp" target="_blank" rel="noopener" aria-label="放大看：切換到週檢視的產量與稼動率"><img src="img/pomlo/u-week.webp" alt="切換到週檢視的產量與稼動率" width="960" height="600" loading="lazy"></a></figure><h3>從一天看到一年</h3><p>日、週、月、季、年切換看趨勢，也能匯出報表。</p></div>
+      <div><figure><a href="img/pomlo/u-items.webp" target="_blank" rel="noopener" aria-label="放大看：吸盤已用 92%，標示快到了"><img src="img/pomlo/u-items.webp" alt="吸盤已用 92%，標示快到了" width="960" height="600" loading="lazy"></a></figure><h3>耗材該換了會提醒</h3><p>吸盤用了幾次，系統幫你數。</p></div>
     </div>
+    <p class="note">圖為示範資料。紀錄只存在你自己的電腦，不會傳出去。</p>
   </section>
 
-  <section>
-    <div class="head"><h2>一次真實的除錯</h2><p class="intro">做給現場用的軟體，難的不是功能，而是出事的時候。</p></div>
-    <div class="story">
-      <div>
-        <h3>拔掉網路線之後，整個 Gateway 沒有回應</h3>
-        <p>測試時手臂停在暫停狀態，接著網路線被拔掉。畫面隨即顯示「設備驅動橋沒有回應」，重開也一樣卡住。</p>
-        <p>追下去發現是一連串連鎖反應：暫停中的動作佔住驅動的鎖，伺服器每秒讀狀態，讀取逾時後又同步重讀，執行緒越堆越多，最後整個 Gateway 被塞滿。重開後，控制器還停在當時被暫停的動作，連線握手就不回應。</p>
-      </div>
-      <ol>
-        <li><b>先恢復現場：</b>直接查控制器狀態，確認手臂沒在動後送出停止指令，Gateway 重開即連上。</li>
-        <li><b>Gateway 先開服務：</b>設備改在背景連線，不再因為一台設備卡住整個程式。</li>
-        <li><b>讀取不再堆積：</b>每台設備同時只有一個讀取，逾時就回最後一次的結果。</li>
-        <li><b>驅動偵測斷線：</b>定時探測，連續失敗即判定斷線，並停止該手臂的程式。</li>
-        <li><b>連線前先清狀態：</b>開啟時若上次動作沒結束，先送停止再連線。</li>
-      </ol>
+  <section class="slice" id="stable" data-name="出事不慌" aria-label="出事不慌">
+    <h2>停得下來，也說得清楚</h2>
+    <p class="lead">按停止就停。斷線會發現，有警報會顯示在畫面上。</p>
+    <div class="duo">
+      <div><figure><a href="img/pomlo/u-mode.webp" target="_blank" rel="noopener" aria-label="放大看：操作員模式，跳出輸入工程師密碼的視窗"><img src="img/pomlo/u-mode.webp" alt="操作員模式，跳出輸入工程師密碼的視窗" width="960" height="600" loading="lazy"></a></figure><h3>不怕按錯</h3><p>操作員只能執行、停止和基本移動。要改設定，得先輸入工程師密碼。</p></div>
+      <div><figure><a href="img/pomlo/u-zones.webp" target="_blank" rel="noopener" aria-label="放大看：設定手臂可以活動的範圍與禁止區"><img src="img/pomlo/u-zones.webp" alt="設定手臂可以活動的範圍與禁止區" width="960" height="600" loading="lazy"></a></figure><h3>只在劃好的範圍裡動</h3><p>能去哪裡、不能碰哪裡，先設定好。超出去就不動。</p></div>
     </div>
+    <h3>我真的拔過網路線</h3>
+    <p>測試時把網路線拔掉，系統整個卡住，重開也沒用。我一路追到原因，改成斷線自動判定、停掉那台手臂的程式，重新連線前先確認狀態。這種事，我希望先在我這裡遇到，不是在你的產線上。</p>
+    <figure><a href="img/pomlo/u-cut.webp" target="_blank" rel="noopener" aria-label="放大看：執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知"><img src="img/pomlo/u-cut.webp" alt="執行紀錄寫著手臂斷線、程式已停止，右下角跳出斷線通知" width="960" height="704" loading="lazy"></a><figcaption>現在拔掉網路線，畫面會直接說手臂斷線了（模擬斷線示範）</figcaption></figure>
   </section>
 
-  <section>
-    <div class="head"><h2>版本紀錄</h2><p class="intro">每一版都有修改紀錄，並打包成一鍵啟動的攜帶版，另一台電腦解壓就能用。</p></div>
-    <div class="versions">
-      <div class="ver"><b>v1.0</b><time datetime="2026-11-19">2026/11/19</time><p>第一版。Gateway 由伺服器自動管理，斷線問題修正 A 到 E。</p></div>
-      <div class="ver"><b>v1.0.2</b><time datetime="2026-11-20">2026/11/20</time><p>修正攜帶版在另一台電腦啟動失敗與解壓縮中斷。</p></div>
-      <div class="ver"><b>v1.1.0</b><time datetime="2026-11-23">2026/11/23</time><p>防止舊畫面覆蓋設定、全域速度即時、警報列、變數系統與進度視窗。</p></div>
-      <div class="ver"><b>v1.2.0</b><time datetime="2026-11-25">2026/11/25</time><p>上下使能開關、單一實例、工業相機與影像檢測。</p></div>
-      <div class="ver"><b>v1.3.0</b><time datetime="2026-11-25">2026/11/25</time><p>手臂工作區範圍、各種螢幕尺寸下停止鍵不再被擠出畫面。</p></div>
-      <div class="ver"><b>v1.3.2</b><time datetime="2026-11-26">2026/11/26</time><p>照片庫、相機參數視窗、樣板比對加速，更新時保留使用者資料。</p></div>
-      <div class="ver"><b>v1.3.4</b><time datetime="2026-11-26">2026/11/26</time><p>樣板比對支援旋轉框、遮罩、多外觀；到不了就反向夾取。</p></div>
-      <div class="ver"><b>v1.3.5</b><time datetime="2026-11-27">2026/11/27</time><p>手臂、夾爪與相機驅動全部改成自己寫的版本。</p></div>
-      <div class="ver"><b>v1.3.6</b><time datetime="2026-12-01">2026/12/01</time><p>程式匯入匯出、一塊積木完成視覺取放、系統匣啟動，並增加可接的手臂品牌。</p></div>
-      <div class="ver"><b>v1.3.7</b><time datetime="2026-12-08">2026/12/08</time><p>Pulso 生產戰情、操作員／工程師模式、按住連續寸動，停止與斷線處理全面檢查。</p></div>
-      <div class="ver"><b>v1.3.8</b><time datetime="2026-12-09">2026/12/09</time><p>夾爪動作失敗自動重送、手拖手感可調，修正換電腦匯入後選不到點位。</p></div>
-      <div class="ver"><b>v1.3.9</b><time datetime="2026-12-22">2026/12/22</time><p>新增一款協作手臂驅動；點位會認手臂，不會拿別台的點位來動。</p></div>
-    </div>
-  </section>
-
-  <section class="faq">
-    <div class="head"><h2>常見問題</h2></div>
-    <details open><summary>Pomlo 是誰開發的？</summary><p>由林泓佑獨立開發。從需求定義、系統架構、C# 設備驅動、Node.js 伺服器、Vue 介面到實機測試與版本發佈，全部一人完成。</p></details>
+  <section class="slice" id="brands" data-name="各廠牌都能接" aria-label="各廠牌都能接">
+    <h2>換一家手臂，不用重學一套</h2>
+    <p class="lead">不管哪一家的手臂，接進來都是同一個畫面、同一套按法。</p>
+    <ul class="arms">
+      <li><img src="img/pomlo/brand/jaka.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:40%" src="img/pomlo/brand/logo-jaka.webp" alt="JAKA" width="480" height="120" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/fairino.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:62%" src="img/pomlo/brand/logo-fairino.svg" alt="FAIRINO 法奧" width="622" height="69" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/abb.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:30%" src="img/pomlo/brand/logo-abb.svg" alt="ABB" width="78" height="30" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/yaskawa.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:54%" src="img/pomlo/brand/logo-yaskawa.svg" alt="YASKAWA 安川" width="284" height="43" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/fanuc.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:50%" src="img/pomlo/brand/logo-fanuc.svg" alt="FANUC" width="381" height="67" loading="lazy"></p></li>
+      <li><img src="img/pomlo/brand/mycobot.webp" alt="" width="800" height="800" loading="lazy"><p><img class="logo" style="width:52%" src="img/pomlo/brand/logo-mycobot.webp" alt="大象機器人 myCobot" width="480" height="126" loading="lazy"></p></li>
+    </ul>
+    <p class="note">以上品牌可串接，實際依機型與控制器確認。其他品牌也可以評估。</p>
+    <div class="eye"><img src="img/pomlo/text/photo-parts.webp" alt="海康工業相機拍到的零件原圖" width="690" height="460" loading="lazy"><div><h3>相機也接得進來</h3><p>海康工業相機接上就能拍，手臂看得到，才夾得到。</p></div></div>
+    <h3>想看它實際動起來？</h3>
+    <p>可以線上展示，或直接到現場跑給你看。</p>
+    <div class="cta"><a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a><a class="btn" href="pomlo-text.html">看完整功能</a></div>
+    <div class="qa">
+    <h3>常見問題</h3>
+    <details><summary>Pomlo 是誰開發的？</summary><p>由林泓佑獨立開發。從需求定義、系統架構、C# 設備驅動、Node.js 伺服器、Vue 介面到實機測試與版本發佈，全部一人完成。</p></details>
     <details><summary>Pomlo 能做什麼？</summary><p>用瀏覽器連線機械手臂、工業相機與夾爪；以積木編寫手臂流程；教導點位；規劃棧板堆疊與陣列取放；用樣板比對做視覺定位與夾取。</p></details>
     <details><summary>Pomlo 用什麼技術？</summary><p>C# Gateway 負責設備驅動，Node.js（Fastify）伺服器負責程式執行與 WebSocket 推播，前端使用 Vue 3、Pinia 與 Blockly。</p></details>
-    <details><summary>可以導入到我們的產線嗎？</summary><p>歡迎聊聊你的設備與需求，<a href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener" style="color:var(--acc)">LINE 聯絡</a>。</p></details>
-  </section>
-
-  <div class="end">
-    <h2>想看 Pomlo 實際運作？</h2>
-    <p>可以安排線上展示，或直接到現場跑給你看。</p>
-    <div class="row">
-      <a class="btn primary" href="https://line.me/ti/p/KkJwi5DEfz" target="_blank" rel="noopener">LINE 聯絡</a>
-      <a class="btn" href="./">回到作品集</a>
     </div>
-  </div>
+    <p class="legal">© 2026 林泓佑 Will Lin。本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。 <a href="pomlo-credits.html">圖片來源</a></p>
+  </section>
 </main>
 
-<footer><div class="wrap">© 2026 林泓佑 Will Lin｜<a href="./">作品集首頁</a><br><small style="color:var(--dim);font-size:12px">本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。</small></div></footer>
+<div class="bar"><button class="btn primary" type="button" id="back">放回去</button><button type="button" id="prev" aria-label="前一瓣"></button><span class="sep"></span><button type="button" id="next" aria-label="下一瓣"></button></div>
+<footer class="legal">© 2026 林泓佑 Will Lin。本站使用 Google Analytics 與 Microsoft Clarity 統計匿名瀏覽資料（例如來源、點擊、捲動），用於改善網站內容，不蒐集姓名、電話等個人資料。 <a href="pomlo-credits.html">圖片來源</a></footer>
+<script src="assets/pomlo-page.js?v=1" defer></script>
 </body>
 </html>

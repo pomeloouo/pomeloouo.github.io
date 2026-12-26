@@ -1,0 +1,8 @@
+// 本機預覽：node serve.mjs → http://localhost:8124/pomlo.html （支援影片 Range；手機同 Wi-Fi 可加 --lan）
+import http from 'http';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import zlib from 'zlib';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');const T={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',png:'image/png',ico:'image/x-icon',woff2:'font/woff2',mp4:'video/mp4',json:'application/json',txt:'text/plain; charset=utf-8',xml:'application/xml'};
+http.createServer((q,r)=>{let f=path.normalize(path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname)));if(!f.startsWith(root)||/[\\/](\.git|dev)([\\/]|$)/.test(f.slice(root.length)))return r.writeHead(403).end();
+ fs.stat(f,(e,s)=>{if(!e&&s.isDirectory()){f=path.join(f,'index.html');try{s=fs.statSync(f)}catch{e=1}}if(e)return r.writeHead(404).end();const x=path.extname(f).slice(1),h={'content-type':T[x]||'application/octet-stream','cache-control':'no-cache','accept-ranges':'bytes'};
+ const m=/bytes=(\d*)-(\d*)/.exec(q.headers.range||'');if(m){const a=m[1]?+m[1]:0,b=m[2]?Math.min(+m[2],s.size-1):s.size-1;r.writeHead(206,{...h,'content-range':`bytes ${a}-${b}/${s.size}`,'content-length':b-a+1});return fs.createReadStream(f,{start:a,end:b}).pipe(r)}
+ if(/html|js|css|svg/.test(x)&&/gzip/.test(q.headers['accept-encoding']||'')){r.writeHead(200,{...h,'content-encoding':'gzip'});return fs.createReadStream(f).pipe(zlib.createGzip()).pipe(r)}
+ r.writeHead(200,{...h,'content-length':s.size});fs.createReadStream(f).pipe(r)})}).listen(8124,process.argv.includes('--lan')?'0.0.0.0':'127.0.0.1');

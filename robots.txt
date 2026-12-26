@@ -1,29 +1,27 @@
 # 圖片牆（/img/wall/）不提供搜尋與 AI 收錄
-# 歡迎搜尋引擎與 AI 助理（ChatGPT、Claude、Perplexity、Gemini 等）讀取本站
 User-agent: *
 Allow: /
 Disallow: /img/wall/
 
+# AI 助理可以讀取本站，但 Pomlo 的頁面與圖片除外
 User-agent: GPTBot
-Allow: /
-Disallow: /img/wall/
 User-agent: OAI-SearchBot
-Allow: /
-Disallow: /img/wall/
 User-agent: ChatGPT-User
-Allow: /
-Disallow: /img/wall/
 User-agent: ClaudeBot
-Allow: /
-Disallow: /img/wall/
 User-agent: Claude-SearchBot
-Allow: /
-Disallow: /img/wall/
+User-agent: Claude-User
 User-agent: PerplexityBot
-Allow: /
-Disallow: /img/wall/
+User-agent: Perplexity-User
 User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: CCBot
 Allow: /
 Disallow: /img/wall/
+Disallow: /pomlo
+Disallow: /img/pomlo
+Disallow: /assets/pomlo
 
 Sitemap: https://pomeloouo.github.io/sitemap.xml

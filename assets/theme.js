@@ -13,7 +13,7 @@
     cur = v;
     root.setAttribute('data-theme', v);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', v === 'light' ? '#f5f6f2' : '#09090b');
+    if (m) m.setAttribute('content', m.getAttribute('data-' + v) || (v === 'light' ? '#f5f6f2' : '#09090b'));
     var c = document.querySelector('meta[name="color-scheme"]');
     if (c) c.setAttribute('content', v);
     var b = document.getElementById('themeToggle');
