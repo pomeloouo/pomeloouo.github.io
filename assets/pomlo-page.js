@@ -3,7 +3,7 @@
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
   var slices = [].slice.call(document.querySelectorAll('.slice')), names = slices.map(function (s) { return s.dataset.name; }), N = slices.length;
   var rim = $('.rim'), canvas = $('#stage3d'), back = $('#back'), prev = $('#prev'), next = $('#next'), frontName = $('#frontName');
-  var opener = null, stage = null, cur = -1, at = -1 /* 最後看的那瓣，換瓣從這裡接續 */, loading = false, base = document.title, frontK = -1;
+  var opener = null, stage = null, cur = -1, loading = false, base = document.title, frontK = -1;
   var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var links = slices.map(function (s, k) {
     var a = rim.children[k];
@@ -29,7 +29,7 @@
     return s ? { k: slices.indexOf(s), el: el === s ? null : el } : { k: -1 };
   }
   function open(k, el) {
-    var was = cur; if (k < 0 && was >= 0) at = was; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
+    var was = cur; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
     slices.forEach(function (s, i) {
       if (i !== k) { s.classList.remove('on', 'show'); s.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
     });
@@ -73,24 +73,11 @@
   }); });
   lb.addEventListener('click', function (e) { if (e.target !== lbImg) lb.close(); });
 
-  /* 簡報筆與 PITH 翻頁：PageDown／PageUp、左右鍵＝換下一瓣／前一瓣，跟畫面下方的按鈕一樣。
-     上下鍵、空白鍵、滾輪留給捲動內容。 */
-  var TURN = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 };
-  function step(d) { var k = cur < 0 ? at : cur; go(k < 0 ? (d > 0 ? 0 : N - 1) : (k + d + N) % N); }
-  /* 滑鼠點過影片就放開焦點，不然方向鍵型的簡報筆會變成快轉影片；用鍵盤選到影片時不受影響 */
-  document.querySelectorAll('.slice video').forEach(function (v) { v.addEventListener('click', function (e) { if (e.detail) setTimeout(function () { v.blur(); }, 0); }); });
   addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var d = TURN[e.key] || 0, t = e.target;
-    /* 用鍵盤操作影片時，左右鍵留給影片；滑鼠點過的已放開焦點，照常換瓣 */
-    if (/^Arrow/.test(e.key) && (t.tagName === 'INPUT' || t.tagName === 'VIDEO')) return;
-    if (!root.classList.contains('stage')) return;
-    if (document.fullscreenElement) { if (d && !e.repeat) { e.preventDefault(); document.exitFullscreen(); } return; }
-    if (d && lb.open) { e.preventDefault(); if (e.repeat) return; lb.close(); }
-    if (lb.open) return;
-    if (e.repeat) { if (d) e.preventDefault(); return; }
+    if (lb.open || e.repeat || !root.classList.contains('stage') || e.metaKey || e.ctrlKey || e.altKey || document.fullscreenElement) return;
     if (e.key === 'Escape' && cur >= 0) return go(-1);
-    if (d) { e.preventDefault(); step(d); }
+    if (/VIDEO|INPUT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var d = e.key === 'ArrowRight' ? 1 : -1; if (cur >= 0) go((cur + d + N) % N); else if (stage) stage.nudge(d); }
   });
   addEventListener('themechange', function (e) { if (stage) stage.setTheme(e.detail); });
 
