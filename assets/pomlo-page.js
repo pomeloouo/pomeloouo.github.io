@@ -3,12 +3,16 @@
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
   var slices = [].slice.call(document.querySelectorAll('.slice')), names = slices.map(function (s) { return s.dataset.name; }), N = slices.length;
   var rim = $('.rim'), canvas = $('#stage3d'), back = $('#back'), prev = $('#prev'), next = $('#next'), frontName = $('#frontName');
-  var opener = null, stage = null, cur = -1, loading = false, base = document.title, frontK = -1;
+  var opener = null, stage = null, cur = -1, at = -1 /* 最後看的那瓣，換瓣從這裡接續 */, loading = false, base = document.title, frontK = -1;
   var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* 正在用 Tab 鍵選標籤時才停下柚子；簡報筆、PITH 的按鍵不算，否則按完柚子會停住不轉 */
+  var tabbing = false;
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') tabbing = true; else if (/^(Page|Arrow)/.test(e.key)) tabbing = false; }, true);
+  addEventListener('pointerdown', function () { tabbing = false; }, true);
   var links = slices.map(function (s, k) {
     var a = rim.children[k];
     a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || !root.classList.contains('stage')) return; e.preventDefault(); go(k); });
-    a.addEventListener('mouseenter', function () { if (stage && cur < 0) stage.hover(k); }); a.addEventListener('focus', function () { if (stage && cur < 0 && a.matches(':focus-visible')) stage.hover(k); });
+    a.addEventListener('mouseenter', function () { if (stage && cur < 0) stage.hover(k); }); a.addEventListener('focus', function () { if (stage && cur < 0 && tabbing) stage.hover(k); });
     a.addEventListener('mouseleave', function () { if (stage && cur < 0) stage.hover(-1); }); a.addEventListener('blur', function () { if (stage && cur < 0) stage.hover(-1); });
     [].forEach.call(s.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 5)); });
     s.querySelector('h2').tabIndex = -1; return a;
@@ -29,7 +33,7 @@
     return s ? { k: slices.indexOf(s), el: el === s ? null : el } : { k: -1 };
   }
   function open(k, el) {
-    var was = cur; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
+    var was = cur; if (k < 0 && was >= 0) at = was; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
     slices.forEach(function (s, i) {
       if (i !== k) { s.classList.remove('on', 'show'); s.querySelectorAll('video').forEach(function (v) { v.pause(); }); }
     });
@@ -38,7 +42,7 @@
     if (k < 0) { if (was < 0) return;
       /* 焦點還給打開它的地方；標籤此時還是隱藏的，要先顯示才接得到焦點 */
       var to = opener && opener !== document.body && document.contains(opener) ? opener : links[was]; opener = null;
-      setTimeout(function () { if (cur >= 0) return; to.style.visibility = 'visible'; to.focus({ preventScroll: true }); if (document.activeElement !== to) { links[was].style.visibility = 'visible'; links[was].focus({ preventScroll: true }); } }, 60);
+      setTimeout(function () { if (cur >= 0) return; to.style.visibility = 'visible'; to.focus({ preventScroll: true, focusVisible: tabbing }); if (document.activeElement !== to) { links[was].style.visibility = 'visible'; links[was].focus({ preventScroll: true, focusVisible: tabbing }); } }, 60);
       return; }
     var s = slices[k]; prev.textContent = '← ' + names[(k + N - 1) % N]; next.textContent = names[(k + 1) % N] + ' →';
     s.classList.add('on'); s.scrollTop = 0;
@@ -73,11 +77,24 @@
   }); });
   lb.addEventListener('click', function (e) { if (e.target !== lbImg) lb.close(); });
 
+  /* 簡報筆與 PITH 翻頁：PageDown／PageUp、左右鍵＝換下一瓣／前一瓣，跟畫面下方的按鈕一樣。
+     上下鍵、空白鍵、滾輪留給捲動內容。 */
+  var TURN = { PageDown: 1, ArrowRight: 1, PageUp: -1, ArrowLeft: -1 };
+  function step(d) { var k = cur < 0 ? at : cur; go(k < 0 ? (d > 0 ? 0 : N - 1) : (k + d + N) % N); }
+  /* 滑鼠點過影片就放開焦點，不然方向鍵型的簡報筆會變成快轉影片；用鍵盤選到影片時不受影響 */
+  document.querySelectorAll('.slice video').forEach(function (v) { v.addEventListener('click', function (e) { if (e.detail) setTimeout(function () { v.blur(); }, 0); }); });
   addEventListener('keydown', function (e) {
-    if (lb.open || e.repeat || !root.classList.contains('stage') || e.metaKey || e.ctrlKey || e.altKey || document.fullscreenElement) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var d = TURN[e.key] || 0, t = e.target;
+    /* 用鍵盤操作影片時，左右鍵留給影片；滑鼠點過的已放開焦點，照常換瓣 */
+    if (/^Arrow/.test(e.key) && (t.tagName === 'INPUT' || t.tagName === 'VIDEO')) return;
+    if (!root.classList.contains('stage')) return;
+    if (document.fullscreenElement) { if (d && !e.repeat) { e.preventDefault(); document.exitFullscreen(); } return; }
+    if (d && lb.open) { e.preventDefault(); if (e.repeat) return; lb.close(); }
+    if (lb.open) return;
+    if (e.repeat) { if (d) e.preventDefault(); return; }
     if (e.key === 'Escape' && cur >= 0) return go(-1);
-    if (/VIDEO|INPUT/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var d = e.key === 'ArrowRight' ? 1 : -1; if (cur >= 0) go((cur + d + N) % N); else if (stage) stage.nudge(d); }
+    if (d) { e.preventDefault(); step(d); }
   });
   addEventListener('themechange', function (e) { if (stage) stage.setTheme(e.detail); });
 
@@ -89,7 +106,7 @@
     import('./pomlo-stage.js?v=2').then(function (m) {
       return m.createStage(canvas, {
         assets: 'assets/pomlo/', labels: links, reduced: reduced, seen: function (k) { return !!seen[slices[k].id]; }, theme: function () { return root.getAttribute('data-theme'); }, onpick: go, onlost: fail,
-        spinning: function () { var a = document.activeElement; return !(a && a !== document.body && a.closest('.rim,.pick,.hero') && a.matches(':focus-visible')); },
+        spinning: function () { var a = document.activeElement; return !(a && a !== document.body && a.closest('.rim,.pick,.hero') && tabbing); },
         onframe: function (p, f) { if (f !== frontK) { frontK = f; frontName.textContent = names[f] + (seen[slices[f].id] ? ' ✓' : ''); } }
       });
     }).then(function (s) { stage = s; window.__stage = s; if (root.classList.contains('stage')) { root.classList.add('ready'); route(); if (cur >= 0) s.select(cur); } else s.setActive(false); }).catch(function (e) { console.error(e); fail(); });

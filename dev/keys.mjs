@@ -1,0 +1,27 @@
+// 簡報筆／PITH 翻頁測試：node keys.mjs
+import p from 'puppeteer-core';
+const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});
+const U='http://localhost:8124/pomlo.html',w=ms=>new Promise(r=>setTimeout(r,ms)),bad=[],err=[];const ok=(n,c,x='')=>{console.log((c?'過 ':'沒過 ')+n+' '+x);c||bad.push(n)};
+const pg=await b.newPage();pg.on('pageerror',e=>err.push(e.message));
+const st=()=>pg.evaluate(()=>{const s=document.querySelector('.slice.on');return{on:s?.id||'',show:!!s?.classList.contains('show'),y:s?Math.round(s.scrollTop):0,end:s?s.scrollHeight-s.clientHeight:0,lb:lb.open}});
+const ids=['why','program','stack','conveyor','teach','pulso','stable','brands'];
+const load=async q=>{await pg.goto(U+q);await pg.waitForFunction('window.__stage',{timeout:20000});await w(300)};
+const settle=async()=>{for(let i=0;i<30;i++){const s=await st();if(!s.on||s.show)break;await w(100)}await w(480)};
+const ks=[['PageDown','PageUp'],['ArrowRight','ArrowLeft']][+process.argv[2]||0],[F,B]=ks;let s;
+await pg.setViewport({width:+process.argv[3]||1440,height:+process.argv[4]||810});await load('?k='+F);
+const go=async(key,n)=>{const o=[];for(let i=0;i<n;i++){await pg.keyboard.press(key);await settle();o.push((await st()).on)}return o.join()};
+ok(F+' 每按一下換一瓣，八下走完、第九下回第一瓣',await go(F,9)===[...ids,'why'].join());
+ok(B+' 每按一下退一瓣',await go(B,8)===[...ids].reverse().join());
+await pg.evaluate(()=>document.querySelector('.slice.on').scrollTo(0,99999));await pg.keyboard.press(F);await settle();s=await st();ok('捲到一半也直接換瓣，新的從頂端開始',s.on==='program'&&s.y===0);
+for(let i=0;i<3;i++)await pg.keyboard.press(F);await settle();s=await st();ok('連按三下前進三瓣',s.on==='teach',s.on);
+await pg.keyboard.down(F);for(let i=0;i<8;i++)await pg.keyboard.down(F);await pg.keyboard.up(F);await settle();s=await st();ok('按住不放只換一瓣',s.on==='pulso',s.on);
+await pg.keyboard.press('Escape');await w(400);const c=!(await st()).on;await pg.keyboard.press(F);await settle();s=await st();ok('Esc 回柚子，再按接著下一瓣',c&&s.on==='stable',s.on);
+await load('?v#conveyor');await settle();await w(900);const r=await(await pg.$('#belt video')).boundingBox();await pg.mouse.click(r.x+r.width/2,r.y+Math.min(r.height,300)/2);await w(400);await pg.keyboard.press(F);await settle();s=await st();ok('滑鼠點過影片後仍能換瓣',s.on==='teach',s.on);
+await load('?z#program');await settle();await w(900);await pg.click('#program figure a');await w(500);const o=(await st()).lb;await pg.keyboard.press(F);await settle();s=await st();ok('放大圖片時按一下就關圖並換瓣',o&&!s.lb&&s.on==='stack',s.on);
+await pg.keyboard.press('ArrowDown');await pg.keyboard.press('ArrowDown');await w(500);s=await st();ok('上下鍵仍是捲動內容',s.on==='stack'&&s.y>0,s.y+'px');
+const spin=async()=>{const f=()=>pg.evaluate(()=>[...document.querySelectorAll('.rim a')].map(a=>a.style.transform).join());await w(3200);const a=await f();await w(1200);return a!==await f()};
+await load('?s');await pg.keyboard.press(F);await settle();await pg.keyboard.press('Escape');ok('換瓣後結束放映，柚子繼續轉',await spin());
+await load('?s2');await pg.keyboard.press(F);await pg.keyboard.press(B);await settle();await pg.click('#back');ok('換瓣後按放回去，柚子繼續轉',await spin());
+await load('?s3');await pg.evaluate(()=>document.querySelectorAll('.rim a')[2].click());await settle();await pg.keyboard.press('Escape');ok('滑鼠點開、按 Esc，柚子繼續轉',await spin());
+await load('?s4');for(let i=0;i<30;i++){await pg.keyboard.press('Tab');await w(60);if(await pg.evaluate(()=>!!document.activeElement.closest('.rim')))break}const T=await spin();await pg.keyboard.press(F);await settle();await pg.keyboard.press('Escape');ok('Tab 選標籤時停下，改用翻頁鍵後恢復轉',!T&&await spin());
+ok('沒有程式錯誤',!err.length,err.join());await b.close();console.log(bad.length?'未通過：'+bad.join('、'):'全部通過');
