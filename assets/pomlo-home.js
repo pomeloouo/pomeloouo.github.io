@@ -8,8 +8,8 @@
 `<section class="sec" id="pomlo" data-nosnippet>
   <div class="wrap">
     <div class="pomlo-table rv">
-      <picture class="on-dark"><source media="(max-width:760px)" srcset="img/pomlo/home-m.webp" width="840" height="1040"><img src="img/pomlo/home-dark.webp" alt="柚子切面放在蛋糕架上，白色機械手臂正要夾起其中一瓣" width="2320" height="1200" loading="lazy" decoding="async"></picture>
-      <picture class="on-light"><source media="(max-width:760px)" srcset="img/pomlo/home-m-light.webp" width="840" height="1040"><img src="img/pomlo/home-light.webp" alt="" width="2320" height="1200" loading="lazy" decoding="async"></picture>
+      <picture class="on-dark"><source media="(max-width:760px)" srcset="img/pomlo/home-m.webp?v=2" width="840" height="1040"><img src="img/pomlo/home-dark.webp?v=2" alt="柚子切面放在蛋糕架上，藍色的 YASKAWA 機械手臂正要夾起其中一瓣" width="2320" height="1200" loading="lazy" decoding="async"></picture>
+      <picture class="on-light"><source media="(max-width:760px)" srcset="img/pomlo/home-m-light.webp?v=2" width="840" height="1040"><img src="img/pomlo/home-light.webp?v=2" alt="" width="2320" height="1200" loading="lazy" decoding="async"></picture>
       <div class="txt">
         <h2>Pomlo</h2>
         <p class="tagline">我一手做出來的<br>機械手臂控制平台</p>

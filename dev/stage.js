@@ -7,6 +7,8 @@ import {
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, RepeatWrapping, Scene, SphereGeometry, SpotLight, SRGBColorSpace,
   TextureLoader, TubeGeometry, Vector2, Vector3, WebGLRenderer
 } from 'three';
+import { slimShadow } from './slim.js';
+import { loadArm } from './irb.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const N = 8, W = Math.PI * 2 / N, R = 1.6, H = .74, STAND = .78, TOP = STAND + H;
@@ -14,7 +16,7 @@ const PICK = -.16;                      // 夾取站角度（世界座標，繞 
 const GRIP_R = 1.12;                    // 夾在離中心多遠
 const BASE = new Vector3(3.0, 0, -2.15), PLATE = new Vector3(4.15, 0, 1.35), PLATE_Y = .13;
 const FORK = [-.82, 1.51, .95];     // 叉子相對盤心的位置與角度：沿盤緣斜放，點開後也看得到
-const A1 = 1.2, A2 = 2.2, A3 = 2.05, TOOL = 1.18, OFF = .4;
+const K = 5.4, A1 = .33 * K, A2 = .345 * K, A3 = Math.hypot(.34, .04) * K, BEND = Math.atan2(.04, .34), TOOL = 1.18;   // GP8 的尺寸（公尺）乘上場景比例
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -25,6 +27,12 @@ const THEME = {
   dark: { bg: '#0c0f0b', floor: '#0d130c', key: 62, rim: 60, fill: .75, env: .3, glow: .95, exp: 1.02, table: .55 },
   light: { bg: '#d3dac5', floor: '#bcc6a9', key: 100, rim: 30, fill: 1.0, env: .62, glow: .5, exp: 1.0, table: .8 }
 };
+
+/* 商標：用原廠標誌檔，改成白色貼在前臂兩側 */
+async function logoTex() {
+  const i = new Image(1136, 173); i.src = 'img/pomlo/brand/logo-yaskawa.svg'; await i.decode(); const c = document.createElement('canvas'); c.width = 1136; c.height = 173; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 1136, 173); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#f4f6f8'; x.fillRect(0, 0, 1136, 173);
+  const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t;
+}
 
 /* ---------- 幾何 ---------- */
 function gridGeo(nu, nv, fn) {          // fn(u,v) → [x,y,z,tu,tv]
@@ -86,9 +94,9 @@ export async function createStage(canvas, opt) {
   scene.environment = buildEnv();
 
   /* ---------- 貼圖 ---------- */
-  const base = opt.assets, L = new TextureLoader(), sz = small || renderer.capabilities.maxTextureSize < 4096 ? 1024 : 2048;
+  const base = opt.assets, L = new TextureLoader(), big = Math.max(innerWidth, innerHeight) * dpr > 2400, sz = small || !big || renderer.capabilities.maxTextureSize < 4096 ? 1024 : 2048;   // 大貼圖只給大螢幕，一般螢幕看不出差別
   const tex = async (n, srgb, rep) => { const t = await L.loadAsync(base + n); if (srgb) t.colorSpace = SRGBColorSpace; if (rep) t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
-  const [dc, dd, sc, sd, rc, rd] = await Promise.all([tex(`disc-${sz}.webp`, 1), tex(`disc-d-${sz}.webp`), tex('side.webp', 1), tex('side-d.webp'), tex('rind.webp', 1, 1), tex('rind-d.webp', 0, 1)]);
+  const [parts, brand, dc, dd, sc, sd, rc, rd] = await Promise.all([loadArm(base + '../gp8.bin.gz'), logoTex(), tex(`disc-${sz}.webp`, 1), tex(`disc-d-${sz}.webp`), tex('side.webp', 1), tex('side-d.webp'), tex('rind.webp', 1, 1), tex('rind-d.webp', 0, 1)]);
 
   /* 果肉材質：濕潤高光＋透光。data 圖 R=高低、G=果肉遮罩 */
   const uni = { uGlow: { value: .6 } };
@@ -133,7 +141,7 @@ export async function createStage(canvas, opt) {
   };
   /* 手作陶盤：釉色、鐵斑、鐵邊與釉面起伏都用畫布畫，不多下載檔案 */
   const PR = 1.5, glaze = (() => {
-    const n = small ? 768 : 1536, mk = () => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }, col = mk(), bmp = mk(), a = col.getContext('2d'), b = bmp.getContext('2d'), h = n / 2, px = r => r / PR * h * .985;
+    const n = small ? 768 : big ? 1536 : 1024, mk = () => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }, col = mk(), bmp = mk(), a = col.getContext('2d'), b = bmp.getContext('2d'), h = n / 2, px = r => r / PR * h * .985;
     let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, blob = (c, x, y, r, k, o) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${k},${o})`); g.addColorStop(1, `rgba(${k},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
     a.fillStyle = '#dcd9cc'; a.fillRect(0, 0, n, n); b.fillStyle = '#808080'; b.fillRect(0, 0, n, n);
     for (let i = 0; i < 150; i++) blob(a, rnd() * n, rnd() * n, (.05 + rnd() * .13) * n, i % 3 ? '238,236,226' : '186,186,166', .1);
@@ -187,38 +195,37 @@ export async function createStage(canvas, opt) {
   const lifter = new Group(); { const p = new Mesh(new CylinderGeometry(.27, .27, .03, 40), steel), r = new Mesh(new CylinderGeometry(.05, .05, .8, 20), steel); r.position.y = -.4; lifter.add(p, r); p.castShadow = r.castShadow = true; }
   scene.add(lifter);
 
-  /* ---------- 手臂：平面內三軸＋底座旋轉＋末端旋轉，解析 IK ---------- */
-  const shell = new MeshPhysicalMaterial({ color: '#e9eae3', roughness: .36, clearcoat: .55, clearcoatRoughness: .3 }), dark = new MeshPhysicalMaterial({ color: '#3b4235', roughness: .4, clearcoat: .3 }), accent = new MeshStandardMaterial({ color: '#a9c93a', roughness: .5 }), pad = new MeshStandardMaterial({ color: '#8fae2c', roughness: .85 });
+  /* ---------- 手臂：YASKAWA GP8，解析 IK ---------- */
+  // YASKAWA MOTOMAN GP8：外型、關節與限位照真機，模型由 gp8.py 壓成 assets/gp8.bin.gz；夾爪是自己的
+  const paint = new MeshPhysicalMaterial({ color: '#1557d0', roughness: .36, clearcoat: .6, clearcoatRoughness: .22 }), alu = new MeshStandardMaterial({ color: '#b9bdc2', roughness: .32, metalness: .85 }), dark = new MeshPhysicalMaterial({ color: '#4a4f52', roughness: .4, clearcoat: .3 }), pad = new MeshStandardMaterial({ color: '#8fae2c', roughness: .85 });
   const M = (g, m, p) => { const o = new Mesh(g, m); o.castShadow = o.receiveShadow = true; p && p.add(o); return o; };
   const arm = new Group(); arm.position.copy(BASE); scene.add(arm);
-  M(lathe([[0, 0], [.62, 0], [.64, .03], [.62, .09], [.46, .12], [.4, .2], [.4, .62], [0, .62]]), shell, arm); M(new CylinderGeometry(.405, .405, .035, 64), accent, arm).position.y = .66;
-  const J1 = new Group(); arm.add(J1); { const c = M(puck(.4, .98, .14), shell, J1); c.position.y = A1 - .16; }
-  // 關節：橫躺的圓角圓柱＋深色端蓋＋細綠圈
-  const joint = (par, r, z0, z1, capAt) => { const z = (z0 + z1) / 2, h = Math.abs(z1 - z0), o = M(puck(r, h, .07), shell, par); o.rotation.x = Math.PI / 2; o.position.z = z; for (const e of [z0, z1]) { const s = Math.sign(e - z), c = M(puck(r * .76, .05, .02), dark, par); c.rotation.x = Math.PI / 2; c.position.z = e + s * .012; if (e === capAt) { const a = M(new CylinderGeometry(r * .82, r * .82, .02, 48), accent, par); a.rotation.x = Math.PI / 2; a.position.z = e + s * .004; } } };
-  const link = (par, len, ra, rb, z) => { const o = M(new CylinderGeometry(rb, ra, len, 40), shell, par); o.position.set(0, len / 2, z); };
-  const J2 = new Group(); J2.position.y = A1; J1.add(J2); joint(J2, .37, -.34, .66, .66); link(J2, A2, .235, .205, OFF);
-  const J3 = new Group(); J3.position.y = A2; J2.add(J3); joint(J3, .305, -.24, .64, .64); link(J3, A3, .19, .155, 0);
-  const J4 = new Group(); J4.position.y = A3; J3.add(J4); joint(J4, .225, -.23, .3, .3);
-  const J6 = new Group(); J4.add(J6);          // J6 沿 +y 指向工具端
-  { const w = M(puck(.2, .46, .06), shell, J6); w.position.y = .3; const a = M(new CylinderGeometry(.17, .17, .03, 40), accent, J6); a.position.y = .535;
-    const f = M(puck(.185, .08, .02), dark, J6); f.position.y = .58; const b = M(new RoundedBoxGeometry(.3, .2, 1.16, 5, .06), dark, J6); b.position.y = .71;
+  const sign = new MeshStandardMaterial({ map: brand, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const joint = (par, name, x, y) => { const g = new Group(), m = new Group(); g.position.set(x * K, y * K, 0); m.rotation.x = -Math.PI / 2; m.scale.setScalar(K); g.add(m); par.add(g); for (const [k, geo] of parts[name]) M(geo, k ? alu : paint, m); return g; };   // 模型 Z 朝上，轉成 Y 朝上、X 朝前
+  joint(arm, 'base_link', 0, 0); const J1 = joint(arm, 'link_1_s', 0, .33), J2 = joint(J1, 'link_2_l', .04, 0), J3 = joint(J2, 'link_3_u', 0, .345), J4 = joint(J3, 'link_4_r', .34, .04), J5 = joint(J4, 'link_5_b', 0, 0), J6 = new Group(); J5.add(J6);
+  for (const [side, geo] of parts.logo) { const p = geo.attributes.position, uv = new Float32Array(p.count * 2); geo.computeBoundingBox(); const { min, max } = geo.boundingBox; for (let i = 0; i < p.count; i++) { const u = (p.getX(i) - min.x) / (max.x - min.x); uv[i * 2] = side > 0 ? 1 - u : u; uv[i * 2 + 1] = (p.getZ(i) - min.z) / (max.z - min.z); } geo.setAttribute('uv', new BufferAttribute(uv, 2)); J4.children[0].add(new Mesh(geo, sign)); }
+  J6.rotation.order = 'ZYX'; J6.rotation.z = -Math.PI / 2;   // J6 的 +y 指向工具端
+  for (const [, geo] of parts.link_6_t) { const g = geo.clone().rotateX(-Math.PI / 2).rotateZ(Math.PI / 2); M(g, alu, J6).scale.setScalar(K); }
+  { const c = M(new CylinderGeometry(.165, .165, .16, 48), alu, J6); c.position.y = .54; const b = M(new RoundedBoxGeometry(.3, .2, 1.16, 5, .06), dark, J6); b.position.y = .71;
     const cmr = M(new RoundedBoxGeometry(.16, .24, .22, 4, .03), dark, J6); cmr.position.set(.25, .62, 0); const l = M(new CylinderGeometry(.065, .065, .03, 28), new MeshPhysicalMaterial({ color: '#0a0d12', roughness: .05, clearcoat: 1 }), J6); l.position.set(.25, .75, 0); }
-  const fingers = [-1, 1].map(s => { const g = new Group(); J6.add(g); const a = M(new RoundedBoxGeometry(.17, .16, .13, 4, .03), shell, g); a.position.y = .84; const f = new Group(); f.position.y = .87; f.rotation.y = s * W / 2; g.add(f);
-    const b = M(new RoundedBoxGeometry(.15, .42, .05, 4, .02), dark, f); b.position.set(0, .16, s * .035); const p = M(new RoundedBoxGeometry(.19, .24, .026, 3, .012), pad, f); p.position.set(0, .26, 0); g.userData.s = s; return g; });
+  const fingers = [-1, 1].map(s => { const g = new Group(); J6.add(g); const a = M(new RoundedBoxGeometry(.17, .16, .13, 4, .03), alu, g); a.position.y = .84; const f = new Group(); f.position.y = .87; f.rotation.y = s * W / 2; g.add(f);
+    const b = M(new RoundedBoxGeometry(.15, .42, .05, 4, .02), alu, f); b.position.set(0, .16, s * .035); const p = M(new RoundedBoxGeometry(.19, .24, .026, 3, .012), pad, f); p.position.set(0, .26, 0); g.userData.s = s; return g; });
 
-  /* 腕心在世界的 (x,y,z)，工具朝下，yaw 為夾爪方向 */
+  /* 腕心在世界的 (x,y,z)，工具朝下，yaw 為夾爪方向。q 留著給檢查用：各軸角度（度），正負照真機 */
+  const q = [0, 0, 0, 0, 0, 0];
   const setArm = (p, yaw, open) => {
-    const dx = p.x - BASE.x, dz = p.z - BASE.z, r = Math.hypot(dx, dz), q1 = Math.atan2(-dz, dx), y = p.y + TOOL - A1;
+    const dx = p.x - BASE.x, dz = p.z - BASE.z, r = Math.hypot(dx, dz) - .04 * K, q1 = Math.atan2(-dz, dx), y = p.y + TOOL - A1;
     const D = clamp(Math.hypot(r, y), .6, A2 + A3 - .02), el = Math.atan2(y, r), ca = clamp((A2 * A2 + D * D - A3 * A3) / (2 * A2 * D), -1, 1), a = el + Math.acos(ca);
-    const ex = A2 * Math.cos(a), ey = A2 * Math.sin(a), b = Math.atan2(y - ey, r - ex);
-    J1.rotation.y = q1; J2.rotation.z = a - Math.PI / 2; J3.rotation.z = b - a; J4.rotation.z = -Math.PI - (b - Math.PI / 2);
+    const f = Math.atan2(y - A2 * Math.sin(a), r - A2 * Math.cos(a)) - BEND;      // 前臂抬起的角度
+    J1.rotation.y = q1; J2.rotation.z = a - Math.PI / 2; J3.rotation.z = f - a + Math.PI / 2; J5.rotation.z = -Math.PI / 2 - f;
     J6.rotation.y = -(yaw - q1);        // 工具軸朝下，方向相反
+    [q1, -J2.rotation.z, J3.rotation.z, 0, J5.rotation.z, J6.rotation.y].forEach((v, i) => { q[i] = v * 180 / Math.PI; });
     for (const f of fingers) f.position.z = f.userData.s * open;
   };
 
   /* ---------- 燈光 ---------- */
   const key = new SpotLight('#fff6e6', 90, 0, .52, .75, 1.6); key.position.set(-4.2, 8.2, -4.6); key.target.position.set(1.6, .6, .2); key.castShadow = true;
-  key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .04; key.shadow.camera.near = 3; key.shadow.camera.far = 20;
+  slimShadow(key, small ? 1024 : 2048); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .04; key.shadow.camera.near = 3; key.shadow.camera.far = 20;
   const rim = new SpotLight('#dff0ff', 40, 0, .6, 1, 1.6); rim.position.set(8.5, 5, -4); rim.target.position.set(3, .6, .5);
   const fill = new DirectionalLight('#eef4e2', .4); fill.position.set(2, 4, 8); scene.add(key, key.target, rim, rim.target, fill);
 
@@ -231,8 +238,8 @@ export async function createStage(canvas, opt) {
   const PLATING = [[2.55, 0, 0, 1], [2.3, .08, -.05, .97], [2.78, -.05, .05, 1.03], [2.42, .05, .09, .95], [2.7, -.09, -.04, 1], [2.36, .1, .04, 1.04], [2.62, 0, -.07, .94], [2.82, -.08, .02, .98], [2.46, .06, .1, 1.02], [2.6, -.03, -.03, .96]];
   const sliceMid = .98, sliceAt = new Vector3(), placeP = new Vector3(); let YAW1 = 0;
   const cB = [0, 0, 0, 0].map(() => new Vector3()), cC = [0, 0, 0, 0].map(() => new Vector3());
-  const v = (x, y, z) => new Vector3(x, y, z), rest = v(1.2, 2.95, -.45), rest2 = v(4.75, 3.1, -1.7);
-  const cA = [rest, v(1.0, 2.9, -.2), pickP.clone().setY(gripY + 1.1), pickP];
+  const v = (x, y, z) => new Vector3(x, y, z), rest = v(1.3, 2.5, -.35), rest2 = v(4.75, 3.1, -1.7);
+  const cA = [rest, v(1.05, 2.6, -.15), pickP.clone().setY(gripY + 1.1), pickP];
   const tcp = new Vector3(), O = .6, C = GRIP_R * Math.sin(W / 2) - .012;
   function plating(k) {
     YAW1 = PLATING[Math.max(0, k)][0]; const d = polar(1, YAW1, 0);
@@ -271,7 +278,7 @@ export async function createStage(canvas, opt) {
     vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight; const ar = vw / vh; mobile = (vw < 900 && ar < 1.15) || ar < .85;
     cam.fov = mobile ? 30 : 26; cam.aspect = ar;
     if (mobile) { const f = clamp(.52 / ar, .97, 1.35); shotA = { ...sph(v(.46, 1.2, -.1), 19.8 * f, .2, .6), sx: .015, sy: -.075 }; shotB = { ...sph(v(4.1, .32, 1.35), 11.2 * f, .3, .5), sx: 0, sy: .315 }; }
-    else { const low = vh < 520, f = clamp(1.62 / ar, 1, 1.5) * (low ? 1.1 : 1); shotA = { ...sph(v(1.05, 1.35, -.2), 14.2 * f, .2, .56), sx: .175, sy: low ? -.09 : -.02 }; shotB = { ...sph(v(4.1, .4, 1.36), 8.7 * f, .25, .46), sx: -.226, sy: -.02 }; }
+    else { const low = vh < 520, f = clamp(1.62 / ar, 1, 1.5) * (low ? 1.1 : 1); shotA = { ...sph(v(1.05, 1.5, -.2), 14.9 * f, .2, .54), sx: .175, sy: low ? -.09 : -.035 }; shotB = { ...sph(v(4.1, .4, 1.36), 8.7 * f, .25, .46), sx: -.226, sy: -.02 }; }
     needSize = true; measure(); kick();
   }
   const cc = new Vector3(); let parX = 0, parY = 0, tx = 0, ty = 0;
@@ -286,8 +293,11 @@ export async function createStage(canvas, opt) {
   const norm = a => Math.atan2(Math.sin(a), Math.cos(a));
   const faceOf = k => psi + norm(PICK - k * W - psi);
   const front = () => { let b = 0, m = 9; for (let k = 0; k < N; k++) { const d = Math.abs(norm(k * W + psi + Math.PI / 2 - .1)); if (d < m) { m = d; b = k; } } return b; };
-  function kick() { dirty = 3; if (active && !raf && !document.hidden) { fresh = true; last = performance.now(); raf = requestAnimationFrame(tick); } }
+  /* 切到文字版或別的分頁一陣子，就把大畫布還給系統，回來再配 */
+  let parked = false, nap = 0; const doze = () => { clearTimeout(nap); nap = setTimeout(() => { if (active && !document.hidden) return; parked = true; renderer.setPixelRatio(1); renderer.setSize(1, 1, false); }, 2500); };
+  function kick() { dirty = 3; if (parked && active && !document.hidden) { parked = false; needSize = true; } if (active && !raf && !document.hidden) { fresh = true; last = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(now) {
+    if (!fresh && now - last < 12) { raf = requestAnimationFrame(tick); return; }      // 高更新率螢幕不必每格都畫，留顯示晶片給瀏覽器
     raf = 0; const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; let busy = false;
     if (fresh) fresh = false; else if (warm < 90) warm++; else if (raw < 1 && !locked) { acc += raw; if (++cnt >= 30 || acc > 2.5) {
       const avg = acc / cnt; acc = cnt = 0;
@@ -345,10 +355,10 @@ export async function createStage(canvas, opt) {
     for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { p = null; }); });
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => { if (!drag) setHover(-1); });
   canvas.addEventListener('wheel', e => { if (cur < 0 && want < 0) { vel = clamp(vel + (e.deltaY + e.deltaX) * .0022, -3, 3); kick(); } }, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; doze(); } else kick(); });
   new ResizeObserver(layout).observe(canvas);
   let lost = 0;
-  const setActive = on => { active = on; if (on) layout(); else { cancelAnimationFrame(raf); raf = 0; } };
+  const setActive = on => { active = on; if (on) layout(); else { cancelAnimationFrame(raf); raf = 0; doze(); } };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setActive(false); lost = setTimeout(() => opt.onlost && opt.onlost(), 3000); });
   canvas.addEventListener('webglcontextrestored', () => { clearTimeout(lost); scene.environment = buildEnv(); china.envMap = cutlery.envMap = tableEnv(); setActive(true); });
 
@@ -361,6 +371,6 @@ export async function createStage(canvas, opt) {
     debug: {
       /* 目前夾的那瓣，相對自己缺口的偏角 da、水平偏移 dr、抬升 y，以及外緣中點的世界座標 */
       slot() { if (cur < 0) return null; const w = wedges[cur], own = w.parent === fruit, a = own ? psi + w.rotation.y : w.rotation.y, q = polar(1.1, a, 0).add(own ? new Vector3(0, fruit.position.y + w.position.y, 0) : w.position); return { t, k: cur, da: norm(a - psi - cur * W), dr: own ? 0 : Math.hypot(w.position.x, w.position.z), y: q.y - STAND - H / 2, x: q.x, h: q.y, z: q.z }; },
-      freeze(x) { frozen = x; kick(); }, info: () => ({ ...renderer.info.render, dpr, t, cur, raf: !!raf }), set(o) { if ('t' in o) { t = o.t; } if ('cur' in o) { cur = want = o.cur; plating(cur); psi = faceOf(cur); } if ('psi' in o) psi = o.psi; intro = 1; kick(); } }
+      freeze(x) { frozen = x; kick(); }, info: () => ({ ...renderer.info.render, parked, dpr, t, cur, raf: !!raf, q: q.map(x => +x.toFixed(1)) }), set(o) { if ('t' in o) { t = o.t; } if ('cur' in o) { cur = want = o.cur; plating(cur); psi = faceOf(cur); } if ('psi' in o) psi = o.psi; intro = 1; kick(); } }
   };
 }

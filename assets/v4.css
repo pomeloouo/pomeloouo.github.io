@@ -1,0 +1,35 @@
+/* 首頁開場的箱牆。它是一塊「螢幕」，淺色模式也維持深色 */
+@font-face{font-family:"Cell Display";src:url(v4-display.woff2) format("woff2");font-weight:900;font-display:swap}
+.cell-hero{--text:#eef2e6;--soft:#cdd4c5;--muted:#a3ac9d;--acc:#b5d63f;--acc-ink:#0c0d0a;--line2:rgba(255,255,255,.28);position:relative;height:100vh;height:100svh;min-height:560px;background:#070908;color:var(--text);overflow:hidden;color-scheme:dark}
+#cell{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.cell-hero.ready #cell{opacity:1}
+.cell-hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;pointer-events:none;background:linear-gradient(transparent,rgba(7,9,8,.92) 62%)}
+.cell-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cell-hero .wrap{position:absolute;inset:auto 0 clamp(22px,4.2vh,44px);z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:end;pointer-events:none}.cell-hero .wrap a,.cell-hero .wrap button{pointer-events:auto}
+.cell-hero .role{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:1px}
+.cell-hero .lead{font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:var(--text);max-width:22em;min-height:3.4em;margin-top:4px}
+.cell-hero .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:0}
+.cell-hero .btn,.cell-hero .btn.primary{background:rgba(7,9,8,.55);color:var(--text);border-color:var(--line2)}.cell-hero .btn.primary:hover,.cell-hero .btn:hover{color:var(--acc);border-color:var(--acc)}.cell-hero #smash{font-family:inherit;cursor:pointer;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.cell-hero #smash:hover{background:#c4e352;color:var(--acc-ink)}
+.cell-hero #tell{flex-basis:100%;font-size:14px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:920px){.cell-hero .wrap{grid-template-columns:1fr;gap:12px}.cell-hero #tell{text-align:left}.cell-hero .ctas{gap:10px;justify-content:flex-start}.cell-hero .btn{padding:11px 16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#cell{transition:none}}
+
+/* 手臂敲螢幕留下的吸盤印 */
+.cups{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.cups i,.cups b{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.cups i{border:2px solid rgba(235,242,236,.5);background:radial-gradient(circle,rgba(235,242,236,.04) 45%,rgba(235,242,236,.2) 70%);animation:cup 5s ease-out forwards}
+.cups b{width:220px;height:220px;border:1.5px solid rgba(235,242,236,.55);animation:knock .6s ease-out forwards}
+@keyframes cup{0%{opacity:0}2%{opacity:1}35%{opacity:.75}100%{opacity:0}}
+@keyframes knock{from{transform:translate(-50%,-50%) scale(.3);opacity:.8}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+#smash.hey{outline:2px solid var(--acc);outline-offset:5px}
+.talk{position:absolute;left:0;top:0;z-index:2;padding:7px 14px;border-radius:14px 14px 3px 14px;background:#eef2e6;color:#11140f;font-size:15px;font-weight:600;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s}
+.talk.on{opacity:1}
+@media(max-width:640px){.talk{font-size:14px;padding:6px 11px}}
+.crack{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .35s}
+.crack path{fill:none;stroke-linejoin:round}
+.cur{position:absolute;z-index:3;pointer-events:none;width:14px;height:21px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.nocur,.nocur *{cursor:none!important}
+header .hey,nav .hey{outline:2px solid var(--acc);outline-offset:4px}
+.pomcur .cell-hero{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-16 -16 32 32'%3E%3Ccircle r='15' fill='%238fae22'/%3E%3Ccircle r='12.6' fill='%23f4f7dc'/%3E%3Cg fill='%23c9e04f'%3E%3Cpath transform='rotate(0)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(60)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(120)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(180)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(240)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(300)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3C/g%3E%3C/svg%3E") 16 16,auto}
+.fp{position:absolute;z-index:1;pointer-events:none;width:46px;height:60px;transform:translate(-50%,-50%) rotate(-14deg);border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 62%,rgba(235,242,236,.42) 0 1.4px,transparent 1.4px 4.2px);-webkit-mask:radial-gradient(ellipse,#000 45%,transparent 70%);mask:radial-gradient(ellipse,#000 45%,transparent 70%)}
+/* 開場在動的時候，選單不做即時模糊（那會讓整個網頁變卡） */
+.hero-on .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
