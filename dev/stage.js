@@ -324,7 +324,7 @@ export async function createStage(canvas, opt) {
       if (needSize) { needSize = false; renderer.setPixelRatio(dpr); renderer.setSize(vw, vh, false); }   // 改尺寸和重畫同一幀，不會閃空白
       fruit.rotation.y = psi; pose(t, cur, Math.sin(bobT * 1.1) * .035);
       const i = 1 - (1 - intro) ** 4; camera(ss(.55, 3.1, t)); if (intro < 1) { cam.position.y += (1 - i) * 3.2; cam.lookAt(cc); } { renderer.toneMappingExposure = (THEME[opt.theme()] || THEME.dark).exp * i; }
-      renderer.render(scene, cam); labels(); dirty--; opt.onframe && opt.onframe(t / T.end, front());
+      renderer.render(scene, cam); labels(); dirty--; opt.onframe && opt.onframe(t / T.end, front(), cur === want ? cur : -1);
       raf = requestAnimationFrame(tick);
     }
   }

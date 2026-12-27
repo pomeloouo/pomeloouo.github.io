@@ -14,7 +14,7 @@
         <h2>Pomlo</h2>
         <p class="tagline">我一手做出來的<br>機械手臂控制平台</p>
         <p>不用寫程式，也能指揮機械手臂。介紹切成八瓣，想看哪一瓣，手臂就夾給你。</p>
-        <a class="btn primary" href="pomlo.html">切開來看</a>
+        <div class="go"><a class="btn primary" href="pomlo.html">切開來看</a><a class="btn" href="pomlo-text.html" title="這裡比較詳細">技術面</a></div>
       </div>
     </div>
     <nav class="pomlo-cuts rv" aria-label="Pomlo 介紹主題"><a href="pomlo.html#why">為什麼需要</a><a href="pomlo.html#program">不用寫程式</a><a href="pomlo.html#stack">貨自動疊好</a><a href="pomlo.html#conveyor">輸送帶夾取</a><a href="pomlo.html#teach">手把手教</a><a href="pomlo.html#pulso">產量看得見</a><a href="pomlo.html#stable">出事不慌</a><a href="pomlo.html#brands">各廠牌都能接</a></nav>

@@ -111,7 +111,8 @@ html:not(.stage) .slice .legal{display:none}
   .stage .pick{display:grid;position:fixed;z-index:4;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;transition:opacity .3s,transform .5s var(--ease)}
   .pick button:not(.btn){height:52px;border:1px solid var(--line2);border-radius:99px;font-size:20px}.pick .btn{min-height:52px;font-size:17px}
   .stage.open .pick{opacity:0;pointer-events:none;transform:translateY(20px);visibility:hidden}
-  .stage .slice{left:0;width:auto;top:37dvh;padding:26px 20px 130px;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px);background:linear-gradient(transparent,var(--bg) 26px)}
+  .stage .slice{left:0;width:auto;top:37dvh;padding:26px 20px 130px;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px);background:linear-gradient(transparent,var(--bg) 26px);transform:translateY(60px);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
+  .stage .slice.show{transform:none;opacity:1;pointer-events:auto}
   .slice h2{font-size:32px;margin-bottom:12px}.slice .lead{font-size:17px}
   .stage .bar{left:0;width:auto;height:calc(76px + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);background:var(--bg)}.stage .bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(transparent,var(--bg));pointer-events:none}.slice figure img,.slice figure video{border-radius:10px}
   .bar .btn{padding:0 20px}

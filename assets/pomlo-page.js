@@ -32,6 +32,8 @@
     var el = id && document.getElementById(id), s = el && el.closest('.slice');
     return s ? { k: slices.indexOf(s), el: el === s ? null : el } : { k: -1 };
   }
+  var tall = matchMedia('((max-width:899px) and (max-aspect-ratio:115/100)) or (max-aspect-ratio:85/100)'), pend = null, late = 0;
+  canvas.addEventListener('click', function () { if (pend) pend(); });
   function open(k, el) {
     var was = cur; if (k < 0 && was >= 0) at = was; if (was < 0 && k >= 0) opener = document.activeElement; cur = k; root.classList.toggle('open', k >= 0);
     slices.forEach(function (s, i) {
@@ -47,10 +49,12 @@
     var s = slices[k]; prev.textContent = '← ' + names[(k + N - 1) % N]; next.textContent = names[(k + 1) % N] + ' →';
     s.classList.add('on'); s.scrollTop = 0;
     /* 不等手臂做完：動作進行到一半，文字就先出現 */
-    setTimeout(function () {
-      if (cur !== k) return; s.classList.add('show'); setTimeout(function () { if (cur === k) mark(k); }, 1500); s.querySelector('h2').focus({ preventScroll: true });
+    /* 直式螢幕的介紹會蓋住下半個畫面：等手臂快把柚子放到盤子上才滑出來，點一下畫面可以提早看 */
+    clearTimeout(late); pend = null; var shown = false, show = function () {
+      if (cur !== k || shown) return; shown = true; pend = null; s.classList.add('show'); setTimeout(function () { if (cur === k) mark(k); }, 1500); s.querySelector('h2').focus({ preventScroll: true });
       if (el) reveal(s, el);
-    }, reduced || !stage ? 0 : was >= 0 ? 700 : 1150);
+    };
+    if (stage && !reduced && !el && tall.matches) { pend = show; late = setTimeout(show, 7000); } else setTimeout(show, reduced || !stage ? 0 : was >= 0 ? 700 : 1150);
     if (window.trackEvent) window.trackEvent('slice_open', { slice: s.id, name: names[k] });
   }
   /* 用 offsetTop 算，不受進場位移動畫影響；圖片載入前後各對一次 */
@@ -103,11 +107,11 @@
   function load() {
     if (stage) { stage.setActive(true); root.classList.add('ready'); route(); return; }
     if (loading) return; loading = true;
-    import('./pomlo-stage.js?v=4').then(function (m) {
+    import('./pomlo-stage.js?v=5').then(function (m) {
       return m.createStage(canvas, {
         assets: 'assets/pomlo/', labels: links, reduced: reduced, seen: function (k) { return !!seen[slices[k].id]; }, theme: function () { return root.getAttribute('data-theme'); }, onpick: go, onlost: fail,
         spinning: function () { var a = document.activeElement; return !(a && a !== document.body && a.closest('.rim,.pick,.hero') && tabbing); },
-        onframe: function (p, f) { if (f !== frontK) { frontK = f; frontName.textContent = names[f] + (seen[slices[f].id] ? ' ✓' : ''); } }
+        onframe: function (p, f, k) { if (pend && k === cur && p > .62) pend(); if (f !== frontK) { frontK = f; frontName.textContent = names[f] + (seen[slices[f].id] ? ' ✓' : ''); } }
       });
     }).then(function (s) { stage = s; window.__stage = s; if (root.classList.contains('stage')) { root.classList.add('ready'); route(); if (cur >= 0) s.select(cur); } else s.setActive(false); }).catch(function (e) { console.error(e); fail(); });
   }

@@ -30,6 +30,10 @@
 .nocur,.nocur *{cursor:none!important}
 header .hey,nav .hey{outline:2px solid var(--acc);outline-offset:4px}
 .pomcur .cell-hero{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-16 -16 32 32'%3E%3Ccircle r='15' fill='%238fae22'/%3E%3Ccircle r='12.6' fill='%23f4f7dc'/%3E%3Cg fill='%23c9e04f'%3E%3Cpath transform='rotate(0)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(60)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(120)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(180)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(240)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3Cpath transform='rotate(300)' d='M0 -1.6L4.6 -9.6A10.8 10.8 0 0 0 -4.6 -9.6Z'/%3E%3C/g%3E%3C/svg%3E") 16 16,auto}
-.fp{position:absolute;z-index:1;pointer-events:none;width:46px;height:60px;transform:translate(-50%,-50%) rotate(-14deg);border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 62%,rgba(235,242,236,.42) 0 1.4px,transparent 1.4px 4.2px);-webkit-mask:radial-gradient(ellipse,#000 45%,transparent 70%);mask:radial-gradient(ellipse,#000 45%,transparent 70%)}
+.fp{position:absolute;z-index:1;pointer-events:none;width:58px;height:78px;translate:-50% -50%}
 /* 開場在動的時候，選單不做即時模糊（那會讓整個網頁變卡） */
 .hero-on .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+/* 首頁 Pomlo 區塊的兩顆按鈕：上下排、一樣寬 */
+.pomlo-table .go{display:inline-grid;gap:10px;margin-top:22px}.pomlo-table .go .btn{position:static;margin:0;justify-content:center;min-width:132px}.pomlo-table .go .btn:not(.primary){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+@media(max-width:760px){.pomlo-table .go{position:absolute;top:0;right:0;margin:0}.pomlo-table .go .btn{min-width:112px;padding:11px 18px}}
+@media(max-width:374px){.pomlo-table .go{position:static;margin-top:14px;grid-auto-flow:column}}
