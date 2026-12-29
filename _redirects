@@ -1,0 +1,9 @@
+/ /index.html 200
+/project /#cases 302
+/project/ /#cases 302
+/hg https://shop.pomelouo.com/ 301
+/hg/* https://shop.pomelouo.com/:splat 301
+/price-list https://pc.pomelouo.com/ 301
+/price-list/* https://pc.pomelouo.com/:splat 301
+/ledger https://ledger.pomelouo.com/ 301
+/ledger/* https://ledger.pomelouo.com/:splat 301
