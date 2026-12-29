@@ -20,20 +20,20 @@
 - 2019/11-2021/02：不動產營業員
 
 ## 代表案件（自動化公司）
-- [米廠成品包裝與堆疊自動化](https://pomeloouo.github.io/project/rice.html)：報價 350 萬
-- [離心製管製程自動化](https://pomeloouo.github.io/project/pipe.html)：報價 280 萬
-- [埋入射出機手臂上下料](https://pomeloouo.github.io/project/yili.html)：評估報價 315 萬，回收期 13.1 至 21.9 個月
-- [鋼珠自動壓入機](https://pomeloouo.github.io/project/steelballs.html)：報價 60 萬
-- [影像辨識零件安裝驗收](https://pomeloouo.github.io/project/pedal.html)：報價 40 萬
-- [9pin 半自動插入機與汽車零件廠 NDA](https://pomeloouo.github.io/project/mix.html)
+- [米廠成品包裝與堆疊自動化](https://pomelouo.com/project/rice.html)：報價 350 萬
+- [離心製管製程自動化](https://pomelouo.com/project/pipe.html)：報價 280 萬
+- [埋入射出機手臂上下料](https://pomelouo.com/project/yili.html)：評估報價 315 萬，回收期 13.1 至 21.9 個月
+- [鋼珠自動壓入機](https://pomelouo.com/project/steelballs.html)：報價 60 萬
+- [影像辨識零件安裝驗收](https://pomelouo.com/project/pedal.html)：報價 40 萬
+- [9pin 半自動插入機與汽車零件廠 NDA](https://pomelouo.com/project/mix.html)
 
 ## 技術專案（自動化系統商，軟體工程師）
-- [預鑄小樑自主檢查系統](https://pomeloouo.github.io/project/precast.html)：為預鑄混凝土構件廠開發的品管自主檢查表。數位捲尺接收器以鍵盤訊號送出量測值，系統依按鍵間隔（35 ms 門檻）分辨捲尺與人手輸入，換算成 mm 填入目前格、依允差自動判定並跳下一格；母表設定設計值、分段量測、列印與原紙本相同。單一 HTML 檔，離線可用。頁面含現場實拍與操作示範影片。
-- [其他手臂實作紀錄](https://pomeloouo.github.io/project/arms.html)：洗車系統之外的手臂現場照片與影片，包含開箱試機、手繪現場配置圖、高台堆疊手臂與輸送線、小型六軸手臂取放測試。
-- [線雷射洗車系統：2D LiDAR 車體點雲重建](https://pomeloouo.github.io/project/lidar.html)：用 YDLIDAR X2L 2D 雷射加線性馬達每 2 mm 逐層掃描，堆疊成車體 3D 點雲；C#、WPF、HelixToolkit。頁面含座標轉換與逐層堆疊的程式節錄、實測掃描資料，以及可操作的點雲模擬器（射線求交、雜訊、三顆雷射融合、標靶校正、5 cm 整併、兩點求噴槍姿態、雙手臂噴塗路徑、CSV 與 PLY 匯出）。
-- [洗車系統手臂端與現場紀錄](https://pomeloouo.github.io/project/robotic.html)：左右兩支六軸手臂、噴塗工具 TCP 在法蘭前 1000 mm、以車體中線對稱分工，路徑規則與現場照片、影片。
+- [預鑄小樑自主檢查系統](https://pomelouo.com/project/precast.html)：為預鑄混凝土構件廠開發的品管自主檢查表。數位捲尺接收器以鍵盤訊號送出量測值，系統依按鍵間隔（35 ms 門檻）分辨捲尺與人手輸入，換算成 mm 填入目前格、依允差自動判定並跳下一格；母表設定設計值、分段量測、列印與原紙本相同。單一 HTML 檔，離線可用。頁面含現場實拍與操作示範影片。
+- [其他手臂實作紀錄](https://pomelouo.com/project/arms.html)：洗車系統之外的手臂現場照片與影片，包含開箱試機、手繪現場配置圖、高台堆疊手臂與輸送線、小型六軸手臂取放測試。
+- [線雷射洗車系統：2D LiDAR 車體點雲重建](https://pomelouo.com/project/lidar.html)：用 YDLIDAR X2L 2D 雷射加線性馬達每 2 mm 逐層掃描，堆疊成車體 3D 點雲；C#、WPF、HelixToolkit。頁面含座標轉換與逐層堆疊的程式節錄、實測掃描資料，以及可操作的點雲模擬器（射線求交、雜訊、三顆雷射融合、標靶校正、5 cm 整併、兩點求噴槍姿態、雙手臂噴塗路徑、CSV 與 PLY 匯出）。
+- [洗車系統手臂端與現場紀錄](https://pomelouo.com/project/robotic.html)：左右兩支六軸手臂、噴塗工具 TCP 在法蘭前 1000 mm、以車體中線對稱分工，路徑規則與現場照片、影片。
 
 ## Vibe Coding（AI 協作開發）
 - 羽球排場系統：掃 QR 報到，伺服器依上場次數、等候時間與等級自動排場與預排，場上兩人按下場即自動遞補。Firebase（Hosting、Firestore、Cloud Functions）。
 - PITH 手機遙控 App：Android App 搭配電腦端 Python 服務，遙控電腦螢幕、程式、簡報與游標、傳照片；九軸示教讓機械手臂即時跟隨手機移動。
-- [商品價目表＋估價單](https://pomeloouo.github.io/price-list/)：九百多項商品每天自動更新，可搜尋、分類，開估價單並列印或存成 PDF。
+- [商品價目表＋估價單](https://pc.pomelouo.com/)：九百多項商品每天自動更新，可搜尋、分類，開估價單並列印或存成 PDF。

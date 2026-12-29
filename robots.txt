@@ -26,4 +26,4 @@ Disallow: /pomlo
 Disallow: /img/pomlo
 Disallow: /assets/pomlo
 
-Sitemap: https://pomeloouo.github.io/sitemap.xml
+Sitemap: https://pomelouo.com/sitemap.xml
