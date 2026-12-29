@@ -7,3 +7,9 @@
 /price-list/* https://pc.pomelouo.com/:splat 301
 /ledger https://ledger.pomelouo.com/ 301
 /ledger/* https://ledger.pomelouo.com/:splat 301
+/shop https://shop.pomelouo.com/ 302
+/shop/ https://shop.pomelouo.com/ 302
+/pc https://pc.pomelouo.com/ 302
+/pc/ https://pc.pomelouo.com/ 302
+/badminton https://badminton.pomelouo.com/ 302
+/badminton/ https://badminton.pomelouo.com/ 302

@@ -4,5 +4,11 @@
   "assets": {
     "directory": "./",
     "html_handling": "none"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "pomelouo.com/*",
+      "zone_name": "pomelouo.com"
+    }
+  ]
 }
