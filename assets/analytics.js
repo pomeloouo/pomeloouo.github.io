@@ -3,7 +3,7 @@
    - Microsoft Clarity：熱點圖與匿名操作錄影
    本機開檔（file://）或 localhost 不載入，避免測試灌水。
    後台：
-   - GA4      https://analytics.google.com/ （帳戶「林泓佑作品集」，資源 pomeloouo.github.io）
+   - GA4      https://analytics.google.com/ （帳戶「林泓佑作品集」，資源 pomeloouo.github.io；作品集、shop、pc 共用，用主機名稱區分）
    - Clarity  https://clarity.microsoft.com/projects/view/zjrbkifivs/dashboard
 */
 (function () {
@@ -11,6 +11,11 @@
   var CLARITY_ID = 'zjrbkifivs';
 
   var host = location.hostname;
+  /* 2026-12-29 搬到自有網域：舊網址自動轉到新網址（路徑、參數、錨點都保留） */
+  if (host === 'pomeloouo.github.io' && window.top === window.self) {
+    location.replace('https://pomelouo.com' + location.pathname + location.search + location.hash);
+    return;
+  }
   if (!/^https?:$/.test(location.protocol) || host === 'localhost' || host === '127.0.0.1') return;
   /* 被其他頁面用 iframe 嵌入時（例如 9PIN 模型嵌在案件頁）不重複計算 */
   if (window.top !== window.self) return;
