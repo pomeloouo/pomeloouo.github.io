@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pomlo 完整功能｜林泓佑</title>
-<meta name="description" content="Pomlo 完整功能介紹：操作與教點、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
+<meta name="description" content="Pomlo 完整功能介紹：操作與教點、手機九軸示教、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
 <link rel="canonical" href="https://pomelouo.com/pomlo-text.html">
 <meta name="robots" content="noindex, nofollow, nosnippet, noarchive"><meta name="bingbot" content="noindex, nofollow">
 <meta name="theme-color" content="#111312" data-dark="#111312" data-light="#f5f6f2">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="Pomlo 完整功能">
-<meta property="og:description" content="Pomlo 完整功能介紹：操作與教點、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
+<meta property="og:description" content="Pomlo 完整功能介紹：操作與教點、手機九軸示教、積木式編程、堆棧與陣列、視覺、生產戰情，附實際軟體截圖。">
 <meta property="og:url" content="https://pomelouo.com/pomlo-text.html">
 <meta property="og:image" content="https://pomelouo.com/img/pomlo/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 <body>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top"><img src="img/pomlo.svg" alt="" width="28" height="28">Pomlo</a>
-  <div class="links"><a href="#overview">平台</a><a href="#program">程式</a><a href="#pltz">堆棧</a><a href="#eyso">視覺</a><a href="#pulso">戰情</a><a href="#yam">地瓜案</a></div>
+  <div class="links"><a href="#overview">平台</a><a href="#imu">九軸示教</a><a href="#program">程式</a><a href="#pltz">堆棧</a><a href="#eyso">視覺</a><a href="#pulso">戰情</a><a href="#yam">地瓜案</a></div>
   <a class="v3" href="pomlo.html">3D 版</a>
 </div></nav>
 
@@ -180,9 +180,48 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
   </div>
 </div></section>
 
+<!-- 九軸示教 -->
+<section id="imu"><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>手機九軸示教</h2></div>
+  <p class="sub">把手機當成工具拿在手上，按住按鈕，手機移多少、轉多少，手臂就跟多少；放開就停。到定位後在手機上按「記點」，點位直接寫進目前的程式。已在法奧 FR10 實機調校完成。</p>
+  <div class="feat">
+    <video src="img/pomlo/imu.mp4" poster="img/pomlo/imu-poster.webp" width="1280" height="720" controls muted playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)" aria-label="實機影片：手拿手機移動與轉動，協作手臂即時跟隨"></video>
+    <div>
+      <h3>位置和姿態一起跟</h3>
+      <ul class="chk">
+        <li><b>位置</b>：手機鏡頭加慣性感測器定位（ARCore），移動比例 0.1～1 可調</li>
+        <li><b>姿態</b>：用四元數計算，不經過尤拉角，沒有萬向鎖</li>
+        <li><b>離合</b>：放開、換個姿勢再按住，手臂從原地接著走，不會跳</li>
+        <li><b>手機上直接操作</b>：歸零、記點、夾、放、停止</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flow">
+    <div><b>50 ms</b><span>手機送出</span><small>位置、姿態、有沒有按住</small></div>
+    <div><b>換算</b><span>手機座標轉工具座標</span><small>依手機裝法與轉向自動對應</small></div>
+    <div><b>跟隨</b><span>誤差修正＋速度預測</span><small>減少手臂落後，再限速、限加速</small></div>
+    <div><b>8 ms</b><span>伺服串流</span><small>C# 驅動連續送出小段位移</small></div>
+    <div><b>手臂</b><span>即時跟動</span><small>上限 250 mm/s、90°/s</small></div>
+  </div>
+  <div class="grid2" style="margin-top:30px;align-items:start">
+    <div class="tile"><button type="button" class="shot" data-cap="Pomlo 九軸示教設定：速度、比例、手機裝法與方向" aria-label="放大：Pomlo 九軸示教設定"><img src="img/pomlo/text/imu-set.webp" alt="Pomlo 九軸示教設定頁" width="1600" height="1250" loading="lazy" decoding="async" style="aspect-ratio:auto"></button><h3>電腦端：設定一次就好</h3><p>速度上限、移動比例、手機裝法與方向。方向相反時，勾選那一軸即可。</p></div>
+    <div class="tile"><button type="button" class="shot" style="max-width:300px;margin-left:auto;margin-right:auto" data-cap="手機端：按住移動、歸零、記點、夾放、停止（畫面重繪）" aria-label="放大：手機端操作畫面"><img src="img/pomlo/text/imu-phone.webp" alt="手機端九軸示教畫面" width="720" height="1398" loading="lazy" decoding="async" style="aspect-ratio:auto"></button><h3>手機端：拇指就按得到</h3><p>大顆的「按住移動」和紅色「停止」放在最下面，傾斜角度與定位狀態隨時看得到。（畫面重繪）</p></div>
+  </div>
+  <h3 style="margin-top:36px">安全由電腦端判斷，手機當掉也有效</h3>
+  <div class="tw"><table>
+    <tr><th>狀況</th><th>Pomlo 的處理</th></tr>
+    <tr><td>放開按鈕</td><td>立刻結束串流，手臂減速停止</td></tr>
+    <tr><td>手機當掉、網路斷線</td><td>0.4 秒沒收到訊號就停止</td></tr>
+    <tr><td>手機定位跳動</td><td>瞬間移動超過 1 m/s 視為定位錯誤，停止並說明原因</td></tr>
+    <tr><td>鏡頭被遮住、定位中斷</td><td>立刻停止</td></tr>
+    <tr><td>程式執行中、手臂拖動中</td><td>不能使用九軸示教</td></tr>
+  </table></div>
+  <p class="note">手機上的停止鍵是軟體停止，操作時實體急停仍要在手邊。</p>
+</div></section>
+
 <!-- 2 -->
 <section id="program"><div class="wrap">
-  <div class="sec-head"><span class="num">02</span><h2>積木式編程</h2></div>
+  <div class="sec-head"><span class="num">03</span><h2>積木式編程</h2></div>
   <p class="sub">用拖拉積木組流程，不用寫程式碼。移動、夾爪、IO、等待、迴圈、變數、堆棧、視覺都有對應積木，換產品時現場自己就能改。</p>
   <div class="feat rev">
     <button type="button" class="shot" data-cap="程式編輯器：視覺抓取＋堆棧流程" aria-label="放大：程式編輯器：視覺抓取＋堆棧流程"><img src="img/pomlo/text/editor-stack.webp" alt="程式編輯器" width="1600" height="900" loading="lazy" decoding="async"></button>
@@ -205,7 +244,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 
 <!-- 3 -->
 <section id="pltz"><div class="wrap">
-  <div class="sec-head"><span class="num">03</span><h2>PLTZ 堆棧與陣列</h2></div>
+  <div class="sec-head"><span class="num">04</span><h2>PLTZ 堆棧與陣列</h2></div>
   <p class="sub">輸入棧板與箱子尺寸，教四個角，系統自動排箱、算每一箱的放置點與靠近路徑。2D／3D 預覽，放之前就知道會怎麼疊。</p>
   <div class="feat">
     <button type="button" class="shot" data-cap="PLTZ 堆棧：疊層、箱子、四角定位" aria-label="放大：PLTZ 堆棧：疊層、箱子、四角定位"><img src="img/pomlo/text/pallets-3d.webp" alt="堆棧" width="1600" height="900" loading="lazy" decoding="async"></button>
@@ -231,7 +270,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 
 <!-- 4 -->
 <section id="eyso"><div class="wrap">
-  <div class="sec-head"><span class="num">04</span><h2>Eyso 視覺</h2></div>
+  <div class="sec-head"><span class="num">05</span><h2>Eyso 視覺</h2></div>
   <p class="sub">相機直接接進平台，從拍照、找物、檢測到手眼校正都在同一個地方完成，結果直接送給手臂。</p>
   <div class="feat">
     <button type="button" class="shot" data-cap="樣板比對：一次找出所有端子台的位置與角度" aria-label="放大：樣板比對：一次找出所有端子台的位置與角度"><img src="img/pomlo/text/templates-test.webp" alt="樣板比對" width="1600" height="900" loading="lazy" decoding="async"></button>
@@ -257,7 +296,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 
 <!-- 5 -->
 <section id="pulso"><div class="wrap">
-  <div class="sec-head"><span class="num">05</span><h2>Pulso 生產戰情</h2></div>
+  <div class="sec-head"><span class="num">06</span><h2>Pulso 生產戰情</h2></div>
   <p class="sub">內建在總覽頁，不用另外買系統。手臂跑了多久、停了多久、為什麼停，全部自動記錄。資料存在本機，不需要連網。</p>
   <div class="grid2">
     <div class="tile"><button type="button" class="shot" data-cap="Pulso 日報" aria-label="放大：Pulso 日報"><img src="img/pomlo/text/home.webp" alt="Pulso 日" width="1600" height="900" loading="lazy" decoding="async"></button><h3>日報</h3><p>稼動率、人員活動率、完成率、單棧時間、產量，下面是每小時的時間軸。</p></div>
@@ -272,7 +311,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 
 <!-- 6 -->
 <section id="devices"><div class="wrap">
-  <div class="sec-head"><span class="num">06</span><h2>設備與擴充</h2></div>
+  <div class="sec-head"><span class="num">07</span><h2>設備與擴充</h2></div>
   <p class="sub">手臂、相機用驅動接進來，同一套操作方式。新功能用外掛加上去，不動到主程式。</p>
   <div class="brands">
     <h3>可串接的手臂與相機</h3>
@@ -290,7 +329,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
     <button type="button" class="shot" data-cap="設備：手臂與相機連線狀態" aria-label="放大：設備：手臂與相機連線狀態"><img src="img/pomlo/text/devices.webp" alt="設備" width="960" height="540" loading="lazy" decoding="async"></button>
     <div>
       <h3>外掛</h3>
-      <div><span class="tag on">Eyso 視覺</span><span class="tag on">PLTZ 堆棧／陣列</span><span class="tag on">Gpad 手把</span><span class="tag on">地瓜量測</span></div>
+      <div><span class="tag on">Eyso 視覺</span><span class="tag on">PLTZ 堆棧／陣列</span><span class="tag on">Gpad 手把</span><span class="tag on">手機九軸示教</span><span class="tag on">地瓜量測</span></div>
       <ul class="chk"><li><b>更新不蓋資料</b>：升版時點位、程式、設定都保留</li></ul>
     </div>
   </div>
@@ -298,7 +337,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;paddi
 
 <!-- 7 sweet potato -->
 <section id="yam"><div class="wrap">
-  <div class="sec-head"><span class="num">07</span><h2>延伸案例：地瓜量測與分級</h2></div>
+  <div class="sec-head"><span class="num">08</span><h2>延伸案例：地瓜量測與分級</h2></div>
   <p class="sub">輸送帶上的地瓜大小、形狀都不一樣，要依重量分級並由手臂撿取裝箱。我直接用 Pomlo 現有的相機、校正、外掛架構，幾天內做出量測工具。</p>
 
   <div class="case">

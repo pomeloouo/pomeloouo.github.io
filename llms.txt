@@ -34,6 +34,6 @@
 - [洗車系統手臂端與現場紀錄](https://pomelouo.com/project/robotic.html)：左右兩支六軸手臂、噴塗工具 TCP 在法蘭前 1000 mm、以車體中線對稱分工，路徑規則與現場照片、影片。
 
 ## Vibe Coding（AI 協作開發）
-- 羽球排場系統：掃 QR 報到，伺服器依上場次數、等候時間與等級自動排場與預排，場上兩人按下場即自動遞補。Firebase（Hosting、Firestore、Cloud Functions）。
-- PITH 手機遙控 App：Android App 搭配電腦端 Python 服務，遙控電腦螢幕、程式、簡報與游標、傳照片；九軸示教讓機械手臂即時跟隨手機移動。
+- 羽球排場系統：掃 QR 報到，伺服器依上場次數、等候時間與等級自動排場與預排，場上兩人按下場即自動遞補。Cloudflare Workers、Durable Objects。
+- [PITH 手機遙控 App](https://pomelouo.com/pith.html)：Android App（Kotlin、Jetpack Compose）搭配電腦端 Python 服務，外掛式架構。功能：遙控電腦、空中滑鼠、觸控板、簡報翻頁、拍照直傳、分享到電腦、背景照片服務、按住說話、語音快捷磚、語音記帳、功能搜尋、代打 LINE 通話、執行前確認、App 白名單、操作紀錄。
 - [商品價目表＋估價單](https://pc.pomelouo.com/)：九百多項商品每天自動更新，可搜尋、分類，開估價單並列印或存成 PDF。

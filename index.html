@@ -419,7 +419,7 @@ footer a:hover{color:var(--acc)}
 <script>document.documentElement.className='js'</script>
 <script src="assets/analytics.js" defer></script>
 <link rel="stylesheet" href="assets/theme.css?v=1">
-<link rel="stylesheet" href="assets/v4.css?v=9">
+<link rel="stylesheet" href="assets/v4.css?v=10">
 <noscript><style>.cell-hero h1{position:static;width:auto;height:auto;clip-path:none;padding:110px 24px;font-size:80px}</style></noscript>
 </head>
 <body>
@@ -767,16 +767,26 @@ footer a:hover{color:var(--acc)}
   <div class="wrap">
     <div class="head rv"><h2>Vibe Coding</h2><p style="margin-top:12px;color:var(--muted)">用 AI 協作開發，把自己生活和工作上遇到的麻煩做成能用的工具：需求、規則與實測由我把關，程式和 AI 一起寫。</p></div>
     <div class="cases">
-      <a class="case rv" href="https://badminton.pomelouo.com/" target="_blank" rel="noopener">
+      <div class="case full rv">
+        <a class="thumb" href="pith.html" tabindex="-1" aria-hidden="true"><img src="img/work/pith.webp?v=3" alt="" width="1200" height="675" loading="lazy" decoding="async"></a>
+        <div class="body">
+          <span class="ind">Android App、Python</span>
+          <h3><a href="pith.html">PITH 手機遙控 App</a></h3>
+          <p>一支手機指揮電腦：遙控、傳檔案、用講的下指令。每個功能都是一個外掛，可以單獨加、單獨拿掉。</p>
+          <ul class="abil pith"><li><b>遙控</b><a href="pith.html#remotepc">遙控電腦</a>、<a href="pith.html#air">空中滑鼠</a>、<a href="pith.html#touchpad">觸控板</a>、<a href="pith.html#slides">簡報翻頁</a></li><li><b>互傳</b><a href="pith.html#photo">拍照直傳</a>、<a href="pith.html#share">分享到電腦</a>、<a href="pith.html#photoshare">背景照片服務</a></li><li><b>語音</b><a href="pith.html#ptt">按住說話</a>、<a href="pith.html#voice">語音快捷磚</a>、<a href="pith.html#ledger">語音記帳</a>、<a href="pith.html#search">功能搜尋</a></li><li><b>代辦與安全</b><a href="pith.html#linecall">代打 LINE 通話</a>、<a href="pith.html#confirm">執行前確認</a>、<a href="pith.html#applist">App 白名單</a>、<a href="pith.html#oplog">操作紀錄</a></li></ul>
+          <div class="foot links"><a href="pith.html">看全部 15 項功能 <i>→</i></a></div>
+        </div>
+      </div>
+      <a class="case lg rv" href="https://badminton.pomelouo.com/" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/work/badminton.webp" alt="羽球排場系統：看板顯示三面場地、預排與候補順序，手機顯示自己的場地與下場按鈕（示範資料）" width="1200" height="675" loading="lazy" decoding="async"></div>
-        <span class="ind">網頁系統、Firebase</span>
+        <span class="ind">網頁系統、Cloudflare</span>
         <h3>羽球排場系統</h3>
         <p>掃 QR 報到，系統自動排場，打完自動換下一組。</p>
         <ul class="abil"><li>把現場規則寫成自動排程</li><li>多支手機與看板即時同步</li><li>登入、權限與管理後台</li></ul>
         <div class="foot"><span>開啟網站</span><i>→</i></div>
       </a>
-      <template data-p="7"></template>
-      <a class="case rv" href="https://pc.pomelouo.com/" target="_blank" rel="noopener">
+      
+      <a class="case lg rv" href="https://pc.pomelouo.com/" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/work/price-list.webp?v=2" alt="商品價目表與估價單：組電腦必備清單、數量與合計，可列印存成 PDF" width="1100" height="619" loading="lazy" decoding="async"></div>
         <span class="ind">網頁工具、自動化排程</span>
         <h3>商品價目表＋估價單</h3>
@@ -821,7 +831,7 @@ footer a:hover{color:var(--acc)}
   </div>
 </footer>
 
-<script src="assets/pomlo-home.js?v=5"></script>
+<script src="assets/pomlo-home.js?v=6"></script>
 <script>
 /* 進場動畫：元素進入畫面才淡入（IntersectionObserver，不監聽 scroll） */
 (function(){
