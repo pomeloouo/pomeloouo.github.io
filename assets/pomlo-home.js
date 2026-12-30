@@ -28,20 +28,14 @@
         <ul>
           <li><b>獨立開發 Pomlo：</b>以 C# Gateway、Node.js 與 Vue 打造網頁化機械手臂控制平台，整合協作手臂、工業相機、夾爪與吸盤。</li>
           <li><b>堆棧與取放：</b>完成棧板四角定位、自動排箱、標籤朝外、第 6 軸轉向判斷、陣列取放與輸送帶追蹤夾取，並在實機上逐項驗證。</li>
+          <li><b>示教方式：</b>遊戲手把寸動，以及用手機帶著手臂走的九軸示教，位置與姿態同時跟隨，已在法奧實機調校完成。</li>
           <li><b>現場可靠性：</b>追查拔網路線、暫停中斷線導致系統卡死的根本原因，加入心跳斷線偵測、讀取逾時保護與 Gateway 自動管理，單一設備出狀況不再拖垮整個系統。</li>
           <li><b>生產管理：</b>內建 Pulso 生產戰情，自動記錄稼動率、完成率與產量並匯出報表；操作員與工程師分開權限，避免現場誤改參數。</li>
           <li><b>交付與維護：</b>建立版本管理（v1.0 到 v1.3.9，共 15 版）、修改紀錄與一鍵啟動攜帶版，另一台電腦解壓即可使用。</li>
         </ul>
         <div class="links"><a class="btn sm" href="pomlo.html">Pomlo 完整介紹</a></div>
       </div>`,
-`<a class="case rv" href="pomlo.html#imu">
-        <div class="thumb"><img src="img/work/pith.webp?v=2" alt="PITH 手機遙控 App：手機帶動協作手臂，以及遙控電腦與九軸示教畫面" width="1200" height="675" loading="lazy" decoding="async"></div>
-        <span class="ind">Android App、Python</span>
-        <h3>PITH 手機遙控 App</h3>
-        <p>一支手機遙控電腦，也能帶著機械手臂走。</p>
-        <ul class="abil"><li>手機 App 開發</li><li>手機與電腦、設備即時連線</li><li>用手機感測器控制機械手臂</li></ul>
-        <div class="foot"><span>看九軸示教影片</span><i>→</i></div>
-      </a>`,
+``,
 `<p>談過那麼多案子之後，我想證明自己不只會說，也能做。於是我獨立開發了 Pomlo：從設備驅動、伺服器到操作介面，一行一行寫出一套讓現場人員用瀏覽器就能操作機械手臂的平台，並在實機上把堆棧、取放、視覺夾取一項項跑通。這讓我面對客戶時，更能精準判斷什麼做得到、要花多少時間、風險在哪裡。</p>`,
 `<a href="pomlo.html">Pomlo</a>｜`
   ];
